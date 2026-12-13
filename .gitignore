@@ -1,0 +1,37 @@
+# ------------------------------------------------------------------
+# Configuracao local e segredos (nunca versionar)
+# ------------------------------------------------------------------
+includes/config.php
+.env
+.env.*
+
+# ------------------------------------------------------------------
+# Fotos enviadas pelos usuarios (a pasta continua versionada via .htaccess)
+# ------------------------------------------------------------------
+uploads/*
+!uploads/.htaccess
+!uploads/.gitkeep
+
+# ------------------------------------------------------------------
+# Dumps e backups do banco (schema.sql e seed.sql continuam versionados)
+# ------------------------------------------------------------------
+dumps/
+*.dump
+*.sql.gz
+*.bak
+*.tmp
+
+# ------------------------------------------------------------------
+# Logs e arquivos temporarios
+# ------------------------------------------------------------------
+*.log
+error_log
+
+# ------------------------------------------------------------------
+# Sistema operacional e editores
+# ------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
