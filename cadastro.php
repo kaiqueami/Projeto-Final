@@ -39,27 +39,31 @@
 
       <div class="card bg-base-100 border border-base-300/60 shadow-sm">
         <div class="card-body p-6 sm:p-8">
-          <form action="login.php" method="get" class="space-y-5" novalidate>
+          <div class="alert alert-soft alert-error mb-2 hidden" role="alert" id="erro-geral" aria-live="polite"></div>
+          <form action="login.php" method="get" class="space-y-5" novalidate data-form="cadastro" data-dominio="ifsp.edu.br,aluno.ifsp.edu.br">
             <div>
               <label class="label-text font-medium mb-1.5 block" for="nome">Nome completo <span class="text-error">*</span></label>
               <input id="nome" name="nome" type="text" class="input input-bordered w-full" placeholder="Seu nome completo" autocomplete="name" required>
+              <p id="nome-erro" class="mt-2 text-sm text-error hidden" aria-live="polite"></p>
             </div>
 
             <div>
               <label class="label-text font-medium mb-1.5 block" for="email">E-mail institucional <span class="text-error">*</span></label>
-              <input id="email" name="email" type="email" class="input input-bordered w-full" placeholder="nome@aluno.ifsp.edu.br" autocomplete="email" required aria-describedby="ajuda-email">
-              <p id="ajuda-email" class="mt-2 text-sm text-base-content/60">Somente e-mails do domínio institucional são aceitos.</p>
+              <input id="email" name="email" type="email" class="input input-bordered w-full" placeholder="nome@ifsp.edu.br" autocomplete="email" required aria-describedby="ajuda-email">
+              <p id="ajuda-email" class="mt-2 text-sm text-base-content/60">Use seu e-mail institucional (@ifsp.edu.br ou @aluno.ifsp.edu.br).</p>
             </div>
 
             <div>
               <label class="label-text font-medium mb-1.5 block" for="senha">Senha <span class="text-error">*</span></label>
-              <input id="senha" name="senha" type="password" class="input input-bordered w-full" placeholder="Crie uma senha" autocomplete="new-password" required aria-describedby="ajuda-senha">
-              <p id="ajuda-senha" class="mt-2 text-sm text-base-content/60">Use pelo menos 8 caracteres (regra aplicada no sistema real).</p>
+              <input id="senha" name="senha" type="password" class="input input-bordered w-full" placeholder="Crie uma senha" autocomplete="new-password" required aria-describedby="ajuda-senha senha-erro">
+              <p id="ajuda-senha" class="mt-2 text-sm text-base-content/60">Use pelo menos 8 caracteres.</p>
+              <p id="senha-erro" class="mt-2 text-sm text-error hidden" aria-live="polite"></p>
             </div>
 
             <div>
               <label class="label-text font-medium mb-1.5 block" for="confirmar-senha">Confirmar senha <span class="text-error">*</span></label>
               <input id="confirmar-senha" name="confirmar_senha" type="password" class="input input-bordered w-full" placeholder="Digite a senha novamente" autocomplete="new-password" required>
+              <p id="confirmar-senha-erro" class="mt-2 text-sm text-error hidden" aria-live="polite"></p>
             </div>
 
             <div class="rounded-xl bg-base-200/70 border border-base-300/60 p-4">
@@ -69,6 +73,7 @@
                   Confirmo que sou da comunidade acadêmica e usarei o mural para consultar itens achados no campus. <span class="text-error">*</span>
                 </span>
               </label>
+              <p id="erro-termos" class="mt-2 text-sm text-error hidden" aria-live="polite"></p>
             </div>
 
             <button type="submit" class="btn btn-primary w-full font-semibold">Criar conta</button>
@@ -96,6 +101,7 @@
       <p>Cadastro restrito ao e-mail institucional.</p>
     </div>
   </footer>
-  <script src="https://cdn.jsdelivr.net/npm/flyonui@2.4.1/flyonui.js" defer></script>
+  
+  <script src="assets/js/app.js" defer></script>
 </body>
 </html>

@@ -105,7 +105,7 @@
             </p>
 
             <!-- Consulta rápida (demonstração visual com campos rotulados) -->
-            <form class="mt-8 rounded-2xl border border-base-300 bg-base-100 p-4 sm:p-5 shadow-sm max-w-xl" action="login.php" method="get" aria-labelledby="titulo-consulta-rapida">
+            <form class="mt-8 rounded-2xl border border-base-300 bg-base-100 p-4 sm:p-5 shadow-sm max-w-xl" action="login.php" method="get" aria-labelledby="titulo-consulta-rapida" data-form="consulta-rapida" novalidate>
               <div class="flex items-center justify-between gap-3 mb-4">
                 <div>
                   <h2 id="titulo-consulta-rapida" class="text-base font-bold text-base-content">Consulta rápida</h2>
@@ -137,6 +137,7 @@
                 <button type="submit" class="btn btn-primary font-semibold">
                   Buscar no mural
                 </button>
+                <p id="erro-consulta-rapida" class="text-sm text-error hidden sm:order-last sm:w-full" aria-live="polite"></p>
                 <p class="text-xs text-base-content/60">Você será direcionado para entrar na sua conta.</p>
               </div>
             </form>
@@ -605,6 +606,7 @@
   </footer>
 
   <!-- JS do FlyonUI (carregado para componentes interativos; a página funciona sem JS) -->
-  <script src="https://cdn.jsdelivr.net/npm/flyonui@2.4.1/flyonui.js" defer></script>
+  
+  <script src="assets/js/app.js" defer></script>
 </body>
 </html>

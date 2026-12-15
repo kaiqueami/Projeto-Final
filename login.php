@@ -40,22 +40,22 @@
       <div class="card bg-base-100 border border-base-300/60 shadow-sm">
         <div class="card-body p-6 sm:p-8">
           <!-- Exemplo de mensagem de erro (demonstração visual; pode ser removida na integração) -->
-          <div class="alert alert-soft alert-error mb-2 hidden" role="alert" id="erro-geral" aria-live="polite">
-            <span>E-mail ou senha inválidos. Verifique os dados e tente novamente.</span>
-          </div>
+          <div class="alert alert-soft alert-error mb-2 hidden" role="alert" id="erro-geral" aria-live="polite"></div>
 
-          <form action="mural.php" method="get" class="space-y-5" novalidate>
+          <form action="mural.php" method="get" class="space-y-5" novalidate data-form="login" data-dominio="ifsp.edu.br,aluno.ifsp.edu.br">
             <div>
               <label class="label-text font-medium mb-1.5 block" for="email">E-mail institucional <span class="text-error">*</span></label>
-              <input id="email" name="email" type="email" class="input input-bordered w-full" placeholder="nome@aluno.ifsp.edu.br" autocomplete="email" required aria-describedby="ajuda-email">
-              <p id="ajuda-email" class="mt-2 text-sm text-base-content/60">Use o e-mail da sua instituição (ex.: @ifsp.edu.br).</p>
+              <input id="email" name="email" type="email" class="input input-bordered w-full" placeholder="nome@ifsp.edu.br" autocomplete="email" required aria-describedby="ajuda-email email-erro">
+              <p id="ajuda-email" class="mt-2 text-sm text-base-content/60">Use o e-mail institucional (ex.: nome@ifsp.edu.br ou nome@aluno.ifsp.edu.br).</p>
+              <p id="email-erro" class="mt-2 text-sm text-error hidden" aria-live="polite"></p>
             </div>
 
             <div>
               <div class="flex items-center justify-between gap-3 mb-1.5">
                 <label class="label-text font-medium block" for="senha">Senha <span class="text-error">*</span></label>
               </div>
-              <input id="senha" name="senha" type="password" class="input input-bordered w-full" placeholder="Digite sua senha" autocomplete="current-password" required>
+              <input id="senha" name="senha" type="password" class="input input-bordered w-full" placeholder="Digite sua senha" autocomplete="current-password" required aria-describedby="senha-erro">
+              <p id="senha-erro" class="mt-2 text-sm text-error hidden" aria-live="polite"></p>
             </div>
 
             <button type="submit" class="btn btn-primary w-full font-semibold">Entrar</button>
@@ -90,6 +90,7 @@
       <p>Acesso exclusivo com e-mail institucional.</p>
     </div>
   </footer>
-  <script src="https://cdn.jsdelivr.net/npm/flyonui@2.4.1/flyonui.js" defer></script>
+  
+  <script src="assets/js/app.js" defer></script>
 </body>
 </html>
