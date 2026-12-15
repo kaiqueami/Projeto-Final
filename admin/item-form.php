@@ -52,19 +52,21 @@
 
     <div class="card bg-base-100 border border-base-300/60 shadow-sm">
       <div class="card-body p-6 sm:p-8">
-        <form action="itens.php" method="get" class="space-y-6" novalidate>
+        <div class="alert alert-soft alert-error mb-2 hidden" role="alert" id="erro-geral" aria-live="polite"></div>
+        <form action="itens.php" method="get" class="space-y-6" novalidate data-form="item" data-modo="cadastro">
           <p class="text-sm text-base-content/65">* Campos obrigatórios</p>
 
           <div>
             <label class="label-text font-medium mb-1.5 block" for="nome-item">Nome do item <span class="text-error">*</span></label>
-            <input id="nome-item" name="nome" type="text" class="input input-bordered w-full" placeholder="Ex.: Mochila preta com caderno" required maxlength="120">
+            
+            <p id="nome-item-erro" class="mt-2 text-sm text-error hidden" aria-live="polite"></p>
             <p class="mt-2 text-sm text-base-content/60">Use um nome curto e fácil de reconhecer.</p>
           </div>
 
           <div class="grid gap-5 sm:grid-cols-2">
             <div>
               <label class="label-text font-medium mb-1.5 block" for="categoria-item">Categoria <span class="text-error">*</span></label>
-              <select id="categoria-item" name="categoria" class="select select-bordered w-full" required>
+              
                 <option value="" selected disabled>Selecione uma categoria</option>
                 <option value="mochila">Mochila</option>
                 <option value="eletronico">Eletrônico</option>
@@ -72,12 +74,10 @@
                 <option value="chave">Chave</option>
                 <option value="roupa">Roupa</option>
                 <option value="outro">Outro</option>
-              </select>
-            </div>
-
-            <div>
-              <label class="label-text font-medium mb-1.5 block" for="data-encontrado">Data em que foi achado <span class="text-error">*</span></label>
-              <input id="data-encontrado" name="data_encontrado" type="date" class="input input-bordered w-full" required value="2026-05-12">
+                            <p id="categoria-item-erro" class="mt-2 text-sm text-error hidden" aria-live="polite"></p>
+            Data em que foi achado <span class="text-error">*</span></label>
+              
+              <p id="data-encontrado-erro" class="mt-2 text-sm text-error hidden" aria-live="polite"></p>
             </div>
           </div>
 
@@ -88,7 +88,8 @@
 
           <div>
             <label class="label-text font-medium mb-1.5 block" for="descricao-item">Descrição <span class="text-error">*</span></label>
-            <textarea id="descricao-item" name="descricao" class="textarea textarea-bordered w-full min-h-32" placeholder="Descreva cor, marca, detalhes e conteúdo visível do item." required></textarea>
+            
+            <p id="descricao-item-erro" class="mt-2 text-sm text-error hidden" aria-live="polite"></p>
             <p class="mt-2 text-sm text-base-content/60">Inclua detalhes que ajudem o dono a identificar o objeto.</p>
           </div>
 
@@ -98,21 +99,20 @@
               <select id="status-item" name="status" class="select select-bordered w-full" required>
                 <option value="disponivel" selected>Disponível</option>
                 <option value="devolvido">Devolvido</option>
-              </select>
-            </div>
-
-            <div>
-              <label class="label-text font-medium mb-1.5 block" for="foto-item">Foto do item <span class="text-error">*</span></label>
-              <input id="foto-item" name="foto" type="file" class="input input-bordered w-full file:mr-3 file:font-medium" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" aria-describedby="ajuda-foto">
-              <p id="ajuda-foto" class="mt-2 text-sm text-base-content/60">JPG, PNG ou WEBP, até 2 MB. (No cadastro real, a foto é obrigatória.)</p>
+                            <p id="status-item-erro" class="mt-2 text-sm text-error hidden" aria-live="polite"></p>
+            Foto do item <span class="text-error">*</span></label>
+              <input id="foto-item" name="foto" type="file" class="input input-bordered w-full file:mr-3 file:font-medium" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" aria-describedby="ajuda-foto foto-item-erro">
+              
+              <p id="foto-item-erro" class="mt-2 text-sm text-error hidden" aria-live="polite"></p>
             </div>
           </div>
 
           <div class="rounded-2xl bg-base-200/60 border border-base-300/60 p-4 sm:p-5">
             <p class="text-sm font-semibold text-base-content mb-2">Pré-visualização da foto (protótipo)</p>
             <div class="flex items-center gap-4">
-              <div class="h-24 w-32 rounded-xl bg-base-300/60 border border-base-300 flex items-center justify-center text-base-content/45" aria-hidden="true">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.86-3.86a2 2 0 0 0-2.82 0L6 19"></path></svg>
+              <div class="h-24 w-32 rounded-xl bg-base-300/60 border border-base-300 flex items-center justify-center text-base-content/45 overflow-hidden" aria-hidden="true">
+                <img id="preview-foto" src="" alt="Pré-visualização da foto selecionada" class="h-full w-full object-cover hidden">
+                <svg id="preview-placeholder" xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.86-3.86a2 2 0 0 0-2.82 0L6 19"></path></svg>
               </div>
               <p class="text-sm text-base-content/65 leading-relaxed">No sistema real, a imagem selecionada aparece aqui antes do envio.</p>
             </div>
@@ -133,6 +133,7 @@
       <a href="itens.php" class="link link-hover">Voltar para a lista</a>
     </div>
   </footer>
-  <script src="https://cdn.jsdelivr.net/npm/flyonui@2.4.1/flyonui.js" defer></script>
+  
+  <script src="../assets/js/app.js" defer></script>
 </body>
 </html>

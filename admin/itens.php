@@ -112,7 +112,7 @@
       </div>
 
       <div class="overflow-x-auto">
-        <table class="table">
+        <table class="table" data-admin-itens>
           <thead>
             <tr>
               <th>Item</th>
@@ -136,8 +136,8 @@
               <td>
                 <div class="flex justify-end gap-2 flex-wrap">
                   <a href="item-form.php?id=1" class="btn btn-ghost btn-xs font-semibold">Editar</a>
-                  <button type="button" class="btn btn-soft btn-warning btn-xs font-semibold" aria-label="Marcar Mochila preta com caderno como devolvido">Marcar devolvido</button>
-                  <button type="button" class="btn btn-soft btn-error btn-xs font-semibold" aria-label="Excluir Mochila preta com caderno">Excluir</button>
+                  <button type="button" class="btn btn-soft btn-warning btn-xs font-semibold" aria-label="Marcar Mochila preta com caderno como devolvido" data-acao="devolver" data-nome="Mochila preta com caderno">Marcar devolvido</button>
+                  <button type="button" class="btn btn-soft btn-error btn-xs font-semibold" aria-label="Excluir Mochila preta com caderno" data-acao="excluir" data-nome="Mochila preta com caderno">Excluir</button>
                 </div>
               </td>
             </tr>
@@ -153,8 +153,8 @@
               <td>
                 <div class="flex justify-end gap-2 flex-wrap">
                   <a href="item-form.php?id=2" class="btn btn-ghost btn-xs font-semibold">Editar</a>
-                  <button type="button" class="btn btn-soft btn-warning btn-xs font-semibold">Marcar devolvido</button>
-                  <button type="button" class="btn btn-soft btn-error btn-xs font-semibold">Excluir</button>
+                  <button type="button" class="btn btn-soft btn-warning btn-xs font-semibold" data-acao="devolver" data-nome="este item">Marcar devolvido</button>
+                  <button type="button" class="btn btn-soft btn-error btn-xs font-semibold" data-acao="excluir" data-nome="este item">Excluir</button>
                 </div>
               </td>
             </tr>
@@ -170,8 +170,8 @@
               <td>
                 <div class="flex justify-end gap-2 flex-wrap">
                   <a href="item-form.php?id=3" class="btn btn-ghost btn-xs font-semibold">Editar</a>
-                  <button type="button" class="btn btn-soft btn-warning btn-xs font-semibold">Marcar devolvido</button>
-                  <button type="button" class="btn btn-soft btn-error btn-xs font-semibold">Excluir</button>
+                  <button type="button" class="btn btn-soft btn-warning btn-xs font-semibold" data-acao="devolver" data-nome="este item">Marcar devolvido</button>
+                  <button type="button" class="btn btn-soft btn-error btn-xs font-semibold" data-acao="excluir" data-nome="este item">Excluir</button>
                 </div>
               </td>
             </tr>
@@ -187,8 +187,8 @@
               <td>
                 <div class="flex justify-end gap-2 flex-wrap">
                   <a href="item-form.php?id=5" class="btn btn-ghost btn-xs font-semibold">Editar</a>
-                  <button type="button" class="btn btn-soft btn-success btn-xs font-semibold">Marcar disponível</button>
-                  <button type="button" class="btn btn-soft btn-error btn-xs font-semibold">Excluir</button>
+                  <button type="button" class="btn btn-soft btn-success btn-xs font-semibold" data-acao="disponibilizar" data-nome="Cartão de identificação">Marcar disponível</button>
+                  <button type="button" class="btn btn-soft btn-error btn-xs font-semibold" data-acao="excluir" data-nome="este item">Excluir</button>
                 </div>
               </td>
             </tr>
@@ -204,8 +204,8 @@
               <td>
                 <div class="flex justify-end gap-2 flex-wrap">
                   <a href="item-form.php?id=4" class="btn btn-ghost btn-xs font-semibold">Editar</a>
-                  <button type="button" class="btn btn-soft btn-warning btn-xs font-semibold">Marcar devolvido</button>
-                  <button type="button" class="btn btn-soft btn-error btn-xs font-semibold">Excluir</button>
+                  <button type="button" class="btn btn-soft btn-warning btn-xs font-semibold" data-acao="devolver" data-nome="este item">Marcar devolvido</button>
+                  <button type="button" class="btn btn-soft btn-error btn-xs font-semibold" data-acao="excluir" data-nome="este item">Excluir</button>
                 </div>
               </td>
             </tr>
@@ -236,6 +236,7 @@
       <a href="../mural.php" class="link link-hover">Voltar ao mural</a>
     </div>
   </footer>
-  <script src="https://cdn.jsdelivr.net/npm/flyonui@2.4.1/flyonui.js" defer></script>
+  
+  <script src="../assets/js/app.js" defer></script>
 </body>
 </html>
