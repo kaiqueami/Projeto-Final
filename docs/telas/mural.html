@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Protótipo visual do mural de objetos achados do FindIt.">
+  <title>Mural — FindIt</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <a class="marca" href="mural.html" aria-label="FindIt — mural">
+        <span>Find</span><span class="marca-it">It</span><span class="marca-ponto" aria-hidden="true"></span>
+      </a>
+      <nav class="menu" aria-label="Principal">
+        <a href="mural.html" aria-current="page">Mural</a>
+        <a class="menu-sair" href="login.html">Sair</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="container pagina">
+    <div class="mural-topo">
+      <div>
+        <h1>Objetos achados</h1>
+        <p>Itens registrados pela secretaria e disponíveis para consulta.</p>
+      </div>
+      <span class="contagem">15 objetos no mural</span>
+    </div>
+
+    <nav class="filtros" id="filtros" aria-label="Filtrar por categoria">
+      <a class="chip chip--ativo" href="mural.html" aria-current="true">Todas</a>
+      <a class="chip" href="mural.html">Mochila</a>
+      <a class="chip" href="mural.html">Eletrônico</a>
+      <a class="chip" href="mural.html">Documento</a>
+      <a class="chip" href="mural.html">Chave</a>
+      <a class="chip" href="mural.html">Roupa</a>
+      <a class="chip" href="mural.html">Outro</a>
+    </nav>
+
+    <section class="mural" aria-label="Lista de objetos achados">
+      <article class="cartao">
+        <img class="cartao-foto" src="img/mochila.svg" alt="Foto de uma mochila azul" width="800" height="600">
+        <div class="cartao-corpo">
+          <div class="cartao-topo"><span class="selo selo--disponivel">Disponível</span></div>
+          <h2 class="cartao-titulo"><a href="item.html">Mochila azul</a></h2>
+          <p class="cartao-meta">
+            <span>Mochila</span><span class="sep" aria-hidden="true">·</span><span>Bloco B, corredor do 1º andar</span>
+          </p>
+          <p class="cartao-data">11/12/2026</p>
+        </div>
+      </article>
+
+      <article class="cartao">
+        <img class="cartao-foto" src="img/chave.svg" alt="Foto de uma chave com chaveiro" width="800" height="600">
+        <div class="cartao-corpo">
+          <div class="cartao-topo"><span class="selo selo--devolvido">Devolvido</span></div>
+          <h2 class="cartao-titulo"><a href="item.html">Chave com chaveiro</a></h2>
+          <p class="cartao-meta">
+            <span>Chave</span><span class="sep" aria-hidden="true">·</span><span>Bloco G, CAE</span>
+          </p>
+          <p class="cartao-data">10/12/2026</p>
+        </div>
+      </article>
+
+      <article class="cartao">
+        <img class="cartao-foto" src="img/fone.svg" alt="Foto de um fone de ouvido preto" width="800" height="600">
+        <div class="cartao-corpo">
+          <div class="cartao-topo"><span class="selo selo--disponivel">Disponível</span></div>
+          <h2 class="cartao-titulo"><a href="item.html">Fone de ouvido preto</a></h2>
+          <p class="cartao-meta">
+            <span>Eletrônico</span><span class="sep" aria-hidden="true">·</span><span>Biblioteca, mesa 4</span>
+          </p>
+          <p class="cartao-data">10/12/2026</p>
+        </div>
+      </article>
+
+      <article class="cartao">
+        <img class="cartao-foto" src="img/documento.svg" alt="Foto de um documento com capa azul" width="800" height="600">
+        <div class="cartao-corpo">
+          <div class="cartao-topo"><span class="selo selo--disponivel">Disponível</span></div>
+          <h2 class="cartao-titulo"><a href="item.html">Documento com capa azul</a></h2>
+          <p class="cartao-meta">
+            <span>Documento</span><span class="sep" aria-hidden="true">·</span><span>Bloco A, sala 12</span>
+          </p>
+          <p class="cartao-data">09/12/2026</p>
+        </div>
+      </article>
+
+      <article class="cartao">
+        <img class="cartao-foto" src="img/garrafa.svg" alt="Foto de uma garrafa térmica verde" width="800" height="600">
+        <div class="cartao-corpo">
+          <div class="cartao-topo"><span class="selo selo--disponivel">Disponível</span></div>
+          <h2 class="cartao-titulo"><a href="item.html">Garrafa térmica verde</a></h2>
+          <p class="cartao-meta">
+            <span>Outro</span><span class="sep" aria-hidden="true">·</span><span>Quadra, arquibancada</span>
+          </p>
+          <p class="cartao-data">08/12/2026</p>
+        </div>
+      </article>
+
+      <article class="cartao">
+        <img class="cartao-foto" src="img/casaco.svg" alt="Foto de um casaco cinza" width="800" height="600">
+        <div class="cartao-corpo">
+          <div class="cartao-topo"><span class="selo selo--devolvido">Devolvido</span></div>
+          <h2 class="cartao-titulo"><a href="item.html">Casaco cinza</a></h2>
+          <p class="cartao-meta">
+            <span>Roupa</span><span class="sep" aria-hidden="true">·</span><span>Bloco C, auditório</span>
+          </p>
+          <p class="cartao-data">07/12/2026</p>
+        </div>
+      </article>
+
+      <article class="cartao">
+        <img class="cartao-foto" src="img/mochila.svg" alt="Foto de uma mochila preta" width="800" height="600">
+        <div class="cartao-corpo">
+          <div class="cartao-topo"><span class="selo selo--disponivel">Disponível</span></div>
+          <h2 class="cartao-titulo"><a href="item.html">Mochila preta</a></h2>
+          <p class="cartao-meta">
+            <span>Mochila</span><span class="sep" aria-hidden="true">·</span><span>Bloco D, laboratório 3</span>
+          </p>
+          <p class="cartao-data">06/12/2026</p>
+        </div>
+      </article>
+
+      <article class="cartao">
+        <img class="cartao-foto" src="img/chave.svg" alt="Foto de uma chave de sala" width="800" height="600">
+        <div class="cartao-corpo">
+          <div class="cartao-topo"><span class="selo selo--disponivel">Disponível</span></div>
+          <h2 class="cartao-titulo"><a href="item.html">Chave da sala 12</a></h2>
+          <p class="cartao-meta">
+            <span>Chave</span><span class="sep" aria-hidden="true">·</span><span>Bloco A, secretaria</span>
+          </p>
+          <p class="cartao-data">06/12/2026</p>
+        </div>
+      </article>
+
+      <article class="cartao">
+        <img class="cartao-foto" src="img/fone.svg" alt="Foto de um fone sem fio branco" width="800" height="600">
+        <div class="cartao-corpo">
+          <div class="cartao-topo"><span class="selo selo--devolvido">Devolvido</span></div>
+          <h2 class="cartao-titulo"><a href="item.html">Fone sem fio branco</a></h2>
+          <p class="cartao-meta">
+            <span>Eletrônico</span><span class="sep" aria-hidden="true">·</span><span>Bloco B, sala 5</span>
+          </p>
+          <p class="cartao-data">05/12/2026</p>
+        </div>
+      </article>
+
+      <article class="cartao">
+        <img class="cartao-foto" src="img/documento.svg" alt="Foto de uma pasta com documentos" width="800" height="600">
+        <div class="cartao-corpo">
+          <div class="cartao-topo"><span class="selo selo--disponivel">Disponível</span></div>
+          <h2 class="cartao-titulo"><a href="item.html">Pasta com documentos</a></h2>
+          <p class="cartao-meta">
+            <span>Documento</span><span class="sep" aria-hidden="true">·</span><span>Biblioteca, balcão</span>
+          </p>
+          <p class="cartao-data">04/12/2026</p>
+        </div>
+      </article>
+
+      <article class="cartao">
+        <img class="cartao-foto" src="img/casaco.svg" alt="Foto de um casaco jeans" width="800" height="600">
+        <div class="cartao-corpo">
+          <div class="cartao-topo"><span class="selo selo--disponivel">Disponível</span></div>
+          <h2 class="cartao-titulo"><a href="item.html">Casaco jeans</a></h2>
+          <p class="cartao-meta">
+            <span>Roupa</span><span class="sep" aria-hidden="true">·</span><span>Bloco C, pátio</span>
+          </p>
+          <p class="cartao-data">03/12/2026</p>
+        </div>
+      </article>
+
+      <article class="cartao">
+        <img class="cartao-foto" src="img/sem-foto.svg" alt="Sem foto disponível" width="800" height="600">
+        <div class="cartao-corpo">
+          <div class="cartao-topo"><span class="selo selo--disponivel">Disponível</span></div>
+          <h2 class="cartao-titulo"><a href="item.html">Guarda-chuva preto</a></h2>
+          <p class="cartao-meta">
+            <span>Outro</span><span class="sep" aria-hidden="true">·</span><span>Bloco E, entrada</span>
+          </p>
+          <p class="cartao-data">02/12/2026</p>
+        </div>
+      </article>
+    </section>
+
+    <nav class="paginacao" aria-label="Paginação">
+      <span class="desabilitado" aria-disabled="true">Anterior</span>
+      <span class="atual" aria-current="page">1</span>
+      <a href="mural.html">2</a>
+      <a href="mural.html">Próxima</a>
+    </nav>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape-conteudo">
+      <span>FindIt — Mural de objetos achados do campus</span>
+      <span>Protótipo visual · F2 e F3</span>
+    </div>
+  </footer>
+</body>
+</html>

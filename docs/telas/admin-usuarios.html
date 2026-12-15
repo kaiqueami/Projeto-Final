@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Protótipo visual da gestão de usuários do FindIt.">
+  <title>Usuários — FindIt</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <a class="marca" href="mural.html" aria-label="FindIt — mural">
+        <span>Find</span><span class="marca-it">It</span><span class="marca-ponto" aria-hidden="true"></span>
+      </a>
+      <nav class="menu" aria-label="Principal">
+        <a href="mural.html">Mural</a>
+        <a href="admin-itens.html" aria-current="page">Administração</a>
+        <a class="menu-sair" href="login.html">Sair</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="container pagina">
+    <div class="alerta alerta--sucesso" role="status">
+      <span aria-hidden="true">✓</span>
+      <p><strong>Senha redefinida.</strong> Comunique a nova senha presencialmente ao usuário.</p>
+    </div>
+
+    <div class="pagina-topo">
+      <div>
+        <h1>Usuários</h1>
+        <p>A senha temporária deve ser comunicada presencialmente. Não enviamos e-mail.</p>
+      </div>
+    </div>
+
+    <section class="cartao-form caixa-usuarios" aria-labelledby="titulo-redefinir">
+      <h2 id="titulo-redefinir">Redefinir senha</h2>
+      <p class="texto-suave texto-pequeno">A nova senha substitui imediatamente a senha atual do usuário escolhido.</p>
+
+      <form action="admin-usuarios.html" method="post">
+        <input type="hidden" name="csrf_token" value="exemplo">
+
+        <div class="campo">
+          <label for="usuario">Usuário <span class="obrigatorio" aria-hidden="true">*</span></label>
+          <select id="usuario" name="usuario_id" required>
+            <option value="">Selecione…</option>
+            <option value="4" selected>Mariana Alves — mariana.alves@aluno.ifsp.edu.br</option>
+            <option value="5">Pedro Henrique Lima — pedro.lima@aluno.ifsp.edu.br</option>
+            <option value="6">Camila Souza — camila.souza@ifsp.edu.br</option>
+          </select>
+          <p class="campo-ajuda">Administradores não aparecem nesta lista.</p>
+        </div>
+
+        <div class="linha-campos linha-campos--2">
+          <div class="campo">
+            <label for="nova-senha">Nova senha temporária <span class="obrigatorio" aria-hidden="true">*</span></label>
+            <input id="nova-senha" name="nova_senha" type="password" autocomplete="new-password"
+                   placeholder="Mínimo de 8 caracteres" minlength="8" required>
+          </div>
+
+          <div class="campo">
+            <label for="confirmar-senha">Confirmar senha <span class="obrigatorio" aria-hidden="true">*</span></label>
+            <input id="confirmar-senha" name="confirmar_senha" type="password" autocomplete="new-password"
+                   placeholder="Repita a nova senha" minlength="8" required>
+          </div>
+        </div>
+
+        <div class="acoes-form">
+          <button class="botao botao--primario" type="submit">Redefinir senha</button>
+        </div>
+      </form>
+    </section>
+
+    <section aria-labelledby="titulo-lista-usuarios">
+      <h2 id="titulo-lista-usuarios">Usuários comuns</h2>
+      <p class="texto-suave texto-pequeno">Contas com acesso ao mural. A lista não inclui administradores.</p>
+
+      <div class="tabela-wrapper">
+        <table class="tabela tabela-usuarios">
+          <caption class="visualmente-oculto">Lista de usuários comuns cadastrados</caption>
+          <thead>
+            <tr>
+              <th scope="col">Usuário</th>
+              <th scope="col">Perfil</th>
+              <th scope="col">Cadastro</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="celula-usuario" data-rotulo="Usuário">
+                <strong>Mariana Alves</strong>
+                <span>mariana.alves@aluno.ifsp.edu.br</span>
+              </td>
+              <td data-rotulo="Perfil">Comum</td>
+              <td data-rotulo="Cadastro">02/12/2026</td>
+            </tr>
+            <tr>
+              <td class="celula-usuario" data-rotulo="Usuário">
+                <strong>Pedro Henrique Lima</strong>
+                <span>pedro.lima@aluno.ifsp.edu.br</span>
+              </td>
+              <td data-rotulo="Perfil">Comum</td>
+              <td data-rotulo="Cadastro">28/11/2026</td>
+            </tr>
+            <tr>
+              <td class="celula-usuario" data-rotulo="Usuário">
+                <strong>Camila Souza</strong>
+                <span>camila.souza@ifsp.edu.br</span>
+              </td>
+              <td data-rotulo="Perfil">Comum</td>
+              <td data-rotulo="Cadastro">15/11/2026</td>
+            </tr>
+            <tr>
+              <td class="celula-usuario" data-rotulo="Usuário">
+                <strong>Rafael Martins</strong>
+                <span>rafael.martins@aluno.ifsp.edu.br</span>
+              </td>
+              <td data-rotulo="Perfil">Comum</td>
+              <td data-rotulo="Cadastro">03/11/2026</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape-conteudo">
+      <span>FindIt — Mural de objetos achados do campus</span>
+      <span>Protótipo visual · F5</span>
+    </div>
+  </footer>
+</body>
+</html>

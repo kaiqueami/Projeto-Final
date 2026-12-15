@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Galeria visual das telas do MVP FindIt, em celular e computador.">
+  <title>Telas do FindIt — protótipo visual</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body class="pagina-docs">
+  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="docs-cabecalho">
+    <div class="container">
+      <a class="marca" href="index.html" aria-label="FindIt — protótipo visual">
+        <span>Find</span><span class="marca-it">It</span><span class="marca-ponto" aria-hidden="true"></span>
+      </a>
+      <nav class="docs-nav" aria-label="Protótipo">
+        <a href="index.html" aria-current="page">Telas</a>
+        <a href="estados.html">Estados</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="container">
+    <div class="docs-hero">
+      <h1>Telas do FindIt</h1>
+      <p class="lead">
+        Representação visual de cada tela descrita no <code>NAVEGACAO.md</code>.
+        O protótipo é estático: serve para conferir hierarquia, componentes,
+        textos e estados antes da implementação em PHP. As capturas mostram a
+        primeira dobra; os links abrem a tela completa e navegável.
+      </p>
+      <div class="docs-tags">
+        <span class="tag">F1–F5</span>
+        <span class="tag">10 telas</span>
+        <span class="tag">Celular 390 px</span>
+        <span class="tag">Computador 1440 px</span>
+        <span class="tag">Sem framework</span>
+      </div>
+    </div>
+
+    <section class="docs-secao" aria-labelledby="titulo-mapa">
+      <h2 id="titulo-mapa">Mapa de navegação</h2>
+      <p>O caminho principal é curto: entrar, consultar o mural e abrir um item. A secretaria tem um fluxo separado de administração, visível só para <code>secretaria@ifsp.edu.br</code>.</p>
+
+      <div class="mapa">
+        <p class="mapa-titulo">Fluxo do visitante e do usuário comum</p>
+        <div class="mapa-fluxo">
+          <span class="mapa-no mapa-no--fraco">Visitante</span>
+          <span class="mapa-seta" aria-hidden="true">→</span>
+          <span class="mapa-no">Login</span>
+          <span class="mapa-seta" aria-hidden="true">→</span>
+          <span class="mapa-no mapa-no--primario">Mural</span>
+          <span class="mapa-seta" aria-hidden="true">→</span>
+          <span class="mapa-no">Detalhe do item</span>
+          <span class="mapa-seta" aria-hidden="true">↩</span>
+          <span class="mapa-no mapa-no--fraco">Mural</span>
+        </div>
+      </div>
+
+      <div class="mapa">
+        <p class="mapa-titulo">Fluxo da secretaria (admin)</p>
+        <div class="mapa-fluxo">
+          <span class="mapa-no mapa-no--primario">Itens cadastrados</span>
+          <span class="mapa-seta" aria-hidden="true">→</span>
+          <span class="mapa-no">Novo item / Editar</span>
+          <span class="mapa-seta" aria-hidden="true">→</span>
+          <span class="mapa-no mapa-no--fraco">POST + redirect</span>
+          <span class="mapa-seta" aria-hidden="true">↩</span>
+          <span class="mapa-no">Itens cadastrados</span>
+        </div>
+        <div class="mapa-fluxo">
+          <span class="mapa-no">Itens</span>
+          <span class="mapa-seta" aria-hidden="true">→</span>
+          <span class="mapa-no">Usuários</span>
+          <span class="mapa-seta" aria-hidden="true">→</span>
+          <span class="mapa-no mapa-no--fraco">Redefinir senha (POST)</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="docs-secao" aria-labelledby="titulo-celular">
+      <div class="docs-secao-topo">
+        <h2 id="titulo-celular">Versão celular</h2>
+        <a href="login.html">Começar pela tela de login</a>
+      </div>
+      <p>Layout mobile-first a partir de 375 px. O menu quebra linha em vez de usar “hambúrguer”.</p>
+
+      <div class="galeria-celular">
+        <figure class="tela-mock">
+          <div class="moldura-celular">
+            <img src="capturas/login-celular.png" alt="Tela de login em um celular" width="390" height="844" loading="lazy">
+          </div>
+          <figcaption>
+            <strong>1. Login</strong>
+            <span>login.php · visitante</span>
+            <a href="login.html">Abrir tela</a>
+          </figcaption>
+        </figure>
+
+        <figure class="tela-mock">
+          <div class="moldura-celular">
+            <img src="capturas/cadastro-celular.png" alt="Tela de cadastro em um celular" width="390" height="844" loading="lazy">
+          </div>
+          <figcaption>
+            <strong>2. Cadastro</strong>
+            <span>cadastro.php · visitante</span>
+            <a href="cadastro.html">Abrir tela</a>
+          </figcaption>
+        </figure>
+
+        <figure class="tela-mock">
+          <div class="moldura-celular">
+            <img src="capturas/mural-celular.png" alt="Mural de objetos achados em um celular" width="390" height="844" loading="lazy">
+          </div>
+          <figcaption>
+            <strong>3. Mural</strong>
+            <span>index.php · logado</span>
+            <a href="mural.html">Abrir tela</a>
+          </figcaption>
+        </figure>
+
+        <figure class="tela-mock">
+          <div class="moldura-celular">
+            <img src="capturas/item-celular.png" alt="Detalhe de um item disponível em um celular" width="390" height="844" loading="lazy">
+          </div>
+          <figcaption>
+            <strong>4. Detalhe do item</strong>
+            <span>item.php · disponível</span>
+            <a href="item.html">Abrir tela</a>
+          </figcaption>
+        </figure>
+
+        <figure class="tela-mock">
+          <div class="moldura-celular">
+            <img src="capturas/admin-itens-celular.png" alt="Lista administrativa de itens em um celular" width="390" height="844" loading="lazy">
+          </div>
+          <figcaption>
+            <strong>5. Admin — Itens</strong>
+            <span>admin/itens.php · admin</span>
+            <a href="admin-itens.html">Abrir tela</a>
+          </figcaption>
+        </figure>
+
+        <figure class="tela-mock">
+          <div class="moldura-celular">
+            <img src="capturas/item-form-celular.png" alt="Formulário de cadastro de item em um celular" width="390" height="844" loading="lazy">
+          </div>
+          <figcaption>
+            <strong>6. Admin — Novo item</strong>
+            <span>admin/item-form.php · admin</span>
+            <a href="item-form.html">Abrir tela</a>
+          </figcaption>
+        </figure>
+
+        <figure class="tela-mock">
+          <div class="moldura-celular">
+            <img src="capturas/item-form-editar-celular.png" alt="Formulário de edição de item em um celular" width="390" height="844" loading="lazy">
+          </div>
+          <figcaption>
+            <strong>7. Admin — Editar item</strong>
+            <span>admin/item-form.php?id=15 · admin</span>
+            <a href="item-form-editar.html">Abrir tela</a>
+          </figcaption>
+        </figure>
+
+        <figure class="tela-mock">
+          <div class="moldura-celular">
+            <img src="capturas/admin-usuarios-celular.png" alt="Tela de gestão de usuários em um celular" width="390" height="844" loading="lazy">
+          </div>
+          <figcaption>
+            <strong>8. Admin — Usuários</strong>
+            <span>admin/usuarios.php · admin</span>
+            <a href="admin-usuarios.html">Abrir tela</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="docs-secao" aria-labelledby="titulo-computador">
+      <div class="docs-secao-topo">
+        <h2 id="titulo-computador">Versão computador</h2>
+        <a href="mural.html">Abrir o mural</a>
+      </div>
+      <p>O conteúdo cresce até 1120 px. A lista administrativa vira tabela; no celular, ela vira cards com os mesmos dados.</p>
+
+      <div class="galeria-computador">
+        <figure class="tela-mock">
+          <div class="moldura-navegador">
+            <div class="moldura-barra" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <span class="moldura-url">findit.local/login.php</span>
+            </div>
+            <img src="capturas/login-computador.png" alt="Tela de login em um computador" width="1440" height="900" loading="lazy">
+          </div>
+          <figcaption>
+            <strong>1. Login</strong>
+            <span>Cartão central, formulário curto e link para criar conta.</span>
+            <a href="login.html">Abrir tela</a>
+          </figcaption>
+        </figure>
+
+        <figure class="tela-mock">
+          <div class="moldura-navegador">
+            <div class="moldura-barra" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <span class="moldura-url">findit.local/cadastro.php</span>
+            </div>
+            <img src="capturas/cadastro-computador.png" alt="Tela de cadastro em um computador" width="1440" height="900" loading="lazy">
+          </div>
+          <figcaption>
+            <strong>2. Cadastro</strong>
+            <span>Ajuda de domínio institucional e senha mínima de 8 caracteres.</span>
+            <a href="cadastro.html">Abrir tela</a>
+          </figcaption>
+        </figure>
+
+        <figure class="tela-mock">
+          <div class="moldura-navegador">
+            <div class="moldura-barra" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <span class="moldura-url">findit.local/index.php</span>
+            </div>
+            <img src="capturas/mural-computador.png" alt="Mural de objetos achados em um computador" width="1440" height="900" loading="lazy">
+          </div>
+          <figcaption>
+            <strong>3. Mural</strong>
+            <span>Três colunas, filtros por categoria e paginação de 12 itens.</span>
+            <a href="mural.html">Abrir tela</a>
+          </figcaption>
+        </figure>
+
+        <figure class="tela-mock">
+          <div class="moldura-navegador">
+            <div class="moldura-barra" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <span class="moldura-url">findit.local/item.php?id=15</span>
+            </div>
+            <img src="capturas/item-computador.png" alt="Detalhe de um item disponível em um computador" width="1440" height="900" loading="lazy">
+          </div>
+          <figcaption>
+            <strong>4. Detalhe do item</strong>
+            <span>Foto ampliada, dados completos e bloco fixo de retirada.</span>
+            <a href="item.html">Abrir tela</a>
+          </figcaption>
+        </figure>
+
+        <figure class="tela-mock">
+          <div class="moldura-navegador">
+            <div class="moldura-barra" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <span class="moldura-url">findit.local/admin/itens.php</span>
+            </div>
+            <img src="capturas/admin-itens-computador.png" alt="Lista administrativa de itens em um computador" width="1440" height="900" loading="lazy">
+          </div>
+          <figcaption>
+            <strong>5. Admin — Itens</strong>
+            <span>Flash de sucesso, contagem, tabela e ações por item.</span>
+            <a href="admin-itens.html">Abrir tela</a>
+          </figcaption>
+        </figure>
+
+        <figure class="tela-mock">
+          <div class="moldura-navegador">
+            <div class="moldura-barra" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <span class="moldura-url">findit.local/admin/item-form.php</span>
+            </div>
+            <img src="capturas/item-form-computador.png" alt="Formulário de cadastro de item em um computador" width="1440" height="900" loading="lazy">
+          </div>
+          <figcaption>
+            <strong>6. Admin — Novo item</strong>
+            <span>Formulário com prévia da foto e ações claras.</span>
+            <a href="item-form.html">Abrir tela</a>
+          </figcaption>
+        </figure>
+
+        <figure class="tela-mock">
+          <div class="moldura-navegador">
+            <div class="moldura-barra" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <span class="moldura-url">findit.local/admin/item-form.php?id=15</span>
+            </div>
+            <img src="capturas/item-form-editar-computador.png" alt="Formulário de edição de item em um computador" width="1440" height="900" loading="lazy">
+          </div>
+          <figcaption>
+            <strong>7. Admin — Editar item</strong>
+            <span>Foto atual visível e aviso de que a imagem é mantida se não houver troca.</span>
+            <a href="item-form-editar.html">Abrir tela</a>
+          </figcaption>
+        </figure>
+
+        <figure class="tela-mock">
+          <div class="moldura-navegador">
+            <div class="moldura-barra" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <span class="moldura-url">findit.local/admin/usuarios.php</span>
+            </div>
+            <img src="capturas/admin-usuarios-computador.png" alt="Tela de gestão de usuários em um computador" width="1440" height="900" loading="lazy">
+          </div>
+          <figcaption>
+            <strong>8. Admin — Usuários</strong>
+            <span>Redefinição de senha no topo e lista de contas comuns abaixo.</span>
+            <a href="admin-usuarios.html">Abrir tela</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="docs-secao" aria-labelledby="titulo-variacoes">
+      <h2 id="titulo-variacoes">Variações e estados</h2>
+      <p>As telas mudam de aparência conforme o dado e o resultado da ação. Estes são os casos que precisam existir além do caminho feliz.</p>
+
+      <div class="galeria-celular">
+        <figure class="tela-mock">
+          <div class="moldura-celular">
+            <img src="capturas/item-devolvido-celular.png" alt="Detalhe de item devolvido em um celular" width="390" height="844" loading="lazy">
+          </div>
+          <figcaption>
+            <strong>Detalhe — devolvido</strong>
+            <span>Aviso antes do conteúdo; selo muda para “Devolvido”.</span>
+            <a href="item-devolvido.html">Abrir tela</a>
+          </figcaption>
+        </figure>
+
+        <figure class="tela-mock">
+          <div class="moldura-celular">
+            <img src="capturas/estados-celular.png" alt="Página de estados e mensagens em um celular" width="390" height="844" loading="lazy">
+          </div>
+          <figcaption>
+            <strong>Estados e mensagens</strong>
+            <span>Fluxo completo de alertas, vazios, 404 e banco indisponível.</span>
+            <a href="estados.html">Abrir tela</a>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="galeria-computador galeria-computador--variacoes">
+        <figure class="tela-mock">
+          <div class="moldura-navegador">
+            <div class="moldura-barra" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <span class="moldura-url">findit.local/item.php?id=15</span>
+            </div>
+            <img src="capturas/item-devolvido-computador.png" alt="Detalhe de item devolvido em um computador" width="1440" height="900" loading="lazy">
+          </div>
+          <figcaption>
+            <strong>Detalhe — devolvido</strong>
+            <span>O aviso e o selo aparecem também na versão de computador.</span>
+            <a href="item-devolvido.html">Abrir tela</a>
+          </figcaption>
+        </figure>
+
+        <figure class="tela-mock">
+          <div class="moldura-navegador">
+            <div class="moldura-barra" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <span class="moldura-url">findit.local/estados.html</span>
+            </div>
+            <img src="capturas/estados-computador.png" alt="Página de estados e mensagens em um computador" width="1440" height="900" loading="lazy">
+          </div>
+          <figcaption>
+            <strong>Estados e mensagens</strong>
+            <span>Referência de alertas, estados vazios, 404 e banco indisponível.</span>
+            <a href="estados.html">Abrir tela</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="docs-secao" aria-labelledby="titulo-como-usar">
+      <h2 id="titulo-como-usar">Como usar este protótipo</h2>
+      <ul class="pill-lista">
+        <li>HTML, CSS e SVG estáticos</li>
+        <li>Sem PHP ou banco</li>
+        <li>Imagens ilustrativas</li>
+        <li>Links navegáveis</li>
+        <li>Menu condicional por perfil</li>
+        <li>Baseado no DESIGN.md</li>
+      </ul>
+
+      <div class="docs-nota">
+        <strong>Protótipo, não implementação</strong>
+        As telas em <code>docs/telas/</code> imitam o resultado esperado, mas não processam formulários.
+        A implementação real usa PHP, PDO e o CSS de produção em <code>assets/css/estilo.css</code>.
+        Campos de senha, CSRF e confirmação de exclusão são apenas representados aqui.
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape-conteudo">
+      <span>FindIt — Mural de objetos achados do campus</span>
+      <span>Protótipo visual · NAVEGACAO.md</span>
+    </div>
+  </footer>
+</body>
+</html>

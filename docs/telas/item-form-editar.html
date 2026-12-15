@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Protótipo visual da edição de item do FindIt.">
+  <title>Editar item — FindIt</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <a class="marca" href="mural.html" aria-label="FindIt — mural">
+        <span>Find</span><span class="marca-it">It</span><span class="marca-ponto" aria-hidden="true"></span>
+      </a>
+      <nav class="menu" aria-label="Principal">
+        <a href="mural.html">Mural</a>
+        <a href="admin-itens.html" aria-current="page">Administração</a>
+        <a class="menu-sair" href="login.html">Sair</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="container pagina">
+    <a class="voltar" href="admin-itens.html">
+      <span aria-hidden="true">←</span> Voltar para itens
+    </a>
+
+    <div class="pagina-topo">
+      <div>
+        <h1>Editar item</h1>
+        <p>Altere os dados necessários. Campos com <span class="obrigatorio">*</span> são obrigatórios.</p>
+      </div>
+    </div>
+
+    <form class="cartao-form form-estreito" action="admin-itens.html" method="post" enctype="multipart/form-data">
+      <input type="hidden" name="csrf_token" value="exemplo">
+      <input type="hidden" name="id" value="15">
+
+      <div class="linha-campos linha-campos--2">
+        <div class="campo">
+          <label for="nome">Nome do objeto <span class="obrigatorio" aria-hidden="true">*</span></label>
+          <input id="nome" name="nome" type="text" value="Mochila azul" maxlength="120" required>
+        </div>
+
+        <div class="campo">
+          <label for="categoria">Categoria <span class="obrigatorio" aria-hidden="true">*</span></label>
+          <select id="categoria" name="categoria_id" required>
+            <option value="">Selecione…</option>
+            <option value="1" selected>Mochila</option>
+            <option value="2">Eletrônico</option>
+            <option value="3">Documento</option>
+            <option value="4">Chave</option>
+            <option value="5">Roupa</option>
+            <option value="6">Outro</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="local">Local encontrado <span class="obrigatorio" aria-hidden="true">*</span></label>
+          <input id="local" name="local_encontrado" type="text" value="Bloco B, corredor do 1º andar" maxlength="120" required>
+        </div>
+
+        <div class="campo">
+          <label for="data">Data encontrada <span class="obrigatorio" aria-hidden="true">*</span></label>
+          <input id="data" name="data_encontrado" type="date" value="2026-12-11" required>
+        </div>
+      </div>
+
+      <div class="campo campo--separado">
+        <label for="descricao">Descrição <span class="obrigatorio" aria-hidden="true">*</span></label>
+        <textarea id="descricao" name="descricao" maxlength="1000" rows="5" required>Mochila azul-escura com bolso frontal e zíper prateado. Havia um caderno e uma garrafa dentro. Foi encontrada perto da escada, no corredor do 1º andar do Bloco B, no fim da tarde.</textarea>
+        <p class="campo-ajuda">Máximo de 1000 caracteres. Este texto aparece na tela de detalhe.</p>
+      </div>
+
+      <div class="campo">
+        <label for="foto">Foto do objeto</label>
+        <input class="campo-arquivo" id="foto" name="foto" type="file"
+               accept="image/jpeg,image/png,image/webp">
+        <p class="campo-ajuda">JPG, PNG ou WEBP, até 2 MB. Se nenhuma foto for enviada, a atual será mantida.</p>
+
+        <div class="previa">
+          <img src="img/mochila.svg" alt="Foto atual do item: mochila azul" width="800" height="600">
+          <div class="previa-texto">
+            <strong>Foto atual</strong>
+            <span>mochila-azul.jpg · 184 KB</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="acoes-form">
+        <button class="botao botao--primario" type="submit">Salvar alterações</button>
+        <a class="botao botao--secundario" href="admin-itens.html">Cancelar</a>
+      </div>
+    </form>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape-conteudo">
+      <span>FindIt — Mural de objetos achados do campus</span>
+      <span>Protótipo visual · F5</span>
+    </div>
+  </footer>
+</body>
+</html>

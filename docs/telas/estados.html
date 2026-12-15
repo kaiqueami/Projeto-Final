@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Estados, mensagens e erros previstos nas telas do FindIt.">
+  <title>Estados e mensagens — FindIt</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="docs-cabecalho">
+    <div class="container">
+      <a class="marca" href="index.html" aria-label="FindIt — protótipo visual">
+        <span>Find</span><span class="marca-it">It</span><span class="marca-ponto" aria-hidden="true"></span>
+      </a>
+      <nav class="docs-nav" aria-label="Protótipo">
+        <a href="index.html">Telas</a>
+        <a href="estados.html" aria-current="page">Estados</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="container pagina">
+    <div class="docs-hero">
+      <h1>Estados e mensagens</h1>
+      <p class="lead">
+        Como cada tela se comporta em caso de sucesso, erro, aviso e lista vazia.
+        Todos os textos vêm da seção 6 do <code>NAVEGACAO.md</code>.
+      </p>
+      <div class="docs-tags">
+        <span class="tag">Flash</span>
+        <span class="tag">Erro por campo</span>
+        <span class="tag">Vazio</span>
+        <span class="tag">404</span>
+        <span class="tag">Banco indisponível</span>
+      </div>
+    </div>
+
+    <div class="estados">
+      <section class="estado-bloco" aria-labelledby="estado-flashes">
+        <span class="estado-rotulo">Transversal</span>
+        <h2 id="estado-flashes">Mensagens de retorno</h2>
+        <p>Sucesso usa <code>role="status"</code>; erro usa <code>role="alert"</code>. O texto nunca revela detalhe técnico.</p>
+
+        <div class="alerta alerta--sucesso" role="status">
+          <span aria-hidden="true">✓</span>
+          <p><strong>Item cadastrado com sucesso.</strong> O item já aparece no mural.</p>
+        </div>
+        <div class="alerta alerta--erro" role="alert">
+          <span aria-hidden="true">!</span>
+          <p><strong>Não foi possível carregar o mural agora.</strong> Tente novamente em instantes.</p>
+        </div>
+        <div class="alerta alerta--aviso" role="status">
+          <span aria-hidden="true">!</span>
+          <p><strong>Categoria não encontrada.</strong> Mostrando todos os itens.</p>
+        </div>
+        <div class="alerta alerta--info" role="status">
+          <span aria-hidden="true">i</span>
+          <p><strong>Faça login para continuar.</strong> Depois de entrar, você volta para a página que pediu.</p>
+        </div>
+      </section>
+
+      <section class="estado-bloco" aria-labelledby="estado-login">
+        <span class="estado-rotulo">Login</span>
+        <h2 id="estado-login">Credenciais inválidas</h2>
+        <p>Mensagem genérica, sem dizer se o erro foi o e-mail ou a senha. O e-mail digitado permanece; a senha é limpa.</p>
+
+        <div class="cartao-auth estado-form">
+          <div class="alerta alerta--erro" role="alert">
+            <span aria-hidden="true">!</span>
+            <p>E-mail ou senha inválidos.</p>
+          </div>
+
+          <form class="form-auth" action="mural.html" method="post">
+            <input type="hidden" name="csrf_token" value="exemplo">
+            <div class="campo">
+              <label for="login-email">E-mail institucional</label>
+              <input id="login-email" name="email" type="email" value="mariana.alves@aluno.ifsp.edu.br" autocomplete="username">
+            </div>
+            <div class="campo">
+              <label for="login-senha">Senha</label>
+              <input id="login-senha" name="senha" type="password" value="" autocomplete="current-password">
+            </div>
+            <button class="botao botao--primario botao--bloco" type="submit">Entrar</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="estado-bloco" aria-labelledby="estado-cadastro">
+        <span class="estado-rotulo">Cadastro</span>
+        <h2 id="estado-cadastro">Erros por campo</h2>
+        <p>Borda vermelha, texto curto abaixo do campo e <code>aria-describedby</code> ligando o erro ao input.</p>
+
+        <div class="cartao-form estado-form">
+          <div class="campo campo--erro">
+            <label for="cad-email">E-mail institucional</label>
+            <input id="cad-email" name="email" type="email" value="mariana@gmail.com"
+                   aria-invalid="true" aria-describedby="erro-cad-email">
+            <p class="campo-erro" id="erro-cad-email">Use um e-mail @ifsp.edu.br (ou subdomínio, como @aluno.ifsp.edu.br).</p>
+          </div>
+
+          <div class="campo campo--erro">
+            <label for="cad-senha">Senha</label>
+            <input id="cad-senha" name="senha" type="password" value="123"
+                   aria-invalid="true" aria-describedby="erro-cad-senha">
+            <p class="campo-erro" id="erro-cad-senha">A senha deve ter no mínimo 8 caracteres.</p>
+          </div>
+
+          <div class="campo campo--erro">
+            <label for="cad-confirmar">Confirmar senha</label>
+            <input id="cad-confirmar" name="confirmar_senha" type="password" value="1234"
+                   aria-invalid="true" aria-describedby="erro-cad-confirmar">
+            <p class="campo-erro" id="erro-cad-confirmar">As senhas não conferem.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="estado-bloco" aria-labelledby="estado-email-reservado">
+        <span class="estado-rotulo">Cadastro</span>
+        <h2 id="estado-email-reservado">E-mail reservado à secretaria</h2>
+        <p>Somente a conta criada no seed tem perfil admin. O cadastro recusa esse endereço e não altera a conta existente.</p>
+
+        <div class="cartao-form estado-form">
+          <div class="campo campo--erro">
+            <label for="cad-email-reservado">E-mail institucional</label>
+            <input id="cad-email-reservado" name="email" type="email" value="secretaria@ifsp.edu.br"
+                   aria-invalid="true" aria-describedby="erro-email-reservado">
+            <p class="campo-erro" id="erro-email-reservado">Este e-mail é reservado à secretaria. Use sua conta institucional ou entre como secretaria.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="estado-bloco" aria-labelledby="estado-form-item">
+        <span class="estado-rotulo">Administração</span>
+        <h2 id="estado-form-item">Formulário de item — validação</h2>
+        <p>Erros aparecem abaixo de cada campo. O formulário mantém os valores digitados e não reutiliza o arquivo enviado.</p>
+
+        <div class="cartao-form">
+          <div class="campo campo--erro">
+            <label for="item-nome-erro">Nome do objeto</label>
+            <input id="item-nome-erro" name="nome" type="text" value=""
+                   aria-invalid="true" aria-describedby="erro-item-nome">
+            <p class="campo-erro" id="erro-item-nome">Informe o nome do objeto.</p>
+          </div>
+
+          <div class="campo campo--erro">
+            <label for="item-categoria-erro">Categoria</label>
+            <select id="item-categoria-erro" name="categoria_id"
+                    aria-invalid="true" aria-describedby="erro-item-categoria">
+              <option value="">Selecione…</option>
+            </select>
+            <p class="campo-erro" id="erro-item-categoria">Escolha uma categoria.</p>
+          </div>
+
+          <div class="campo campo--erro">
+            <label for="item-foto-erro">Foto do objeto</label>
+            <input class="campo-arquivo" id="item-foto-erro" name="foto" type="file"
+                   accept="image/jpeg,image/png,image/webp"
+                   aria-invalid="true" aria-describedby="erro-item-foto">
+            <p class="campo-erro" id="erro-item-foto">Envie uma foto do objeto.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="estado-bloco" aria-labelledby="estado-mural-vazio">
+        <span class="estado-rotulo">Mural</span>
+        <h2 id="estado-mural-vazio">Nenhum item cadastrado</h2>
+        <p>O estado vazio sempre oferece uma saída: cadastrar o primeiro item (admin) ou voltar para todas as categorias.</p>
+
+        <div class="vazio">
+          <span class="vazio-icone" aria-hidden="true">+</span>
+          <h2>Nenhum objeto foi cadastrado ainda.</h2>
+          <p>Assim que a secretaria cadastrar um objeto encontrado, ele aparece aqui para consulta.</p>
+          <a class="botao botao--primario" href="item-form.html">Cadastrar primeiro item</a>
+        </div>
+      </section>
+
+      <section class="estado-bloco" aria-labelledby="estado-filtro-vazio">
+        <span class="estado-rotulo">Filtro</span>
+        <h2 id="estado-filtro-vazio">Categoria sem resultados</h2>
+        <p>O filtro ativo permanece visível e o usuário pode limpar a seleção sem perder o contexto.</p>
+
+        <div class="vazio estado-vazio-curto">
+          <span class="vazio-icone" aria-hidden="true">?</span>
+          <h2>Nenhum item encontrado em Chave.</h2>
+          <p>Não há objetos dessa categoria no mural no momento.</p>
+          <a class="botao botao--secundario" href="mural.html">Ver todas as categorias</a>
+        </div>
+      </section>
+
+      <section class="estado-bloco" aria-labelledby="estado-categoria-invalida">
+        <span class="estado-rotulo">Filtro</span>
+        <h2 id="estado-categoria-invalida">Categoria inexistente</h2>
+        <p>O servidor ignora o filtro inválido, mostra todos os itens e avisa o usuário.</p>
+
+        <div class="alerta alerta--aviso" role="status">
+          <span aria-hidden="true">!</span>
+          <p><strong>Categoria não encontrada.</strong> Mostrando todos os itens.</p>
+        </div>
+      </section>
+
+      <section class="estado-bloco estado-404" aria-labelledby="estado-404">
+        <span class="estado-rotulo">Detalhe · HTTP 404</span>
+        <h2 id="estado-404">Item não encontrado</h2>
+        <p>Também vale para <code>id</code> inválido ou inexistente, sem erro de SQL.</p>
+
+        <div class="vazio estado-vazio-curto">
+          <span class="vazio-icone" aria-hidden="true">404</span>
+          <h2>Item não encontrado.</h2>
+          <p>O item pode ter sido removido ou o endereço está incorreto.</p>
+          <a class="botao botao--secundario" href="mural.html">Voltar ao mural</a>
+        </div>
+      </section>
+
+      <section class="estado-bloco" aria-labelledby="estado-banco">
+        <span class="estado-rotulo">Erro de sistema</span>
+        <h2 id="estado-banco">Banco indisponível</h2>
+        <p>HTTP 500 com texto amigável. O detalhe técnico fica apenas no log do servidor.</p>
+
+        <div class="alerta alerta--erro" role="alert">
+          <span aria-hidden="true">!</span>
+          <p><strong>Não foi possível carregar o mural agora.</strong> Tente novamente em instantes.</p>
+        </div>
+        <a class="botao botao--secundario" href="mural.html">Tentar novamente</a>
+      </section>
+
+      <section class="estado-bloco" aria-labelledby="estado-admin-vazio">
+        <span class="estado-rotulo">Administração</span>
+        <h2 id="estado-admin-vazio">Lista administrativa vazia</h2>
+        <p>A lista não tem paginação no MVP; o estado vazio leva direto ao cadastro.</p>
+
+        <div class="vazio estado-vazio-curto">
+          <span class="vazio-icone" aria-hidden="true">+</span>
+          <h2>Nenhum item cadastrado.</h2>
+          <p>Cadastre o primeiro objeto encontrado para começar o mural.</p>
+          <a class="botao botao--primario" href="item-form.html">Cadastrar primeiro item</a>
+        </div>
+      </section>
+
+      <section class="estado-bloco" aria-labelledby="estado-acesso-restrito">
+        <span class="estado-rotulo">Autorização</span>
+        <h2 id="estado-acesso-restrito">Usuário comum em área administrativa</h2>
+        <p>Qualquer e-mail institucional entra no mural, mas só <code>secretaria@ifsp.edu.br</code> tem perfil admin. O menu de usuário comum não mostra “Administração”.</p>
+
+        <div class="alerta alerta--erro" role="alert">
+          <span aria-hidden="true">!</span>
+          <p><strong>Acesso restrito à secretaria.</strong> Volte ao mural para consultar os objetos.</p>
+        </div>
+        <a class="botao botao--secundario" href="mural.html">Voltar ao mural</a>
+      </section>
+
+      <section class="estado-bloco" aria-labelledby="estado-csrf">
+        <span class="estado-rotulo">Segurança</span>
+        <h2 id="estado-csrf">Sessão expirada ou CSRF inválido</h2>
+        <p>A ação não é processada e o usuário volta com uma mensagem clara, sem perder o contexto.</p>
+
+        <div class="alerta alerta--erro" role="alert">
+          <span aria-hidden="true">!</span>
+          <p><strong>Sessão expirada.</strong> Recarregue a página e tente novamente.</p>
+        </div>
+        <a class="botao botao--secundario" href="login.html">Recarregar página</a>
+      </section>
+
+      <section class="estado-bloco" aria-labelledby="estado-devolvido">
+        <span class="estado-rotulo">Detalhe</span>
+        <h2 id="estado-devolvido">Item já devolvido</h2>
+        <p>O aviso aparece antes do conteúdo e o selo muda de “Disponível” para “Devolvido”.</p>
+
+        <div class="alerta alerta--aviso" role="status">
+          <span aria-hidden="true">!</span>
+          <p><strong>Este item já foi devolvido.</strong> O registro continua visível para consulta.</p>
+        </div>
+        <a class="botao botao--secundario" href="item-devolvido.html">Ver exemplo de item devolvido</a>
+      </section>
+
+      <section class="estado-bloco" aria-labelledby="estado-get">
+        <span class="estado-rotulo">Ação de escrita</span>
+        <h2 id="estado-get">GET em ação que exige POST</h2>
+        <p>Excluir e alterar status só aceitam POST com CSRF. Acesso por GET volta para a lista com o aviso.</p>
+
+        <div class="alerta alerta--erro" role="alert">
+          <span aria-hidden="true">!</span>
+          <p><strong>Ação inválida.</strong> Use os botões da lista para editar, alterar o status ou excluir um item.</p>
+        </div>
+        <a class="botao botao--secundario" href="admin-itens.html">Voltar para a lista</a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape-conteudo">
+      <span>FindIt — Mural de objetos achados do campus</span>
+      <span>Protótipo visual · estados</span>
+    </div>
+  </footer>
+</body>
+</html>

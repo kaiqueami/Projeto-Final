@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Protótipo visual da tela de login do FindIt.">
+  <title>Entrar — FindIt</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body class="fundo-auth">
+  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <a class="marca" href="login.html" aria-label="FindIt — início">
+        <span>Find</span><span class="marca-it">It</span><span class="marca-ponto" aria-hidden="true"></span>
+      </a>
+      <nav class="menu" aria-label="Principal">
+        <a href="login.html" aria-current="page">Entrar</a>
+        <a href="cadastro.html">Criar conta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="container pagina-auth">
+    <section class="cartao-auth" aria-labelledby="titulo-login">
+      <div class="auth-topo">
+        <h1 id="titulo-login">Entrar</h1>
+        <p>Acesse o mural de objetos achados do campus.</p>
+      </div>
+
+      <form class="form-auth" action="mural.html" method="post">
+        <input type="hidden" name="csrf_token" value="exemplo">
+
+        <div class="campo">
+          <label for="email">E-mail institucional <span class="obrigatorio" aria-hidden="true">*</span></label>
+          <input id="email" name="email" type="email" autocomplete="username" inputmode="email"
+                 placeholder="voce@ifsp.edu.br" required>
+        </div>
+
+        <div class="campo">
+          <label for="senha">Senha <span class="obrigatorio" aria-hidden="true">*</span></label>
+          <input id="senha" name="senha" type="password" autocomplete="current-password"
+                 placeholder="Sua senha" required>
+        </div>
+
+        <button class="botao botao--primario botao--bloco" type="submit">Entrar</button>
+      </form>
+
+      <p class="auth-rodape">Ainda não tem conta? <a href="cadastro.html">Criar conta</a></p>
+      <p class="auth-nota">
+        <span aria-hidden="true">i</span>
+        Acesso restrito à comunidade do IFSP. Use seu e-mail institucional.
+      </p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape-conteudo">
+      <span>FindIt — Mural de objetos achados do campus</span>
+      <span>Protótipo visual · F1</span>
+    </div>
+  </footer>
+</body>
+</html>

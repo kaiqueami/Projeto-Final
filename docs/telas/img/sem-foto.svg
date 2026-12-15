@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Sem foto disponível">
+  <rect width="800" height="600" fill="#edf0ee"/>
+  <circle cx="668" cy="120" r="120" fill="#ffffff" opacity=".5"/>
+  <circle cx="128" cy="496" r="92" fill="#ffffff" opacity=".4"/>
+  <g fill="none" stroke="#a7b3ac" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="284" y="190" width="232" height="184" rx="22"/>
+    <path d="M306 338l58-62 44 44 30-32 58 66"/>
+  </g>
+  <circle cx="456" cy="244" r="18" fill="#a7b3ac"/>
+  <text x="400" y="432" fill="#7c8982" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="600" text-anchor="middle">Sem foto</text>
+  <text x="400" y="464" fill="#9aa6a0" font-family="Segoe UI, Arial, sans-serif" font-size="19" text-anchor="middle">Imagem padrão do mural</text>
+</svg>

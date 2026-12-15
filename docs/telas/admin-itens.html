@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Protótipo visual da lista administrativa de itens do FindIt.">
+  <title>Itens cadastrados — FindIt</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <a class="marca" href="mural.html" aria-label="FindIt — mural">
+        <span>Find</span><span class="marca-it">It</span><span class="marca-ponto" aria-hidden="true"></span>
+      </a>
+      <nav class="menu" aria-label="Principal">
+        <a href="mural.html">Mural</a>
+        <a href="admin-itens.html" aria-current="page">Administração</a>
+        <a class="menu-sair" href="login.html">Sair</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="container pagina">
+    <div class="alerta alerta--sucesso" role="status">
+      <span aria-hidden="true">✓</span>
+      <p><strong>Item atualizado com sucesso.</strong> As alterações já aparecem no mural.</p>
+    </div>
+
+    <div class="pagina-topo">
+      <div>
+        <h1>Itens cadastrados</h1>
+        <p>15 itens no total, incluindo devolvidos. Os mais recentes aparecem primeiro.</p>
+      </div>
+      <a class="botao botao--primario" href="item-form.html">
+        <span aria-hidden="true">+</span> Novo item
+      </a>
+    </div>
+
+    <div class="tabela-wrapper">
+      <table class="tabela">
+        <caption class="visualmente-oculto">Lista de itens cadastrados, com ações de edição, status e exclusão</caption>
+        <thead>
+          <tr>
+            <th scope="col">Item</th>
+            <th scope="col">Categoria</th>
+            <th scope="col">Local</th>
+            <th scope="col">Data</th>
+            <th scope="col">Status</th>
+            <th scope="col">Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="celula-item" data-rotulo="Item">
+              <img class="miniatura" src="img/mochila.svg" alt="" width="800" height="600">
+              <div>
+                <strong>Mochila azul</strong>
+              </div>
+            </td>
+            <td data-rotulo="Categoria">Mochila</td>
+            <td data-rotulo="Local">Bloco B, corredor do 1º andar</td>
+            <td data-rotulo="Data">11/12/2026</td>
+            <td data-rotulo="Status"><span class="selo selo--disponivel">Disponível</span></td>
+            <td class="acoes" data-rotulo="Ações">
+              <a class="botao botao--secundario botao--pequeno" href="item-form-editar.html">Editar</a>
+              <form action="admin-itens.html" method="post">
+                <input type="hidden" name="csrf_token" value="exemplo">
+                <input type="hidden" name="id" value="15">
+                <button class="botao botao--secundario botao--pequeno" type="submit">Marcar como devolvido</button>
+              </form>
+              <form action="admin-itens.html" method="post">
+                <input type="hidden" name="csrf_token" value="exemplo">
+                <input type="hidden" name="id" value="15">
+                <button class="botao botao--perigo-suave botao--pequeno" type="submit">Excluir</button>
+              </form>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="celula-item" data-rotulo="Item">
+              <img class="miniatura" src="img/chave.svg" alt="" width="800" height="600">
+              <div>
+                <strong>Chave com chaveiro</strong>
+              </div>
+            </td>
+            <td data-rotulo="Categoria">Chave</td>
+            <td data-rotulo="Local">Bloco G, CAE</td>
+            <td data-rotulo="Data">10/12/2026</td>
+            <td data-rotulo="Status"><span class="selo selo--devolvido">Devolvido</span></td>
+            <td class="acoes" data-rotulo="Ações">
+              <a class="botao botao--secundario botao--pequeno" href="item-form-editar.html">Editar</a>
+              <form action="admin-itens.html" method="post">
+                <input type="hidden" name="csrf_token" value="exemplo">
+                <input type="hidden" name="id" value="14">
+                <button class="botao botao--secundario botao--pequeno" type="submit">Marcar como disponível</button>
+              </form>
+              <form action="admin-itens.html" method="post">
+                <input type="hidden" name="csrf_token" value="exemplo">
+                <input type="hidden" name="id" value="14">
+                <button class="botao botao--perigo-suave botao--pequeno" type="submit">Excluir</button>
+              </form>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="celula-item" data-rotulo="Item">
+              <img class="miniatura" src="img/fone.svg" alt="" width="800" height="600">
+              <div>
+                <strong>Fone de ouvido preto</strong>
+              </div>
+            </td>
+            <td data-rotulo="Categoria">Eletrônico</td>
+            <td data-rotulo="Local">Biblioteca, mesa 4</td>
+            <td data-rotulo="Data">10/12/2026</td>
+            <td data-rotulo="Status"><span class="selo selo--disponivel">Disponível</span></td>
+            <td class="acoes" data-rotulo="Ações">
+              <a class="botao botao--secundario botao--pequeno" href="item-form-editar.html">Editar</a>
+              <form action="admin-itens.html" method="post">
+                <input type="hidden" name="csrf_token" value="exemplo">
+                <input type="hidden" name="id" value="13">
+                <button class="botao botao--secundario botao--pequeno" type="submit">Marcar como devolvido</button>
+              </form>
+              <form action="admin-itens.html" method="post">
+                <input type="hidden" name="csrf_token" value="exemplo">
+                <input type="hidden" name="id" value="13">
+                <button class="botao botao--perigo-suave botao--pequeno" type="submit">Excluir</button>
+              </form>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="celula-item" data-rotulo="Item">
+              <img class="miniatura" src="img/documento.svg" alt="" width="800" height="600">
+              <div>
+                <strong>Documento com capa azul</strong>
+              </div>
+            </td>
+            <td data-rotulo="Categoria">Documento</td>
+            <td data-rotulo="Local">Bloco A, sala 12</td>
+            <td data-rotulo="Data">09/12/2026</td>
+            <td data-rotulo="Status"><span class="selo selo--disponivel">Disponível</span></td>
+            <td class="acoes" data-rotulo="Ações">
+              <a class="botao botao--secundario botao--pequeno" href="item-form-editar.html">Editar</a>
+              <form action="admin-itens.html" method="post">
+                <input type="hidden" name="csrf_token" value="exemplo">
+                <input type="hidden" name="id" value="12">
+                <button class="botao botao--secundario botao--pequeno" type="submit">Marcar como devolvido</button>
+              </form>
+              <form action="admin-itens.html" method="post">
+                <input type="hidden" name="csrf_token" value="exemplo">
+                <input type="hidden" name="id" value="12">
+                <button class="botao botao--perigo-suave botao--pequeno" type="submit">Excluir</button>
+              </form>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="celula-item" data-rotulo="Item">
+              <img class="miniatura" src="img/garrafa.svg" alt="" width="800" height="600">
+              <div>
+                <strong>Garrafa térmica verde</strong>
+              </div>
+            </td>
+            <td data-rotulo="Categoria">Outro</td>
+            <td data-rotulo="Local">Quadra, arquibancada</td>
+            <td data-rotulo="Data">08/12/2026</td>
+            <td data-rotulo="Status"><span class="selo selo--disponivel">Disponível</span></td>
+            <td class="acoes" data-rotulo="Ações">
+              <a class="botao botao--secundario botao--pequeno" href="item-form-editar.html">Editar</a>
+              <form action="admin-itens.html" method="post">
+                <input type="hidden" name="csrf_token" value="exemplo">
+                <input type="hidden" name="id" value="11">
+                <button class="botao botao--secundario botao--pequeno" type="submit">Marcar como devolvido</button>
+              </form>
+              <form action="admin-itens.html" method="post">
+                <input type="hidden" name="csrf_token" value="exemplo">
+                <input type="hidden" name="id" value="11">
+                <button class="botao botao--perigo-suave botao--pequeno" type="submit">Excluir</button>
+              </form>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="celula-item" data-rotulo="Item">
+              <img class="miniatura" src="img/casaco.svg" alt="" width="800" height="600">
+              <div>
+                <strong>Casaco cinza</strong>
+              </div>
+            </td>
+            <td data-rotulo="Categoria">Roupa</td>
+            <td data-rotulo="Local">Bloco C, auditório</td>
+            <td data-rotulo="Data">07/12/2026</td>
+            <td data-rotulo="Status"><span class="selo selo--devolvido">Devolvido</span></td>
+            <td class="acoes" data-rotulo="Ações">
+              <a class="botao botao--secundario botao--pequeno" href="item-form-editar.html">Editar</a>
+              <form action="admin-itens.html" method="post">
+                <input type="hidden" name="csrf_token" value="exemplo">
+                <input type="hidden" name="id" value="10">
+                <button class="botao botao--secundario botao--pequeno" type="submit">Marcar como disponível</button>
+              </form>
+              <form action="admin-itens.html" method="post">
+                <input type="hidden" name="csrf_token" value="exemplo">
+                <input type="hidden" name="id" value="10">
+                <button class="botao botao--perigo-suave botao--pequeno" type="submit">Excluir</button>
+              </form>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="celula-item" data-rotulo="Item">
+              <img class="miniatura" src="img/mochila.svg" alt="" width="800" height="600">
+              <div>
+                <strong>Mochila preta</strong>
+              </div>
+            </td>
+            <td data-rotulo="Categoria">Mochila</td>
+            <td data-rotulo="Local">Bloco D, laboratório 3</td>
+            <td data-rotulo="Data">06/12/2026</td>
+            <td data-rotulo="Status"><span class="selo selo--disponivel">Disponível</span></td>
+            <td class="acoes" data-rotulo="Ações">
+              <a class="botao botao--secundario botao--pequeno" href="item-form-editar.html">Editar</a>
+              <form action="admin-itens.html" method="post">
+                <input type="hidden" name="csrf_token" value="exemplo">
+                <input type="hidden" name="id" value="9">
+                <button class="botao botao--secundario botao--pequeno" type="submit">Marcar como devolvido</button>
+              </form>
+              <form action="admin-itens.html" method="post">
+                <input type="hidden" name="csrf_token" value="exemplo">
+                <input type="hidden" name="id" value="9">
+                <button class="botao botao--perigo-suave botao--pequeno" type="submit">Excluir</button>
+              </form>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="celula-item" data-rotulo="Item">
+              <img class="miniatura" src="img/chave.svg" alt="" width="800" height="600">
+              <div>
+                <strong>Chave da sala 12</strong>
+              </div>
+            </td>
+            <td data-rotulo="Categoria">Chave</td>
+            <td data-rotulo="Local">Bloco A, secretaria</td>
+            <td data-rotulo="Data">06/12/2026</td>
+            <td data-rotulo="Status"><span class="selo selo--disponivel">Disponível</span></td>
+            <td class="acoes" data-rotulo="Ações">
+              <a class="botao botao--secundario botao--pequeno" href="item-form-editar.html">Editar</a>
+              <form action="admin-itens.html" method="post">
+                <input type="hidden" name="csrf_token" value="exemplo">
+                <input type="hidden" name="id" value="7">
+                <button class="botao botao--secundario botao--pequeno" type="submit">Marcar como devolvido</button>
+              </form>
+              <form action="admin-itens.html" method="post">
+                <input type="hidden" name="csrf_token" value="exemplo">
+                <input type="hidden" name="id" value="7">
+                <button class="botao botao--perigo-suave botao--pequeno" type="submit">Excluir</button>
+              </form>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="celula-item" data-rotulo="Item">
+              <img class="miniatura" src="img/fone.svg" alt="" width="800" height="600">
+              <div>
+                <strong>Fone sem fio branco</strong>
+              </div>
+            </td>
+            <td data-rotulo="Categoria">Eletrônico</td>
+            <td data-rotulo="Local">Bloco B, sala 5</td>
+            <td data-rotulo="Data">05/12/2026</td>
+            <td data-rotulo="Status"><span class="selo selo--devolvido">Devolvido</span></td>
+            <td class="acoes" data-rotulo="Ações">
+              <a class="botao botao--secundario botao--pequeno" href="item-form-editar.html">Editar</a>
+              <form action="admin-itens.html" method="post">
+                <input type="hidden" name="csrf_token" value="exemplo">
+                <input type="hidden" name="id" value="6">
+                <button class="botao botao--secundario botao--pequeno" type="submit">Marcar como disponível</button>
+              </form>
+              <form action="admin-itens.html" method="post">
+                <input type="hidden" name="csrf_token" value="exemplo">
+                <input type="hidden" name="id" value="6">
+                <button class="botao botao--perigo-suave botao--pequeno" type="submit">Excluir</button>
+              </form>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="celula-item" data-rotulo="Item">
+              <img class="miniatura" src="img/documento.svg" alt="" width="800" height="600">
+              <div>
+                <strong>Pasta com documentos</strong>
+              </div>
+            </td>
+            <td data-rotulo="Categoria">Documento</td>
+            <td data-rotulo="Local">Biblioteca, balcão</td>
+            <td data-rotulo="Data">04/12/2026</td>
+            <td data-rotulo="Status"><span class="selo selo--disponivel">Disponível</span></td>
+            <td class="acoes" data-rotulo="Ações">
+              <a class="botao botao--secundario botao--pequeno" href="item-form-editar.html">Editar</a>
+              <form action="admin-itens.html" method="post">
+                <input type="hidden" name="csrf_token" value="exemplo">
+                <input type="hidden" name="id" value="8">
+                <button class="botao botao--secundario botao--pequeno" type="submit">Marcar como devolvido</button>
+              </form>
+              <form action="admin-itens.html" method="post">
+                <input type="hidden" name="csrf_token" value="exemplo">
+                <input type="hidden" name="id" value="8">
+                <button class="botao botao--perigo-suave botao--pequeno" type="submit">Excluir</button>
+              </form>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="celula-item" data-rotulo="Item">
+              <img class="miniatura" src="img/casaco.svg" alt="" width="800" height="600">
+              <div>
+                <strong>Casaco jeans</strong>
+              </div>
+            </td>
+            <td data-rotulo="Categoria">Roupa</td>
+            <td data-rotulo="Local">Bloco C, pátio</td>
+            <td data-rotulo="Data">03/12/2026</td>
+            <td data-rotulo="Status"><span class="selo selo--disponivel">Disponível</span></td>
+            <td class="acoes" data-rotulo="Ações">
+              <a class="botao botao--secundario botao--pequeno" href="item-form-editar.html">Editar</a>
+              <form action="admin-itens.html" method="post">
+                <input type="hidden" name="csrf_token" value="exemplo">
+                <input type="hidden" name="id" value="5">
+                <button class="botao botao--secundario botao--pequeno" type="submit">Marcar como devolvido</button>
+              </form>
+              <form action="admin-itens.html" method="post">
+                <input type="hidden" name="csrf_token" value="exemplo">
+                <input type="hidden" name="id" value="5">
+                <button class="botao botao--perigo-suave botao--pequeno" type="submit">Excluir</button>
+              </form>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="celula-item" data-rotulo="Item">
+              <img class="miniatura" src="img/sem-foto.svg" alt="" width="800" height="600">
+              <div>
+                <strong>Guarda-chuva preto</strong>
+              </div>
+            </td>
+            <td data-rotulo="Categoria">Outro</td>
+            <td data-rotulo="Local">Bloco E, entrada</td>
+            <td data-rotulo="Data">02/12/2026</td>
+            <td data-rotulo="Status"><span class="selo selo--disponivel">Disponível</span></td>
+            <td class="acoes" data-rotulo="Ações">
+              <a class="botao botao--secundario botao--pequeno" href="item-form-editar.html">Editar</a>
+              <form action="admin-itens.html" method="post">
+                <input type="hidden" name="csrf_token" value="exemplo">
+                <input type="hidden" name="id" value="4">
+                <button class="botao botao--secundario botao--pequeno" type="submit">Marcar como devolvido</button>
+              </form>
+              <form action="admin-itens.html" method="post">
+                <input type="hidden" name="csrf_token" value="exemplo">
+                <input type="hidden" name="id" value="4">
+                <button class="botao botao--perigo-suave botao--pequeno" type="submit">Excluir</button>
+              </form>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="celula-item" data-rotulo="Item">
+              <img class="miniatura" src="img/documento.svg" alt="" width="800" height="600">
+              <div>
+                <strong>Caderno universitário</strong>
+              </div>
+            </td>
+            <td data-rotulo="Categoria">Documento</td>
+            <td data-rotulo="Local">Biblioteca, mesa 8</td>
+            <td data-rotulo="Data">01/12/2026</td>
+            <td data-rotulo="Status"><span class="selo selo--disponivel">Disponível</span></td>
+            <td class="acoes" data-rotulo="Ações">
+              <a class="botao botao--secundario botao--pequeno" href="item-form-editar.html">Editar</a>
+              <form action="admin-itens.html" method="post">
+                <input type="hidden" name="csrf_token" value="exemplo">
+                <input type="hidden" name="id" value="3">
+                <button class="botao botao--secundario botao--pequeno" type="submit">Marcar como devolvido</button>
+              </form>
+              <form action="admin-itens.html" method="post">
+                <input type="hidden" name="csrf_token" value="exemplo">
+                <input type="hidden" name="id" value="3">
+                <button class="botao botao--perigo-suave botao--pequeno" type="submit">Excluir</button>
+              </form>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="celula-item" data-rotulo="Item">
+              <img class="miniatura" src="img/sem-foto.svg" alt="" width="800" height="600">
+              <div>
+                <strong>Óculos de grau</strong>
+              </div>
+            </td>
+            <td data-rotulo="Categoria">Outro</td>
+            <td data-rotulo="Local">Bloco A, sala 3</td>
+            <td data-rotulo="Data">30/11/2026</td>
+            <td data-rotulo="Status"><span class="selo selo--devolvido">Devolvido</span></td>
+            <td class="acoes" data-rotulo="Ações">
+              <a class="botao botao--secundario botao--pequeno" href="item-form-editar.html">Editar</a>
+              <form action="admin-itens.html" method="post">
+                <input type="hidden" name="csrf_token" value="exemplo">
+                <input type="hidden" name="id" value="2">
+                <button class="botao botao--secundario botao--pequeno" type="submit">Marcar como disponível</button>
+              </form>
+              <form action="admin-itens.html" method="post">
+                <input type="hidden" name="csrf_token" value="exemplo">
+                <input type="hidden" name="id" value="2">
+                <button class="botao botao--perigo-suave botao--pequeno" type="submit">Excluir</button>
+              </form>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="celula-item" data-rotulo="Item">
+              <img class="miniatura" src="img/sem-foto.svg" alt="" width="800" height="600">
+              <div>
+                <strong>Cartão de transporte</strong>
+              </div>
+            </td>
+            <td data-rotulo="Categoria">Documento</td>
+            <td data-rotulo="Local">Portaria principal</td>
+            <td data-rotulo="Data">29/11/2026</td>
+            <td data-rotulo="Status"><span class="selo selo--disponivel">Disponível</span></td>
+            <td class="acoes" data-rotulo="Ações">
+              <a class="botao botao--secundario botao--pequeno" href="item-form-editar.html">Editar</a>
+              <form action="admin-itens.html" method="post">
+                <input type="hidden" name="csrf_token" value="exemplo">
+                <input type="hidden" name="id" value="1">
+                <button class="botao botao--secundario botao--pequeno" type="submit">Marcar como devolvido</button>
+              </form>
+              <form action="admin-itens.html" method="post">
+                <input type="hidden" name="csrf_token" value="exemplo">
+                <input type="hidden" name="id" value="1">
+                <button class="botao botao--perigo-suave botao--pequeno" type="submit">Excluir</button>
+              </form>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="texto-suave texto-pequeno nota-rodape">
+      A lista administrativa não tem paginação no MVP e mostra também os itens devolvidos.
+    </p>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape-conteudo">
+      <span>FindIt — Mural de objetos achados do campus</span>
+      <span>Protótipo visual · F5</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Protótipo visual do detalhe do item do FindIt.">
+  <title>Mochila azul — FindIt</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <a class="marca" href="mural.html" aria-label="FindIt — mural">
+        <span>Find</span><span class="marca-it">It</span><span class="marca-ponto" aria-hidden="true"></span>
+      </a>
+      <nav class="menu" aria-label="Principal">
+        <a href="mural.html" aria-current="page">Mural</a>
+        <a class="menu-sair" href="login.html">Sair</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="container pagina">
+    <a class="voltar" href="mural.html">
+      <span aria-hidden="true">←</span> Voltar ao mural
+    </a>
+
+    <article class="detalhe" aria-labelledby="titulo-item">
+      <img class="detalhe-foto" src="img/mochila.svg"
+           alt="Mochila azul com bolso frontal, fotografada sobre fundo claro"
+           width="800" height="600">
+
+      <div class="detalhe-info">
+        <div class="detalhe-topo">
+          <span class="selo selo--disponivel">Disponível</span>
+          <h1 id="titulo-item">Mochila azul</h1>
+          <p class="texto-suave">Cadastrada em 12/12/2026</p>
+        </div>
+
+        <dl class="meta">
+          <div>
+            <dt>Categoria</dt>
+            <dd>Mochila</dd>
+          </div>
+          <div>
+            <dt>Local encontrado</dt>
+            <dd>Bloco B, corredor do 1º andar</dd>
+          </div>
+          <div>
+            <dt>Data encontrada</dt>
+            <dd>11/12/2026</dd>
+          </div>
+        </dl>
+
+        <section class="descricao" aria-labelledby="titulo-descricao">
+          <h2 id="titulo-descricao">Descrição</h2>
+          <p>
+            Mochila azul-escura com bolso frontal e zíper prateado. Havia um
+            caderno e uma garrafa dentro. Foi encontrada perto da escada, no
+            corredor do 1º andar do Bloco B, no fim da tarde.
+          </p>
+        </section>
+
+        <aside class="contato" aria-labelledby="titulo-retirada">
+          <h2 id="titulo-retirada">Como retirar</h2>
+          <p>Para retirar, procure a secretaria no horário de atendimento.</p>
+          <p class="contato-titulo">Secretaria — Bloco G, CAE, sala 38</p>
+          <p>
+            <a href="tel:+551188888888">(11) 8888-8888</a>
+            <span aria-hidden="true"> · </span>
+            <a href="mailto:secretaria@ifsp.edu.br">secretaria@ifsp.edu.br</a>
+          </p>
+          <p>Seg à Sex, 7h–18h</p>
+        </aside>
+
+        <div class="detalhe-acoes">
+          <a class="botao botao--secundario" href="mural.html">
+            <span aria-hidden="true">←</span> Voltar ao mural
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape-conteudo">
+      <span>FindIt — Mural de objetos achados do campus</span>
+      <span>Protótipo visual · F4</span>
+    </div>
+  </footer>
+</body>
+</html>

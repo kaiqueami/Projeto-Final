@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Mochila azul">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eaf3ee"/>
+      <stop offset="1" stop-color="#d3e6da"/>
+    </linearGradient>
+    <linearGradient id="corpo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3d74a5"/>
+      <stop offset="1" stop-color="#28547e"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="656" cy="112" r="126" fill="#ffffff" opacity=".32"/>
+  <circle cx="126" cy="502" r="92" fill="#ffffff" opacity=".22"/>
+  <ellipse cx="400" cy="524" rx="178" ry="20" fill="#0f5132" opacity=".12"/>
+
+  <path d="M322 184c-31 56-38 188-19 286" fill="none" stroke="#234a70" stroke-width="38" stroke-linecap="round"/>
+  <path d="M478 184c31 56 38 188 19 286" fill="none" stroke="#234a70" stroke-width="38" stroke-linecap="round"/>
+
+  <path d="M352 158c0-36 96-36 96 0" fill="none" stroke="#234a70" stroke-width="18" stroke-linecap="round"/>
+
+  <rect x="248" y="150" width="304" height="352" rx="66" fill="url(#corpo)"/>
+  <path d="M258 226c48-60 236-60 284 0v54c-92-35-192-35-284 0z" fill="#467fb0"/>
+  <path d="M290 232c66-38 154-38 220 0" fill="none" stroke="#1d4367" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+
+  <rect x="312" y="326" width="176" height="124" rx="34" fill="#234f78"/>
+  <path d="M330 358h140" fill="none" stroke="#5d92bd" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="448" cy="358" r="8" fill="#d9e9f4"/>
+  <rect x="334" y="300" width="132" height="18" rx="9" fill="#1d4367" opacity=".55"/>
+
+  <rect x="370" y="398" width="60" height="28" rx="8" fill="#dff2e6"/>
+  <path d="M385 412h30" stroke="#146c43" stroke-width="6" stroke-linecap="round"/>
+
+  <path d="M270 478c42 22 218 22 260 0" fill="none" stroke="#173a59" stroke-width="8" stroke-linecap="round" opacity=".35"/>
+</svg>
