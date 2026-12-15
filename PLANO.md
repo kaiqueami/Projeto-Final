@@ -29,7 +29,7 @@ O `PRODUCT.md` não define estes pontos. Estas são as definições fechadas par
 | D5 | Itens por página | 12 |
 | D6 | Ordem padrão da lista | Mais recentes primeiro (`criado_em DESC`) |
 | D7 | Foto | Obrigatória no cadastro; JPG, PNG ou WEBP até 2 MB |
-| D8 | Seed da secretaria | `secretaria@ifsp.edu.br` / senha `FindIt@2026` (somente ambiente local/demo) |
+| D8 | Seed da secretaria | `secretaria@ifsp.edu.br` / senha `FindIt@2026` (somente ambiente local/demo). É a **única** conta com perfil `admin`; o cadastro recusa esse e-mail e cria apenas usuários comuns. |
 | D9 | Redefinição de senha pelo admin | Admin define uma senha temporária e comunica presencialmente; sem tela de troca obrigatória (fora do escopo) |
 
 > **D1 — regra de validação (opção B):** no cadastro, separar a parte após o `@` e aceitar somente se for exatamente `ifsp.edu.br` **ou** terminar em `.ifsp.edu.br` (comparação case-insensitive). Assim, `joao@ifsp.edu.br` ✅, `joao@aluno.ifsp.edu.br` ✅, `joao@gmail.com` ❌ e `joao@fakeifsp.edu.br` ❌. A validação é sempre no servidor; o `pattern` do HTML é apenas ajuda visual.
@@ -160,8 +160,8 @@ FindIt/
   **Pronto quando:** enviar campos vazios mostra mensagens de validação e não grava nada.
 
 - [ ] **T2.3 — `cadastro.php` (processamento)**
-  Validar domínio institucional no servidor, e-mail único e senha mínima; gravar com `password_hash`.
-  **Pronto quando:** e-mail fora do domínio e e-mail repetido são recusados; e-mail válido cria usuário com senha criptografada.
+  Validar domínio institucional no servidor, e-mail único e senha mínima; recusar o e-mail reservado da secretaria (D8); gravar com `password_hash` e perfil `comum`.
+  **Pronto quando:** e-mail fora do domínio, e-mail repetido e e-mail da secretaria são recusados; e-mail válido cria usuário comum com senha criptografada.
 
 - [ ] **T2.4 — `login.php` (formulário + processamento)**
   `password_verify`, `session_regenerate_id`, mensagem de erro genérica.
@@ -232,8 +232,10 @@ FindIt/
 ## Fase 6 — F5: CRUD de itens + redefinir senha (admin)
 
 - [ ] **T6.1 — Bloqueio de `admin/`**
-  Todas as páginas de `admin/` chamam `exigirAdmin()`.
-  **Pronto quando:** usuário comum recebe 403/redirecionamento ao abrir qualquer URL de `admin/`.
+  Todas as páginas de `admin/` chamam `exigirAdmin()`, que verifica o perfil
+  `admin` da sessão (somente `secretaria@ifsp.edu.br`), nunca o domínio do e-mail.
+  **Pronto quando:** qualquer usuário comum, mesmo com e-mail `@ifsp.edu.br` ou
+  `@aluno.ifsp.edu.br`, recebe 403/redirecionamento ao abrir qualquer URL de `admin/`.
 
 - [ ] **T6.2 — Lista administrativa**
   Tabela com todos os itens e ações (editar, excluir, status).
