@@ -1,4 +1,4 @@
-# AGENTS.md — Regras de trabalho do projeto FindIt
+﻿# AGENTS.md — Regras de trabalho do projeto FindIt
 
 > Leia junto com `PRODUCT.md` (o que construir) e `PLANO.md` (em que ordem).
 > Em caso de conflito: `PRODUCT.md` define escopo, `AGENTS.md` define como trabalhar.
@@ -77,7 +77,11 @@
 - HTML semântico (`header`, `main`, `nav`, `section`, `article`), idioma `pt-BR`.
 - CSS em `assets/css/estilo.css`; sem estilo inline, exceto caso justificado.
 - Layout responsivo primeiro para celular (mínimo testado: 375 px).
-- JS em `assets/js/app.js`, sem dependências; usado apenas para confirmação e prévia de imagem.
+- JS em `assets/js/app.js`, sem dependências (Vanilla JS). Pode ser usado em todas as páginas para melhorar interação/UX (validação de formulários no cliente, filtros, prévia de imagem, confirmações, feedback visual), desde que:
+  - a funcionalidade continue operando sem JS quando possível (progressive enhancement);
+  - **não substitua** validação, autorização, CSRF e regras de negócio no servidor;
+  - não adicione bibliotecas/CDNs de JS de terceiros (além das já previstas no protótipo);
+  - mantenha acessibilidade (`aria-invalid`, `aria-live`, foco, teclado).
 - Formulários com `label` associado, `required` onde couber e validação **também no servidor**.
 - Toda saída dinâmica no HTML passa por `e()` (`htmlspecialchars`).
 
