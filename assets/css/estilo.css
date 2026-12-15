@@ -1,0 +1,33 @@
+﻿/* Ajustes pontuais da página de abertura (complemento ao FlyonUI/Tailwind). */
+:root {
+  --cor-foco: #0b63ce;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Foco visível forte para navegação por teclado */
+:focus-visible {
+  outline: 3px solid var(--cor-foco);
+  outline-offset: 2px;
+}
+
+/* Garante alvo de toque confortável em links do menu */
+.menu a,
+.navbar a.btn {
+  min-height: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
