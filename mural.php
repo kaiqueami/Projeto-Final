@@ -54,7 +54,7 @@
         <p class="mt-3 text-base-content/70 max-w-2xl">Consulte os itens entregues à secretaria. Encontrou algo seu? Abra o item para ver como retirar.</p>
       </div>
       <div class="rounded-2xl bg-base-100 border border-base-300/60 px-4 py-3 text-sm">
-        <span class="text-base-content/65">Mostrando</span> <strong class="text-base-content">8</strong> <span class="text-base-content/65">itens disponíveis</span>
+        <span class="text-base-content/65">Mostrando</span> <strong class="text-base-content" data-contador-itens>8</strong> <span class="text-base-content/65">itens encontrados (nesta página)</span>
       </div>
     </div>
 
@@ -69,7 +69,7 @@
           <a href="mural.php" class="link link-hover text-sm text-primary font-medium">Limpar filtros</a>
         </div>
 
-        <form action="mural.php" method="get" class="grid gap-4 md:grid-cols-[1fr_220px_auto] md:items-end">
+        <form action="mural.php" method="get" class="grid gap-4 md:grid-cols-[1fr_220px_auto] md:items-end" data-form="filtros-mural">
           <div>
             <label class="label-text font-medium mb-1.5 block" for="busca">Buscar por nome</label>
             <div class="relative">
@@ -116,9 +116,9 @@
         <p class="text-sm text-base-content/60">Página 1 de 2</p>
       </div>
 
-      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" data-lista-itens>
         <!-- Card 1 -->
-        <article class="card bg-base-100 border border-base-300/70 shadow-sm hover:shadow-md transition-shadow">
+        <article class="card bg-base-100 border border-base-300/70 shadow-sm hover:shadow-md transition-shadow" data-item-card data-nome="Mochila preta com caderno" data-categoria="mochila" data-local="Biblioteca">
           <figure class="h-48 bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center text-slate-500">
             <div class="text-center">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-14 w-14 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"></path><path d="M9 6V4"></path><path d="M15 6V4"></path><path d="M9 10h6"></path><path d="M9 14h4"></path></svg>
@@ -144,7 +144,7 @@
         </article>
 
         <!-- Card 2 -->
-        <article class="card bg-base-100 border border-base-300/70 shadow-sm hover:shadow-md transition-shadow">
+        <article class="card bg-base-100 border border-base-300/70 shadow-sm hover:shadow-md transition-shadow" data-item-card data-nome="Chave com chaveiro azul" data-categoria="chave" data-local="Bloco B, corredor">
           <figure class="h-48 bg-gradient-to-br from-amber-50 to-orange-100 flex items-center justify-center text-amber-600">
             <div class="text-center">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-14 w-14 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2l-2 2"></path><path d="M7 7l1.5 1.5"></path><path d="M10 10a5 5 0 1 0 7 7l2-2a5 5 0 0 0-7-7z"></path><path d="M8 8 2 14a3 3 0 0 0 4 4l6-6"></path></svg>
@@ -168,7 +168,7 @@
         </article>
 
         <!-- Card 3 -->
-        <article class="card bg-base-100 border border-base-300/70 shadow-sm hover:shadow-md transition-shadow">
+        <article class="card bg-base-100 border border-base-300/70 shadow-sm hover:shadow-md transition-shadow" data-item-card data-nome="Garrafa térmica azul" data-categoria="outro" data-local="Refeitório">
           <figure class="h-48 bg-gradient-to-br from-sky-50 to-blue-100 flex items-center justify-center text-sky-600">
             <div class="text-center">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-14 w-14 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a2 2 0 0 0 0-4 2 2 0 0 0-4 0 2 2 0 0 0-4 0 2 2 0 0 0-4 0 2 2 0 0 0 0 4"></path><path d="M10 22 7 8"></path><path d="m14 22 3-14"></path><path d="M8 13h8"></path><path d="M9 17h6"></path></svg>
@@ -192,7 +192,7 @@
         </article>
 
         <!-- Card 4 -->
-        <article class="card bg-base-100 border border-base-300/70 shadow-sm hover:shadow-md transition-shadow">
+        <article class="card bg-base-100 border border-base-300/70 shadow-sm hover:shadow-md transition-shadow" data-item-card data-nome="Fone de ouvido preto" data-categoria="eletronico" data-local="Laboratório 2">
           <figure class="h-48 bg-gradient-to-br from-violet-50 to-purple-100 flex items-center justify-center text-violet-600">
             <div class="text-center">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-14 w-14 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"></path></svg>
@@ -216,7 +216,7 @@
         </article>
 
         <!-- Card 5 -->
-        <article class="card bg-base-100 border border-base-300/70 shadow-sm hover:shadow-md transition-shadow">
+        <article class="card bg-base-100 border border-base-300/70 shadow-sm hover:shadow-md transition-shadow" data-item-card data-nome="Cartão de identificação" data-categoria="documento" data-local="Secretaria">
           <figure class="h-48 bg-gradient-to-br from-emerald-50 to-green-100 flex items-center justify-center text-emerald-700">
             <div class="text-center">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-14 w-14 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"></rect><path d="M2 10h20"></path></svg>
@@ -240,7 +240,7 @@
         </article>
 
         <!-- Card 6 -->
-        <article class="card bg-base-100 border border-base-300/70 shadow-sm hover:shadow-md transition-shadow">
+        <article class="card bg-base-100 border border-base-300/70 shadow-sm hover:shadow-md transition-shadow" data-item-card data-nome="Jaqueta jeans" data-categoria="roupa" data-local="Sala 204, Bloco C">
           <figure class="h-48 bg-gradient-to-br from-rose-50 to-pink-100 flex items-center justify-center text-rose-600">
             <div class="text-center">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-14 w-14 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v6"></path><path d="m4.93 10.93 4.24 4.24"></path><path d="M2 18h6"></path><path d="m19.07 10.93-4.24 4.24"></path><path d="M22 18h-6"></path><path d="m9 22 3-8 3 8"></path></svg>
@@ -264,7 +264,7 @@
         </article>
 
         <!-- Card 7 -->
-        <article class="card bg-base-100 border border-base-300/70 shadow-sm hover:shadow-md transition-shadow">
+        <article class="card bg-base-100 border border-base-300/70 shadow-sm hover:shadow-md transition-shadow" data-item-card data-nome="Carregador USB-C branco" data-categoria="eletronico" data-local="Biblioteca, mesa 3">
           <figure class="h-48 bg-gradient-to-br from-cyan-50 to-sky-100 flex items-center justify-center text-cyan-700">
             <div class="text-center">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-14 w-14 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg>
@@ -288,7 +288,7 @@
         </article>
 
         <!-- Card 8 -->
-        <article class="card bg-base-100 border border-base-300/70 shadow-sm hover:shadow-md transition-shadow">
+        <article class="card bg-base-100 border border-base-300/70 shadow-sm hover:shadow-md transition-shadow" data-item-card data-nome="Caderno universitário azul" data-categoria="documento" data-local="Auditório">
           <figure class="h-48 bg-gradient-to-br from-stone-100 to-stone-200 flex items-center justify-center text-stone-600">
             <div class="text-center">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-14 w-14 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
@@ -312,7 +312,11 @@
         </article>
       </div>
 
-      <!-- Paginação -->
+      <div class="hidden mt-6 rounded-2xl border border-dashed border-base-300 bg-base-100 p-8 text-center" data-estado-vazio>
+          <p class="text-lg font-semibold text-base-content">Nenhum item encontrado</p>
+          <p class="mt-2 text-sm text-base-content/65">Tente outro termo ou limpe os filtros para ver todos os itens.</p>
+        </div>
+      
       <nav class="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4" aria-label="Paginação do mural">
         <p class="text-sm text-base-content/65">Mostrando <strong>1-8</strong> de <strong>13</strong> itens</p>
         <div class="join">
@@ -339,6 +343,7 @@
       </div>
     </div>
   </footer>
-  <script src="https://cdn.jsdelivr.net/npm/flyonui@2.4.1/flyonui.js" defer></script>
+  
+  <script src="assets/js/app.js" defer></script>
 </body>
 </html>
