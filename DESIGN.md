@@ -1,12 +1,515 @@
 # DESIGN.md — Diretrizes visuais e componentes (MVP FindIt)
 
-> Complementa `NAVEGACAO.md` (telas, fluxos e estados) e respeita as regras de
-> `AGENTS.md`: CSS único em `assets/css/estilo.css`, JS mínimo em
-> `assets/js/app.js`, sem frameworks, sem CDN, sem fontes externas e sem estilo
-> inline.
+> Complementa `NAVEGACAO.md` (telas, fluxos e estados).
 >
 > **Objetivo visual:** um mural institucional simples, confiável e legível, que
 > funcione bem no celular (375 px) e no computador.
+
+---
+
+## 0. Padrão vigente (revisão de 16/12/2026)
+
+> **Precedência:** esta seção é a fonte atual. As seções 1 a 14 abaixo são a
+> especificação original (CSS puro, sem CDN, verde IFSP) e ficam como
+> **referência histórica**; aplicam-se apenas onde não contradizerem esta seção.
+>
+> **Decisão autorizada pelo usuário em 16/12/2026:** FlyonUI 2.4.1 e Tailwind
+> Browser 4 via CDN passam a ser o padrão do FindIt. Essa autorização substitui,
+> somente para estes dois pacotes, a vedação genérica de `AGENTS.md` §2.
+> Também passam a valer os dados já implementados: banco `FindIt` e conta
+> administradora `admin@findit.com.br` (não `secretaria@ifsp.edu.br`, que segue
+> existindo apenas como contato institucional em D4).
+
+### 0.1 Stack e inclusão obrigatória
+
+Toda página nova deve repetir exatamente este bloco no `<head>` (em `admin/`,
+usar `../assets/css/estilo.css` e `../assets/js/app.js`):
+
+```html
+<link href="https://cdn.jsdelivr.net/npm/flyonui@2.4.1/flyonui.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="stylesheet" href="assets/css/estilo.css">
+```
+
+No `<body>`:
+
+```html
+<body class="min-h-screen bg-base-200 text-base-content font-[system-ui,-apple-system,'Segoe_UI',Roboto,'Helvetica_Neue',Arial,sans-serif]">
+```
+
+`assets/css/estilo.css` é um complemento curto (33 linhas), **não** contém os
+tokens das seções históricas. Hoje ele define apenas:
+
+- `:root { --cor-foco: #0b63ce; }`;
+- `html { scroll-behavior: smooth; }`;
+- `:focus-visible` com `outline: 3px solid var(--cor-foco)` e `outline-offset: 2px`;
+- `.menu a, .navbar a.btn { min-height: 44px; }`;
+- `@media (prefers-reduced-motion: reduce)` desligando animações e scroll suave.
+
+Portanto: cor, espaçamento, raio e tipografia vêm das classes FlyonUI/Tailwind.
+Não inventar variáveis CSS novas sem atualizar esta seção.
+
+### 0.2 Paleta medida no navegador (FlyonUI/Tailwind padrão)
+
+| Elemento | Cor calculada | Origem |
+|----------|---------------|--------|
+| Primário (`.btn-primary`, `.text-primary`) | `#794DFF` | FlyonUI/Tailwind |
+| Texto do primário | `#F3F2FF` | FlyonUI/Tailwind |
+| Fundo da página (`bg-base-200`) | `#F8F7FB` | FlyonUI/Tailwind |
+| Texto principal (`text-base-content`) | `#3F404D` | FlyonUI/Tailwind |
+| Superfície de cards | `#FFFFFF` | FlyonUI/Tailwind |
+| Fundo de badge primário | `#EFEFFF` | FlyonUI/Tailwind |
+
+Raio: botões `6px`; cards `8px`; badge `4px`. Fonte: a do sistema, via classe
+arbitrária do Tailwind; não há fonte externa.
+
+> Essa paleta é **roxo/azulada**, diferente do verde das seções históricas.
+> Para manter consistência, use as classes, não valores hexados soltos.
+
+### 0.3 Estrutura repetível de cabeçalho e rodapé
+
+```html
+<a class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] btn btn-primary shadow-lg" href="#conteudo-principal">Pular para o conteúdo</a>
+
+<header class="bg-base-100 border-b border-base-300/60 sticky top-0 z-50">
+  <nav class="navbar mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 min-h-[72px]" aria-label="Navegação principal">
+    <div class="navbar-start">…logo…</div>
+    <div class="navbar-center hidden lg:flex">
+      <ul class="menu menu-horizontal gap-1 px-1 text-[0.95rem] font-medium">…</ul>
+    </div>
+    <div class="navbar-end gap-2">…Entrar / Criar conta ou Mural / Sair…</div>
+  </nav>
+  <div class="border-t border-base-300/50 lg:hidden">
+    <ul class="menu menu-horizontal flex-wrap justify-center gap-1 px-4 py-2 text-sm font-medium">…</ul>
+  </div>
+</header>
+
+<main id="conteudo-principal" tabindex="-1">…</main>
+<footer class="border-t border-base-300/60 bg-base-100 mt-auto">…</footer>
+```
+
+Regras observadas:
+
+- Logo: bloco `inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-content`
+  com SVG de lupa `aria-hidden="true"`, seguido de `Find<span class="text-primary">It</span>`.
+- Container: `mx-auto max-w-7xl px-4 sm:px-6 lg:px-8` (máximo 1280 px).
+- Menu desktop aparece em `lg` (≥ 1024 px); menu móvel aparece abaixo disso,
+  sem JavaScript e sem `hambúrguer`.
+- Links de menu e botões do navbar têm no mínimo 44 px de altura por
+  `estilo.css`; botões de formulário com `.btn` medem 38 px (ver pendência).
+
+### 0.4 Padrão de botões e componentes
+
+| Uso | Classes |
+|-----|---------|
+| Ação principal | `btn btn-primary font-semibold` (ou `btn btn-primary btn-lg` em hero) |
+| Ação secundária | `btn btn-outline font-semibold` / `btn btn-outline btn-primary font-semibold` |
+| Navegação discreta | `btn btn-ghost btn-sm sm:btn-md font-semibold` |
+| Sair | `btn btn-ghost btn-sm font-semibold` apontando para `logout.php` |
+| Badge/selo | `badge badge-soft badge-primary` (demais variações: `badge-neutral`, `badge-success`) |
+| Cartão | `card bg-base-100 border border-base-300/60 shadow-sm` |
+| Campo | `label label-text font-medium mb-1.5 block` + `input input-bordered w-full` |
+| Alerta | `alert alert-soft alert-success|alert-error|alert-warning` com `role` |
+
+Hierarquia de títulos medida: `h1` com `text-4xl sm:text-5xl font-extrabold`
+(36 px no celular, 48 px no desktop, peso 800); `h2` com `text-base`/`text-lg`
+conforme a seção; corpo 16 px.
+
+### 0.5 Roteiro de revisão página a página
+
+Ordem acordada, com pausa para aprovação após cada ficha:
+
+1. `index.php` — **revisado em 16/12/2026** (ficha abaixo).
+2. `login.php` — **revisado em 16/12/2026** (ficha abaixo).
+3. `cadastro.php` — **revisado em 16/12/2026** (ficha abaixo).
+4. `mural.php` — **revisado em 16/12/2026** (ficha abaixo).
+5. `item.php` — **revisado em 16/12/2026** (ficha abaixo).
+6. `admin/itens.php` — **revisado em 16/12/2026** (ficha abaixo).
+7. `admin/item-form.php` — **revisado em 16/12/2026** (ficha abaixo).
+
+### 0.6 Ficha — `index.php` (home pública)
+
+**Desktop** (viewport 1296 × 886; documento 1281 px de largura):
+
+- Cabeçalho sticky de 84 px; `nav` de 1280 px com padding 12 px 32 px; menu
+  desktop visível e menu móvel oculto.
+- Hero com `grid gap-10 lg:grid-cols-2 lg:gap-14`: duas colunas de 580 px,
+  gap 56 px; padding interno 80 px 32 px; `h1` de 48 px/800 com 180 px de altura.
+- Seções: hero, “Como funciona”, “Itens recentes”, “Contato”, CTA final.
+  Cards de item com 389 px de largura; rodapé branco com borda superior.
+- Recursos externos carregaram com HTTP 200; nenhum erro de console da página.
+
+**Mobile** (moldura de 375 × 812 px; largura útil 360 px pelo scrollbar):
+
+- Logo 114 × 40 px; “Entrar” 64 × 44 px; “Criar conta” 95 × 44 px;
+  menu móvel com três links de 44 px, quebrando em linha.
+- Hero em uma coluna; `h1` de 36 px; botões principais de 46 px de altura e
+  largura total; formulário “Consulta rápida” com inputs de 38 px.
+- **Pendência visual encontrada:** `document.scrollWidth = 426 px` contra
+  360 px de largura útil (rolagem horizontal). Causa medida: o texto
+  “A gente ajuda a encontrar.” tem 387 px de largura mínima e o item do grid
+  não usa `min-w-0`; o formulário e o bloco de estatísticas herdam 398 px.
+  Correção futura sugerida: `min-w-0` no item do grid e/ou quebrar o `h1`.
+  Não alterada nesta revisão, conforme escopo “somente DESIGN.md”.
+- **Pendência de link:** o logo ainda aponta para `abertura.php`, arquivo que
+  não existe no projeto. Nas próximas páginas, usar `mural.php` para usuários
+  logados e `login.php`/`index.php` para visitantes.
+
+### 0.7 Ficha — `login.php` (pública)
+
+**Desktop** (viewport 1296 × 886; documento 886 px, cabe exatamente na tela):
+
+- Cabeçalho de 73 px, `position: static` (não sticky), sem menu central nem
+  menu móvel. Logo aponta para `index.php`; links “Entrar” e “Criar conta”.
+- Cartão centralizado de 448 × 376 px (esquerda 424 px), branco, borda
+  `base-300/60`, raio 8 px. Dentro: badge “Acesso à comunidade”, `h1`
+  “Entrar no FindIt” e o formulário de 382 px de largura.
+- Campos `email` e `senha` de 382 × 38 px, `required`, `autocomplete`
+  `username`/`current-password`, `aria-describedby` próprio; botão “Entrar”
+  de 382 × 38 px; hidden `csrf_token` de 64 caracteres; `action=login.php`,
+  `method=post`.
+- Alerta global começa com `alert alert-soft alert-error mb-2 hidden`,
+  `role="alert"`, `aria-live="polite"`. Com POST inválido, o `hidden` sai e o
+  texto é **“E-mail ou senha inválidos.”** (texto genérico, sem dizer qual
+  campo falhou). Validado por POST de teste.
+- Rodapé de 69 px no topo 809 px com classe `mt-auto`, mas `body` é
+  `display: block` e `margin-top` resolvido é `0`: ele não é realmente
+  empurrado para o fim da página.
+- Sem erros de console e sem requisições falhas; CDN carregou normalmente.
+
+**Mobile** (moldura de 375 × 812 px; largura útil 360 px):
+
+- **Sem rolagem horizontal:** `scrollW = clientW = 360 px`. Há apenas rolagem
+  vertical (`scrollH = 894 px`), esperada.
+- Cabeçalho de 73 px; logo 114 × 40 px; “Entrar” 64 × 44 px; “Criar conta”
+  95 × 44 px (altura de 44 px vinda de `estilo.css`).
+- Cartão de 328 px (margens laterais de 16 px); formulário de 278 px; campos
+  e botão de 278 × 38 px; rodapé de 117 px.
+- Padrão a replicar nas próximas telas de autenticação: cartão centralizado,
+  uma coluna só, botão de envio ocupando toda a largura no celular.
+
+**Pendências observadas (documentadas, não corrigidas):**
+
+- Inputs e botão do formulário medem 38 px, abaixo do alvo de 44 px do
+  `DESIGN.md` histórico; apenas os controles do navbar chegam a 44 px.
+- `mt-auto` não resolve sem `body { display: flex; flex-direction: column }`
+  e `main { flex: 1 }`. Se o rodapé no fim da viewport for desejado, aplicar
+  isso globalmente antes das próximas páginas.
+- `login.php` não emite `aria-invalid` nos campos nem após erro; usa apenas o
+  alerta global. `cadastro.php` já marca `aria-invalid`, então alinhar as
+  próximas telas com o padrão mais acessível.
+
+### 0.8 Ficha — `cadastro.php` (pública)
+
+**Desktop** (viewport 1296 × 886; documento 1281 × 1170 px, com rolagem
+vertical):
+
+- Cabeçalho de 73 px, `static`, igual ao de `login.php`; badge “Primeiro acesso”
+  e `h1` “Criar conta”.
+- Cartão de 512 × 668 px (esquerda 385 px), raio 8 px; formulário de 446 ×
+  602 px. Quatro campos (nome, e-mail, senha, confirmação) de 446 × 38 px,
+  checkbox de 24 × 24 px e botão “Criar conta” de 446 × 38 px.
+- `action=cadastro.php`, `method=post`, `csrf_token` de 64 caracteres,
+  `data-dominio="ifsp.edu.br,aluno.ifsp.edu.br"` (ajuda no cliente; a regra real
+  é no servidor, via `config.php`).
+- Estado inicial: cinco controles com `aria-invalid="false"`; parágrafos de erro
+  `mt-2 text-sm text-error hidden` com `aria-live="polite"`; alerta global
+  `hidden`. Com POST inválido, os parágrafos perdem o `hidden`, surgem classes
+  `input-error`, cinco `aria-invalid="true"` e o alerta global mostra as
+  mensagens concatenadas. Validado por POST de teste.
+- Rodapé de 69 px no topo 1101 px com `mt-auto` resolvido em `0` — mesma
+  pendência de `login.php`. Sem erros de console e sem requisições falhas.
+
+**Mobile** (moldura de 375 × 812 px; largura útil 360 px):
+
+- **Sem rolagem horizontal:** `scrollW = clientW = 360 px`. Rolagem vertical de
+  1231 px, esperada para cinco campos.
+- Cartão de 328 px (margens 16 px); formulário de 278 × 667 px; campos e botão
+  de 278 × 38 px; checkbox de 24 px; rodapé de 117 px.
+- Header idêntico ao do login: logo 114 × 40 px, “Entrar” 64 × 44 px, “Criar
+  conta” 95 × 44 px.
+
+**Padrão a replicar:** formulários mais longos usam `max-w-lg` (512 px no
+desktop), uma única coluna, parágrafos de erro associados por
+`aria-describedby` + `aria-live`, e `aria-invalid="true"` no estado inválido.
+
+**Pendências observadas (documentadas, não corrigidas):**
+
+- Campos e botão de 38 px; checkbox de 24 px — abaixo do alvo de 44 px.
+- Parágrafos de erro usam `aria-live="polite"`, mas não `role="alert"`; o
+  alerta global concentra todas as mensagens em um bloco longo, o que pode
+  ficar verboso em 375 px.
+- `mt-auto` continua sem efeito na prática pelo mesmo motivo de `login.php`.
+
+### 0.9 Ficha — `mural.php` (protegida, pós-login)
+
+**Desktop** (viewport 1296 × 886; documento 1281 × 1696 px):
+
+- Header **sticky** de 85 px (diferente de login/cadastro, que são `static`).
+  Logo `FindIt` 114 × 40 px → `mural.php`; links “Mural” 72 × 44 px,
+  “Administração” 131 × 44 px → `admin/itens.php` e “Sair” 50 × 44 px →
+  `logout.php`. Há duplicatas ocultas dos links de menu para o breakpoint móvel.
+- `h1` “Objetos achados” de 672 × 40 px; blocos “Mural do campus” e
+  “Consulte os itens entregues à secretaria…”. `h2` “Buscar itens” com
+  `text-lg font-bold`.
+- Formulário de busca `form[data-form="filtros-mural"]`: `grid gap-4
+  md:grid-cols-[1fr_220px_auto] md:items-end`, 1166 × 72 px; `input type=search`
+  838 × 38 px, `select` de categoria 220 × 38 px, botão de envio 76 × 38 px.
+- Chips de categoria (`Todas`, `Mochila`, `Eletrônico`, `Documento`, `Chave`,
+  `Roupa`, `Outro`) com `badge badge-soft badge-primary` / `badge-neutral`,
+  altura 24 px, larguras 61–99 px; “Todas” é o estado ativo.
+- Grade de cards `grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`:
+  1216 × 838 px, 4 colunas de 286 px, gap 24 px, 8 cards de 286 × 407 px.
+- Card: `card bg-base-100 border border-base-300/70 shadow-sm hover:shadow-md
+  transition-shadow cursor-pointer`. `figure` de 192 px (`h-48`) com gradiente
+  `from-slate-100 to-slate-200`, ícone SVG de mala e texto “Foto do item” quando
+  não há imagem; badges de categoria (`badge-neutral`) e estado
+  (`badge-success` = “Disponível”); `h3.card-title text-lg` com link para
+  `item.php?id=…`; metadados em `dl space-y-1.5 text-sm text-base-content/70`.
+- Paginação: `<nav aria-label="Paginação do mural">` de 1216 × 30 px,
+  `mt-10 flex flex-col sm:flex-row items-center justify-between gap-4`.
+  Texto “Mostrando **1-8** de **13** itens”; controles em `join`: “Anterior”
+  desabilitado (`btn-disabled`), página `1` ativa (`btn-primary`), página `2` e
+  “Próxima” → `mural.php?pagina=2`.
+- Rodapé branco de 1281 × 109 px no topo 1587 px, `margin-top` resolvido 32 px.
+  `body` continua `display: block`. Sem erros de console e sem requisições
+  falhas; CDN carregou normalmente.
+
+**Mobile** (moldura de 375 × 812 px; largura útil 360 px):
+
+- **Sem rolagem horizontal:** `scrollW = clientW = 360 px`; rolagem vertical de
+  4705 px (8 cards em uma coluna).
+- Header sticky de 360 × 134 px: linha superior com logo 114 × 40 px e “Sair”
+  50 × 44 px; linha inferior com “Mural” 69 × 44 px e “Administração” 124 ×
+  44 px. Mesmo padrão de `index.php` — segunda linha de links, sem
+  “hambúrguer” —, mas com breakpoint `md` em vez de `lg` (`navbar-center
+  hidden md:flex` e linha inferior `md:hidden`). O avatar do usuário aparece
+  só em `sm+`; no celular restam apenas logo, “Sair” e a linha de menu.
+- `h1` de 328 × 36 px; formulário de busca em uma coluna, 294 × 214 px
+  (input, select e botão de 294 × 38 px). Chips quebram em três linhas
+  (2 / 3 / 2 itens), todos com 24 px de altura.
+- Cards em uma coluna, 328 px de largura e 407 px de altura; paginação de
+  328 × 66 px; rodapé de 360 × 173 px.
+
+**Padrão a replicar:** página protegida com header sticky de duas linhas no
+celular; grade responsiva `1 → 2 → 3 → 4` colunas; filtros por chip em links
+GET (`mural.php?categoria=…`) e cards clicáveis por inteiro.
+
+**Comportamento JS observado (documentado, não alterado):** `app.js` faz
+`preventDefault()` no submit do formulário de busca e filtra apenas os cards já
+carregados nesta página; atualiza `data-contador-itens` (linha “Mostrando 8
+itens encontrados (nesta página)”) e alterna `data-estado-vazio`. O texto da
+paginação (“1-8 de 13”) é estático e não é atualizado. O clique em qualquer
+parte do card redireciona para o `a[href*="item.php"]` interno.
+
+**Pendências observadas (documentadas, não corrigidas):**
+
+- Inputs, select e botão de busca medem 38 px, abaixo do alvo de 44 px.
+- Chips medem 24 px de altura e quebram em três linhas no celular; se o alvo
+  de 44 px for exigido, será preciso revisar o espaçamento do filtro.
+- `figure` dos cards tem altura fixa de 192 px; conferir recorte de imagem
+  quando houver fotos reais (hoje o seed só mostra o placeholder).
+- Busca e filtro no cliente podem divergir da paginação do servidor; manter
+  a filtragem no servidor para páginas futuras com mais de uma página.
+
+### 0.10 Ficha — `item.php` (protegida, detalhe)
+
+**Desktop** (viewport 1296 × 886; documento 1281 × 1302 px):
+
+- Header sticky de 85 px, igual ao do mural, **mas sem a linha inferior de
+  menu**: `navbar-center hidden md:flex` e nenhum `md:hidden` complementar.
+  Logo → `mural.php`, “Mural”, “Administração”, “Sair”; avatar do usuário em
+  `sm+`.
+- Breadcrumb `<nav aria-label="Breadcrumb">` de 1216 × 20 px no topo 125 px:
+  `Mural / Mochila / Mochila preta com caderno`, com separadores `/` e
+  `aria-current="page"` no último item; links `link link-hover hover:text-primary`.
+- Corpo em `grid gap-8 lg:grid-cols-[1.1fr_0.9fr] items-start`: 1216 × 952 px,
+  colunas de 651 px e 533 px, gap 32 px.
+- Coluna da imagem: card de 651 × 554 px. Placeholder `aspect-[4/3]` de
+  649 × 487 px com gradiente `from-slate-100 to-slate-200`, SVG de mala
+  (`h-24 w-24`), “Foto do item” e “Imagem ilustrativa (protótipo)”. Rodapé do
+  card com “Registrado pela secretaria em 12/05/2026” e badge
+  `badge-success badge-soft` “Disponível para retirada”.
+- Coluna de detalhes: card de 533 × 523 px com badges “Mochila”
+  (`badge-neutral`) e “Disponível” (`badge-success`), `h1` de 475 × 40 px
+  (`text-3xl sm:text-4xl font-extrabold`), descrição em `leading-relaxed`,
+  divisor e `dl grid gap-4 sm:grid-cols-2` com quatro blocos
+  `rounded-2xl bg-base-200/60 p-4` (Categoria, Local onde foi achado, Data,
+  Status). Status usa `text-success`.
+- Ações: “Voltar ao mural” 146 × 38 px (`btn btn-primary`) e “Como retirar”
+  126 × 38 px (`btn btn-outline`), em `card-actions flex-col sm:flex-row`.
+- Card “Como retirar” de 533 × 405 px no topo 716 px: badge `badge-primary`,
+  `h2` “Retirada na secretaria” de 28 px, divisor e `dl` com Local, Telefone
+  (`tel:+551188888888`), E-mail (`mailto:secretaria@ifsp.edu.br` — contato D4,
+  não a conta admin) e Horário. Links de contato medem 24 px de altura.
+- Rodapé de 1281 × 109 px no topo 1193 px. Sem erros de console e sem
+  requisições falhas.
+
+**Mobile** (moldura de 375 × 812 px; largura útil 360 px):
+
+- **Sem rolagem horizontal:** `scrollW = clientW = 360 px`; rolagem vertical de
+  2032 px.
+- Header de 360 × 73 px: **apenas** logo 114 × 40 px e “Sair” 50 × 44 px.
+  Diferente de `mural.php`, os links “Mural” e “Administração” desaparecem
+  abaixo de `md` (não há segunda linha). A navegação de volta depende do
+  breadcrumb ou do botão “Voltar ao mural”.
+- Breadcrumb de 328 × 20 px no topo 105 px; `h1` de 278 × 72 px (quebra em
+  duas linhas).
+- Grade em uma coluna de 328 px, gap 32 px: card da imagem 328 × 336 px
+  (placeholder 326 × 245 px), card de detalhes 328 × 841 px e card “Como
+  retirar” 328 × 433 px.
+- Botões mantêm largura intrínseca (146 × 38 px e 126 × 38 px), não ocupam a
+  largura toda como os formulários. Rodapé de 360 × 153 px.
+
+**Padrão a replicar:** detalhe em duas colunas no desktop (`1.1fr / 0.9fr`),
+uma coluna no celular; breadcrumb com `aria-current="page"`; bloco de retirada
+separado no fim com contatos em `tel:` / `mailto:`.
+
+**Pendências observadas (documentadas, não corrigidas):**
+
+- Header sem menu móvel diverge de `mural.php`; alinhar com a segunda linha
+  `md:hidden` se a navegação precisar ser consistente.
+- Botões de ação e links de contato com 38/24 px, abaixo do alvo de 44 px.
+- Placeholder com `aspect-[4/3]` fixo (487 px no desktop, 245 px no mobile);
+  conferir recorte quando houver foto real.
+- `?id=1'` e `?id=9999` precisam continuar caindo em erro amigável/404 —
+  validado nos casos C2/C3 de F4, não reavaliado visualmente nesta passagem.
+
+### 0.11 Ficha — `admin/itens.php` (protegida, admin)
+
+**Desktop** (viewport 1296 × 886; documento 1281 × 1253 px):
+
+- Header sticky de 85 px, mesmo padrão do mural, mas com caminhos relativos:
+  logo e “Mural” → `../mural.php`, “Administração” → `itens.php`,
+  “Sair” → `../logout.php`. Links de 44 px; avatar em `sm+`.
+- Cabeçalho da página: eyebrow “ADMINISTRAÇÃO”, `h1` “Itens do mural” de
+  469 × 40 px, subtítulo e botão “Novo item” (`btn btn-primary`) de
+  138 × 38 px alinhado ao fim do bloco.
+- Três cartões de estatística em `mt-8 grid gap-4 sm:grid-cols-3`:
+  “Total de itens 13”, “Disponíveis 9”, “Devolvidos 4” — 395 × 102 px cada,
+  gap 16 px.
+- Card “Filtrar itens” de 1216 × 174 px; formulário GET `action=itens.php`
+  com `grid gap-4 md:grid-cols-[1fr_220px_220px_auto] md:items-end` de
+  1166 × 72 px: busca 602 × 38 px, `select` de categoria 220 × 38 px,
+  `select` de status 220 × 38 px (Todos/Disponível/Devolvido) e botão
+  “Filtrar” 76 × 38 px.
+- Card “Lista de itens” de 1216 × 475 px, com badge “Dados fictícios” e
+  tabela `table` de 1214 × 349 px dentro de um wrapper `overflow-x-auto`.
+  Seis colunas: Item, Categoria, Local, Data, Status, Ações; 5 linhas por
+  página. Célula de ações com `text-right`.
+- Ações por linha: “Editar” (`btn btn-ghost btn-xs`) 50 × 24 px →
+  `item-form.php?id=…`; “Marcar devolvido” (`btn-soft btn-warning btn-xs`)
+  111 × 24 px; “Marcar disponível” (`btn-soft btn-success btn-xs`)
+  113 × 24 px; “Excluir” (`btn-soft btn-error btn-xs`) 51 × 24 px. Todos os
+  botões de status/exclusão são `type="button"`, sem formulário nem CSRF.
+- Paginação em `<nav>` com `join`: “Mostrando 5 de 13 itens (exemplo)” e
+  botões “Anterior” (desabilitado), `1` (btn-primary), `2`, `3`, “Próxima”,
+  todos de 30 px de altura. Rodapé de 69 px.
+- Nota visível no fim: “* Protótipo: os botões de status/exclusão são apenas
+  visuais nesta versão (sem backend).” Sem erros de console e sem requisições
+  falhas.
+
+**Mobile** (moldura de 375 × 812 px; largura útil 360 px):
+
+- **Sem rolagem horizontal no documento:** `scrollW = clientW = 360 px`;
+  rolagem vertical de 2165 px.
+- Header sticky de 360 × 134 px: linha superior com logo 114 × 40 px e
+  “Sair” 50 × 44 px, linha inferior (`md:hidden`) com “Mural” 69 × 44 px e
+  “Administração” 124 × 44 px — mesmo padrão de `mural.php`.
+- `h1` de 328 × 36 px; “Novo item” ocupa 328 × 38 px (largura toda).
+  Estatísticas empilhadas em uma coluna: três blocos de 328 × 102 px.
+- Card de filtro de 328 × 388 px; form de 294 × 302 px com busca, dois
+  `select` e botão de 294 × 38 px.
+- Card da lista de 328 × 782 px. A tabela **transborda dentro do card**:
+  wrapper `overflow-x-auto` de 326 px visíveis e `scrollWidth = 861 px`.
+  Por isso 63 elementos aparecem além da viewport na medição, mas o documento
+  permanece em 360 px — o scroll é local à tabela.
+- Botões de ação continuam com 24 px de altura e larguras intrínsecas; a
+  paginação quebra em linhas dentro dos 328 px. Rodapé de 360 × 97 px.
+
+**Padrão a replicar:** páginas `admin/` usam o mesmo container e cards do
+mural, com `../` nos links do header, cartões de estatística acima do filtro e
+tabela em wrapper `overflow-x-auto` para não quebrar o layout no celular.
+
+**Estado atual (documentado, não alterado):** ações de status/exclusão ainda
+são apenas visuais — `app.js` mostra `window.confirm()` e não há POST/CSRF nem
+arquivos `*-salvar.php`/`*-excluir.php`. A nota “Dados fictícios” e o rodapé
+“sem backend” refletem o estado real; F5 ainda não foi implementado.
+
+**Pendências observadas (documentadas, não corrigidas):**
+
+- Botões de ação (`btn-xs`) com 24 px e paginação com 30 px, abaixo do alvo
+  de 44 px; a seleção de toque no celular fica difícil.
+- Tabela de 861 px exige rolagem horizontal local; considerar colunas
+  condensadas no celular quando F5 for implementado.
+- Paginação usa `<button>` sem `href`, diferente do mural (que usa links GET);
+  alinhar comportamento e acessibilidade na implementação de F5.
+
+### 0.12 Ficha — `admin/item-form.php` (protegida, admin)
+
+**Desktop** (viewport 1296 × 886; documento 1281 × 1424 px):
+
+- Header sticky de 85 px, idêntico ao de `admin/itens.php` (links com `../`).
+- Breadcrumb “Administração / Novo item” de 832 × 20 px; eyebrow
+  “ADMINISTRAÇÃO”; `h1` “Cadastrar item” de 832 × 40 px e subtítulo.
+- Card de 832 × 986 px com `card-body p-6 sm:p-8`; formulário de 766 × 920 px
+  com `space-y-6`. Seis parágrafos de erro `mt-2 text-sm text-error hidden`
+  (`nome-item-erro`, `categoria-item-erro`, `data-encontrado-erro`,
+  `descricao-item-erro`, `status-item-erro`, `foto-item-erro`) e alerta global
+  `hidden` com `role="alert"` e `aria-live="polite"`.
+- Controles realmente renderizados dentro do formulário: “Local onde foi
+  encontrado” (`input type=text` 766 × 38 px), “Status” (`select` 373 × 38 px,
+  Disponível/Devolvido), “Foto do item” (`input type=file` 373 × 38 px,
+  `accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"`) e botão
+  “Cadastrar item” (`btn btn-primary`) de 140 × 38 px. “Cancelar” é link
+  `btn btn-ghost`. Ações em `flex flex-col-reverse sm:flex-row sm:justify-end`.
+- Bloco de prévia: `rounded-2xl bg-base-200/60 border border-base-300/60 p-4
+  sm:p-5`, caixa de 128 × 96 px (`h-24 w-32`) com SVG de imagem de 32 px e
+  `<img id="preview-foto">` oculta; texto “Pré-visualização da foto (protótipo)”.
+- Formulário: `action="itens.php"`, `method="get"`, `novalidate`,
+  `data-form="item"`, `data-modo="cadastro"` — **sem `enctype` e sem
+  `csrf_token`**. Rodapé de 69 px com “© 2026 FindIt — Administração” e link
+  “Voltar para a lista”.
+- Há um **aviso de console** (sem requisições falhas): “An `<input>` tag was
+  parsed within an open `<select>` tag … add the missing `</select>` end tag”,
+  origem `admin/item-form.php:104`.
+
+**Mobile** (moldura de 375 × 812 px; largura útil 360 px):
+
+- **Sem rolagem horizontal:** `scrollW = clientW = 360 px`; rolagem vertical de
+  1490 px.
+- Header de 360 × 73 px: apenas logo e “Sair” (mesmo padrão de `item.php`,
+  sem a linha inferior de menu).
+- `h1` de 328 × 36 px; formulário de 278 × 982 px; controles de 278 × 38 px;
+  prévia com ícone de 32 px; rodapé de 360 × 97 px.
+
+**Problemas estruturais encontrados (documentados, não corrigidos):**
+
+- Os rótulos “Nome do item”, “Categoria”, “Data em que foi achado” e
+  “Descrição” existem, mas **os controles correspondentes não foram
+  renderizados**: não há `<input id="nome-item">`, `<select
+  id="categoria-item">`, `<input type="date" id="data-encontrado-item">` nem
+  `<textarea id="descricao-item">`. As opções de categoria aparecem como texto
+  solto, e os `for=` dos rótulos apontam para ids inexistentes.
+- O `<select id="status-item">` não é fechado antes do parágrafo de erro e do
+  rótulo de foto; por isso o `input type=file` é analisado dentro do `select` e
+  o navegador emite o aviso acima. O rótulo “Foto do item *” também aparece
+  como texto solto, sem associação com o campo.
+- `?id=1` **não ativa edição**: a página continua com `data-modo="cadastro"`,
+  título “Cadastrar item”, sem valores preenchidos. `item-form.php?id=…`
+  linkado a partir da lista não funciona como editar.
+- `method="get"` sem `enctype` impede upload real; somado à ausência de CSRF,
+  confirma que F5 ainda não foi implementado (coerente com a nota do
+  `admin/itens.php`).
+- Texto da prévia diz “(protótipo)” e “No sistema real…”, embora `app.js` já
+  implemente a prévia no cliente — atualizar o texto quando F5 for feito.
+- Controles e botões de 38 px, abaixo do alvo de 44 px.
+
+**Padrão a recuperar na implementação de F5:** manter o card de 832 px, o
+`grid gap-5 sm:grid-cols-2` para pares de campos, a ordem nome → categoria →
+data → local → descrição → status → foto, a prévia e as ações alinhadas à
+direita no desktop; trocar `method=get` por `post` com CSRF e `enctype`
+multipart, e passar a tratar `?id=` como edição.
 
 ---
 
@@ -40,6 +543,7 @@
 - Opcional: um ponto verde (`•`) após o nome ou uma lupa desenhada em CSS.
   Não usar ícone de biblioteca.
 - O logo é sempre um link para `login.php` (visitante) ou `index.php` (logado).
+  Na home atual ele ainda aponta para `abertura.php` — ver pendência na §0.6.
 
 ### 2.2 Tom de voz
 
@@ -250,8 +754,9 @@ colunas com largura fixa que estourem a tela.
 - **Sair** é um link discreto, não um botão vermelho.
 - **Administração** só é renderizado para admin; a proteção real é
   `exigirAdmin()`.
-- Admin é apenas a conta do seed `secretaria@ifsp.edu.br` (D8); ter e-mail
-  institucional não concede esse perfil.
+- Admin é apenas a conta do seed `admin@findit.com.br` (decisão de 16/12/2026;
+  D8 original era `secretaria@ifsp.edu.br`); ter e-mail institucional não concede
+  esse perfil. `secretaria@ifsp.edu.br` continua apenas no contato D4.
 - Os esquemas ascii deste documento que mostram **Administração** representam a
   visão da secretaria. Na visão de usuário comum, o menu é **Mural · Sair**.
 
