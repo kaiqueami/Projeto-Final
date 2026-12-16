@@ -6,17 +6,11 @@ declare(strict_types=1);
  * Deve ser incluído antes de qualquer saída HTML nas páginas protegidas.
  */
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+require_once __DIR__ . '/funcoes.php';
 
-/** Páginas internas conhecidas: usadas como destino de redirecionamento. */
-const FINDIT_PAGINAS_INTERNAS = [
-    'index.php',
+/** Páginas que podem ser guardadas como destino após o login. */
+const FINDIT_PAGINAS_PROTEGIDAS = [
     'mural.php',
-    'login.php',
-    'cadastro.php',
-    'logout.php',
     'item.php',
     'admin/itens.php',
     'admin/item-form.php',
@@ -47,41 +41,23 @@ function usuarioAtual(): ?array
 /** URL interna da página pedida, para retorno após o login. */
 function urlInternaAtual(): string
 {
-    $caminho = str_replace('\\', '/', (string) ($_SERVER['PHP_SELF'] ?? ''));
-    $caminho = ltrim(preg_replace('/\/{2,}/', '/', $caminho) ?? '', '/');
+    $partes = parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''));
+    $caminho = ltrim(str_replace('\\', '/', (string) ($partes['path'] ?? '')), '/');
 
-    if (!in_array($caminho, FINDIT_PAGINAS_INTERNAS, true)) {
+    if (str_starts_with($caminho, 'FindIt/')) {
+        $caminho = substr($caminho, strlen('FindIt/'));
+    }
+
+    if (!in_array($caminho, FINDIT_PAGINAS_PROTEGIDAS, true)) {
         return 'mural.php';
     }
 
-    $consulta = (string) ($_SERVER['QUERY_STRING'] ?? '');
+    $consulta = (string) ($partes['query'] ?? '');
     if ($consulta !== '' && preg_match('/^[A-Za-z0-9_=&%.?\-]*$/', $consulta)) {
         return $caminho . '?' . $consulta;
     }
 
     return $caminho;
-}
-
-/** Mensagem única exibida na próxima página. */
-function definirFlash(string $tipo, string $mensagem): void
-{
-    $_SESSION['flash'] = [
-        'tipo'     => $tipo,
-        'mensagem' => $mensagem,
-    ];
-}
-
-/** Redireciona somente para uma página interna conhecida. */
-function redirecionarInterno(string $destino): void
-{
-    $caminho = strtok($destino, '?');
-
-    if (!is_string($caminho) || !in_array($caminho, FINDIT_PAGINAS_INTERNAS, true)) {
-        $destino = 'login.php';
-    }
-
-    header('Location: ' . $destino);
-    exit;
 }
 
 /** Exige sessão ativa; guarda a URL pedida e volta ao login se não houver. */
@@ -93,7 +69,7 @@ function exigirLogin(): void
 
     $_SESSION['url_intencao'] = urlInternaAtual();
     definirFlash('aviso', 'Faça login para continuar.');
-    redirecionarInterno('login.php');
+    redirecionar('login.php');
 }
 
 /** Exige perfil de administrador (secretaria). */
@@ -104,6 +80,6 @@ function exigirAdmin(): void
     $usuario = usuarioAtual();
     if ($usuario === null || $usuario['perfil'] !== 'admin') {
         definirFlash('erro', 'Acesso restrito à secretaria.');
-        redirecionarInterno('mural.php');
+        redirecionar('mural.php');
     }
 }

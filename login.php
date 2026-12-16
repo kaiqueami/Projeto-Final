@@ -1,4 +1,56 @@
-﻿<!DOCTYPE html>
+<?php
+declare(strict_types=1);
+require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/conexao.php';
+
+if (estaLogado()) {
+    redirecionar('mural.php');
+}
+
+$erroLogin = '';
+$emailDigitado = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!validarCsrf($_POST['csrf_token'] ?? null)) {
+        $erroLogin = 'Sessão expirada. Recarregue a página e tente novamente.';
+    } else {
+        $emailDigitado = trim((string) ($_POST['email'] ?? ''));
+        $senhaDigitada = (string) ($_POST['senha'] ?? '');
+
+        if ($emailDigitado === '' || $senhaDigitada === '') {
+            $erroLogin = 'Informe e-mail e senha.';
+        } else {
+            try {
+                $stmt = $pdo->prepare(
+                    'SELECT id, nome, email, senha_hash, perfil FROM usuarios WHERE email = :email LIMIT 1'
+                );
+                $stmt->execute([':email' => strtolower($emailDigitado)]);
+                $usuario = $stmt->fetch();
+
+                if ($usuario !== false && password_verify($senhaDigitada, (string) $usuario['senha_hash'])) {
+                    session_regenerate_id(true);
+                    $_SESSION['usuario_id'] = (int) $usuario['id'];
+                    $_SESSION['usuario_nome'] = (string) $usuario['nome'];
+                    $_SESSION['usuario_email'] = (string) $usuario['email'];
+                    $_SESSION['usuario_perfil'] = (string) $usuario['perfil'];
+
+                    $destino = $_SESSION['url_intencao'] ?? 'mural.php';
+                    unset($_SESSION['url_intencao']);
+                    redirecionar($destino);
+                }
+
+                $erroLogin = 'E-mail ou senha inválidos.';
+            } catch (PDOException $e) {
+                error_log('FindIt: falha ao autenticar usuário.');
+                $erroLogin = 'Não foi possível entrar agora. Tente novamente em instantes.';
+            }
+        }
+    }
+}
+
+$tokenCsrf = gerarCsrf();
+?>
+<!DOCTYPE html>
 <html lang="pt-BR" data-theme="light">
 <head>
   <meta charset="UTF-8">
@@ -30,6 +82,7 @@
   </header>
 
   <main id="conteudo-principal" tabindex="-1" class="px-4 py-10 sm:py-14">
+    <?= exibirFlash() ?>
     <div class="mx-auto w-full max-w-md">
       <div class="text-center mb-6">
         <p class="badge badge-soft badge-primary font-semibold mb-4">Acesso à comunidade</p>
@@ -39,13 +92,13 @@
 
       <div class="card bg-base-100 border border-base-300/60 shadow-sm">
         <div class="card-body p-6 sm:p-8">
-          <!-- Exemplo de mensagem de erro (demonstração visual; pode ser removida na integração) -->
-          <div class="alert alert-soft alert-error mb-2 hidden" role="alert" id="erro-geral" aria-live="polite"></div>
+          <div class="alert alert-soft alert-error mb-2 <?= $erroLogin === '' ? 'hidden' : '' ?>" role="alert" id="erro-geral" aria-live="polite"><?= e($erroLogin) ?></div>
 
-          <form action="mural.php" method="get" class="space-y-5" novalidate data-form="login" data-dominio="ifsp.edu.br,aluno.ifsp.edu.br">
+          <form action="login.php" method="post" class="space-y-5" novalidate data-form="login" data-dominio="ifsp.edu.br,aluno.ifsp.edu.br,findit.com.br">
+            <input type="hidden" name="csrf_token" value="<?= e($tokenCsrf) ?>">
             <div>
               <label class="label-text font-medium mb-1.5 block" for="email">E-mail institucional <span class="text-error">*</span></label>
-              <input id="email" name="email" type="email" class="input input-bordered w-full" placeholder="nome@ifsp.edu.br" autocomplete="email" required aria-describedby="ajuda-email email-erro">
+              <input id="email" name="email" type="email" class="input input-bordered w-full" placeholder="nome@ifsp.edu.br" autocomplete="username" required aria-describedby="ajuda-email email-erro" value="<?= e($emailDigitado) ?>">
               <p id="ajuda-email" class="mt-2 text-sm text-base-content/60">Use o e-mail institucional (ex.: nome@ifsp.edu.br ou nome@aluno.ifsp.edu.br).</p>
               <p id="email-erro" class="mt-2 text-sm text-error hidden" aria-live="polite"></p>
             </div>
@@ -76,11 +129,6 @@
           <a href="index.php" class="link link-hover text-sm text-base-content/65">Voltar para a página inicial</a>
         </p>
       </div>
-
-      <div class="mt-8 rounded-2xl bg-base-100 border border-base-300/50 p-4 text-sm text-base-content/65">
-        <p class="font-medium text-base-content/80 mb-1">Dica de acesso (protótipo)</p>
-        <p>Este é um protótipo com dados fictícios. Ao clicar em “Entrar”, você verá o mural de exemplo.</p>
-      </div>
     </div>
   </main>
 
@@ -90,7 +138,7 @@
       <p>Acesso exclusivo com e-mail institucional.</p>
     </div>
   </footer>
-  
+
   <script src="assets/js/app.js" defer></script>
 </body>
 </html>

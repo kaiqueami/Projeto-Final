@@ -35,11 +35,11 @@ exigirLogin(); ?>
       <div class="navbar-end gap-3">
         <div class="hidden sm:flex items-center gap-2 text-sm text-base-content/70 mr-1">
           <span class="avatar placeholder">
-            <span class="bg-primary/10 text-primary rounded-full w-9 h-9 flex items-center justify-center font-semibold">M</span>
+            <span class="bg-primary/10 text-primary rounded-full w-9 h-9 flex items-center justify-center font-semibold"><?= e(mb_substr(usuarioAtual()['nome'] ?? '', 0, 1)) ?></span>
           </span>
-          <span class="max-w-[140px] truncate">Maria Silva</span>
+          <span class="max-w-[140px] truncate"><?= e(usuarioAtual()['nome'] ?? '') ?></span>
         </div>
-        <a href="index.php" class="btn btn-ghost btn-sm font-semibold">Sair</a>
+        <a href="logout.php" class="btn btn-ghost btn-sm font-semibold">Sair</a>
       </div>
     </nav>
     <div class="border-t border-base-300/50 md:hidden">
@@ -51,6 +51,7 @@ exigirLogin(); ?>
   </header>
 
   <main id="conteudo-principal" tabindex="-1" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <?= exibirFlash() ?>
     <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
         <p class="text-sm font-semibold text-primary uppercase tracking-wider">Mural do campus</p>

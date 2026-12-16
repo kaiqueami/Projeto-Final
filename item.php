@@ -1,4 +1,8 @@
-﻿<!DOCTYPE html>
+<?php
+declare(strict_types=1);
+require_once __DIR__ . '/includes/auth.php';
+exigirLogin(); ?>
+<!DOCTYPE html>
 <html lang="pt-BR" data-theme="light">
 <head>
   <meta charset="UTF-8">
@@ -30,15 +34,16 @@
       </div>
       <div class="navbar-end gap-3">
         <div class="hidden sm:flex items-center gap-2 text-sm text-base-content/70 mr-1">
-          <span class="avatar placeholder"><span class="bg-primary/10 text-primary rounded-full w-9 h-9 flex items-center justify-center font-semibold">M</span></span>
-          <span class="max-w-[140px] truncate">Maria Silva</span>
+          <span class="avatar placeholder"><span class="bg-primary/10 text-primary rounded-full w-9 h-9 flex items-center justify-center font-semibold"><?= e(mb_substr(usuarioAtual()['nome'] ?? '', 0, 1)) ?></span></span>
+          <span class="max-w-[140px] truncate"><?= e(usuarioAtual()['nome'] ?? '') ?></span>
         </div>
-        <a href="index.php" class="btn btn-ghost btn-sm font-semibold">Sair</a>
+        <a href="logout.php" class="btn btn-ghost btn-sm font-semibold">Sair</a>
       </div>
     </nav>
   </header>
 
   <main id="conteudo-principal" tabindex="-1" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <?= exibirFlash() ?>
     <nav aria-label="Breadcrumb" class="mb-6">
       <ol class="flex flex-wrap items-center gap-2 text-sm text-base-content/65">
         <li><a href="mural.php" class="link link-hover hover:text-primary">Mural</a></li>

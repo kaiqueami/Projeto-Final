@@ -1,4 +1,8 @@
-﻿<!DOCTYPE html>
+<?php
+declare(strict_types=1);
+require_once __DIR__ . '/../includes/auth.php';
+exigirAdmin(); ?>
+<!DOCTYPE html>
 <html lang="pt-BR" data-theme="light">
 <head>
   <meta charset="UTF-8">
@@ -29,13 +33,14 @@
         </ul>
       </div>
       <div class="navbar-end gap-3">
-        <span class="hidden sm:inline text-sm text-base-content/70">Secretaria</span>
-        <a href="../index.php" class="btn btn-ghost btn-sm font-semibold">Sair</a>
+        <span class="hidden sm:inline text-sm text-base-content/70"><?= e(usuarioAtual()['nome'] ?? 'Secretaria') ?></span>
+        <a href="../logout.php" class="btn btn-ghost btn-sm font-semibold">Sair</a>
       </div>
     </nav>
   </header>
 
   <main id="conteudo-principal" tabindex="-1" class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <?= exibirFlash() ?>
     <nav aria-label="Breadcrumb" class="mb-6">
       <ol class="flex flex-wrap items-center gap-2 text-sm text-base-content/65">
         <li><a href="itens.php" class="link link-hover hover:text-primary">Administração</a></li>
