@@ -1,4 +1,8 @@
-﻿<!DOCTYPE html>
+<?php
+declare(strict_types=1);
+require_once __DIR__ . '/includes/auth.php';
+exigirLogin(); ?>
+<!DOCTYPE html>
 <html lang="pt-BR" data-theme="light">
 <head>
   <meta charset="UTF-8">
