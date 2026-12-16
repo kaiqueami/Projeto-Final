@@ -447,69 +447,69 @@ arquivos `*-salvar.php`/`*-excluir.php`. A nota “Dados fictícios” e o rodap
 
 ### 0.12 Ficha — `admin/item-form.php` (protegida, admin)
 
-**Desktop** (viewport 1296 × 886; documento 1281 × 1424 px):
+> Revisada e corrigida em 16/12/2026. Valores abaixo são do estado atual.
+
+**Desktop** (viewport 1296 × 886; documento 1281 × ~1420 px):
 
 - Header sticky de 85 px, idêntico ao de `admin/itens.php` (links com `../`).
-- Breadcrumb “Administração / Novo item” de 832 × 20 px; eyebrow
-  “ADMINISTRAÇÃO”; `h1` “Cadastrar item” de 832 × 40 px e subtítulo.
-- Card de 832 × 986 px com `card-body p-6 sm:p-8`; formulário de 766 × 920 px
-  com `space-y-6`. Seis parágrafos de erro `mt-2 text-sm text-error hidden`
+- Breadcrumb “Administração / Novo item” (ou “/ Editar item”); eyebrow
+  “ADMINISTRAÇÃO”; `h1` de 832 × 40 px (“Cadastrar item” ou “Editar item”).
+- Card de 832 px com `card-body p-6 sm:p-8`; formulário de 766 px com
+  `space-y-6`. Sete parágrafos de erro `mt-2 text-sm text-error hidden`
   (`nome-item-erro`, `categoria-item-erro`, `data-encontrado-erro`,
-  `descricao-item-erro`, `status-item-erro`, `foto-item-erro`) e alerta global
-  `hidden` com `role="alert"` e `aria-live="polite"`.
-- Controles realmente renderizados dentro do formulário: “Local onde foi
-  encontrado” (`input type=text` 766 × 38 px), “Status” (`select` 373 × 38 px,
-  Disponível/Devolvido), “Foto do item” (`input type=file` 373 × 38 px,
-  `accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"`) e botão
-  “Cadastrar item” (`btn btn-primary`) de 140 × 38 px. “Cancelar” é link
-  `btn btn-ghost`. Ações em `flex flex-col-reverse sm:flex-row sm:justify-end`.
+  `local-item-erro`, `descricao-item-erro`, `status-item-erro`,
+  `foto-item-erro`) e alerta global `hidden` com `role="alert"` e
+  `aria-live="polite"`. Todos os campos começam com `aria-invalid="false"`.
+- Controles: nome (`input type=text` 766 × 38 px), categoria (`select` 373 ×
+  38 px, seis opções), data (`input type=date` 373 × 38 px), local (`input
+  type=text` 766 × 38 px), descrição (`textarea` 766 × 114 px), status
+  (`select` 373 × 38 px) e foto (`input type=file` 373 × 38 px com `accept`
+  JPG/PNG/WEBP). Botão de envio 140 × 38 px; “Cancelar” é `btn btn-ghost`.
+  Ações em `flex flex-col-reverse sm:flex-row sm:justify-end`.
 - Bloco de prévia: `rounded-2xl bg-base-200/60 border border-base-300/60 p-4
-  sm:p-5`, caixa de 128 × 96 px (`h-24 w-32`) com SVG de imagem de 32 px e
-  `<img id="preview-foto">` oculta; texto “Pré-visualização da foto (protótipo)”.
+  sm:p-5`, caixa de 128 × 96 px (`h-24 w-32`) com SVG de 32 px e `<img
+  id="preview-foto">` oculta; texto “A imagem escolhida aparece aqui antes de
+  salvar.”
 - Formulário: `action="itens.php"`, `method="get"`, `novalidate`,
-  `data-form="item"`, `data-modo="cadastro"` — **sem `enctype` e sem
-  `csrf_token`**. Rodapé de 69 px com “© 2026 FindIt — Administração” e link
-  “Voltar para a lista”.
-- Há um **aviso de console** (sem requisições falhas): “An `<input>` tag was
-  parsed within an open `<select>` tag … add the missing `</select>` end tag”,
-  origem `admin/item-form.php:104`.
+  `data-form="item"` e `data-modo="cadastro|edicao"` — **sem `enctype` e sem
+  `csrf_token`**: persistência e upload continuam pendentes de F5.
+  Rodapé de 69 px com “© 2026 FindIt — Administração” e “Voltar para a lista”.
+- Sem avisos de console e sem requisições falhas.
 
 **Mobile** (moldura de 375 × 812 px; largura útil 360 px):
 
 - **Sem rolagem horizontal:** `scrollW = clientW = 360 px`; rolagem vertical de
-  1490 px.
+  1700 px no modo edição.
 - Header de 360 × 73 px: apenas logo e “Sair” (mesmo padrão de `item.php`,
   sem a linha inferior de menu).
-- `h1` de 328 × 36 px; formulário de 278 × 982 px; controles de 278 × 38 px;
-  prévia com ícone de 32 px; rodapé de 360 × 97 px.
+- `h1` de 328 × 36 px; controles de 278 × 38 px (descrição 278 × 114 px),
+  prévia com ícone de 32 px, rodapé de 360 × 97 px.
 
-**Problemas estruturais encontrados (documentados, não corrigidos):**
+**Correções aplicadas em 16/12/2026:**
 
-- Os rótulos “Nome do item”, “Categoria”, “Data em que foi achado” e
-  “Descrição” existem, mas **os controles correspondentes não foram
-  renderizados**: não há `<input id="nome-item">`, `<select
-  id="categoria-item">`, `<input type="date" id="data-encontrado-item">` nem
-  `<textarea id="descricao-item">`. As opções de categoria aparecem como texto
-  solto, e os `for=` dos rótulos apontam para ids inexistentes.
-- O `<select id="status-item">` não é fechado antes do parágrafo de erro e do
-  rótulo de foto; por isso o `input type=file` é analisado dentro do `select` e
-  o navegador emite o aviso acima. O rótulo “Foto do item *” também aparece
-  como texto solto, sem associação com o campo.
-- `?id=1` **não ativa edição**: a página continua com `data-modo="cadastro"`,
-  título “Cadastrar item”, sem valores preenchidos. `item-form.php?id=…`
-  linkado a partir da lista não funciona como editar.
-- `method="get"` sem `enctype` impede upload real; somado à ausência de CSRF,
-  confirma que F5 ainda não foi implementado (coerente com a nota do
-  `admin/itens.php`).
-- Texto da prévia diz “(protótipo)” e “No sistema real…”, embora `app.js` já
-  implemente a prévia no cliente — atualizar o texto quando F5 for feito.
-- Controles e botões de 38 px, abaixo do alvo de 44 px.
+- Restaurados `input#nome-item`, `select#categoria-item`,
+  `input#data-encontrado`, `textarea#descricao-item` e o parágrafo
+  `local-item-erro`; cada rótulo tem `for=` válido e cada controle
+  `aria-describedby` + `aria-invalid="false"`, compatíveis com `app.js`.
+- `<select id="status-item">` fechado corretamente; rótulo e campo de foto
+  associados. O aviso de parse do navegador desapareceu.
+- `?id=` com inteiro positivo conhecido (1–5) agora ativa `data-modo="edicao"`:
+  título/breadcrumb/botão mudam para “Editar item”/“Salvar alterações”, os
+  campos vêm preenchidos, a foto deixa de ser obrigatória e o texto da ajuda
+  diz que a foto atual é mantida. `?id=abc` ou id inexistente mostra aviso
+  amigável e cai no modo cadastro.
+- Validação client-side confirmada: submit vazio bloqueia o envio, mostra o
+  alerta “Revise os campos destacados antes de salvar.” e marca seis campos
+  com `aria-invalid="true"`.
 
-**Padrão a recuperar na implementação de F5:** manter o card de 832 px, o
-`grid gap-5 sm:grid-cols-2` para pares de campos, a ordem nome → categoria →
-data → local → descrição → status → foto, a prévia e as ações alinhadas à
-direita no desktop; trocar `method=get` por `post` com CSRF e `enctype`
-multipart, e passar a tratar `?id=` como edição.
+**Pendências restantes (F5):** `method=get` sem CSRF/`enctype` e sem gravação
+em banco; botões e campos de 38 px, abaixo do alvo de 44 px.
+
+**Padrão a manter na implementação de F5:** card de 832 px, `grid gap-5
+sm:grid-cols-2` para pares de campos, ordem nome → categoria → data → local →
+descrição → status → foto, prévia e ações alinhadas à direita no desktop, além
+do tratamento de `?id=` já existente; trocar `method=get` por `post` com CSRF e
+`enctype` multipart.
 
 ---
 
