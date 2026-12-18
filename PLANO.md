@@ -249,9 +249,9 @@ FindIt/
   Reaproveitar o formulário, mantendo foto atual se nenhuma nova for enviada.
   **Pronto quando:** editar título/local reflete no mural e no detalhe; sem nova foto, a antiga permanece.
 
-- [ ] **T6.5 — Excluir item**
-  Somente via POST com confirmação; remover a foto do disco.
-  **Pronto quando:** item excluído some do mural e a foto não fica órfã em `uploads/`.
+- [ ] **T6.5 — Excluir item (exclusão lógica)**
+  Somente via POST com confirmação; marcar `excluido_em` (não apagar o registro nem remover a foto do disco), para permitir reparo caso o objeto seja entregue para a pessoa errada.
+  **Pronto quando:** item excluído some do mural/detalhe público e não aparece na lista admin por padrão; o registro permanece no banco com `excluido_em` preenchido e a foto permanece em `uploads/` (sem restauração no MVP).
 
 - [ ] **T6.6 — Marcar como devolvido**
   POST que alterna o status conforme D3.

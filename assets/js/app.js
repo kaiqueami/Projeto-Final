@@ -23,10 +23,13 @@
   function emailInstitucional(valor, dominio) {
     var v = normalizarEmail(valor);
     if (!emailFormatoValido(v)) return false;
+    var posicao = v.lastIndexOf('@');
+    if (posicao === -1) return false;
+    var dominioEmail = v.slice(posicao + 1);
     var dominios = dominiosPermitidos(dominio);
     for (var i = 0; i < dominios.length; i++) {
-      var sufixo = '@' + dominios[i];
-      if (v.slice(-sufixo.length) === sufixo) return true;
+      var d = dominios[i];
+      if (dominioEmail === d || dominioEmail.slice(-(d.length + 1)) === '.' + d) return true;
     }
     return false;
   }
@@ -93,7 +96,7 @@
     if (!form) return;
     var email = qs('#email', form);
     var senha = qs('#senha', form);
-    var erroGeral = qs('#erro-geral', form) || qs('#erro-geral');
+    var erroGeral = qs('#erro-login') || qs('#erro-geral', form) || qs('#erro-geral');
     var dominio = form.getAttribute('data-dominio') || DOMINIO_PADRAO;
 
     function validarEmail() {
@@ -329,7 +332,7 @@
       var acao = btn.getAttribute('data-acao');
       var nome = btn.getAttribute('data-nome') || 'este item';
       if (acao === 'excluir') {
-        var ok = window.confirm('Tem certeza que deseja excluir "' + nome + '"? Essa ação não pode ser desfeita.');
+        var ok = window.confirm('Remover "' + nome + '" do mural? O registro e a foto serão preservados.');
         if (!ok) e.preventDefault();
       }
       if (acao === 'devolver') {
@@ -345,17 +348,16 @@
 
   /* ---------- Form de item: prévia de imagem ---------- */
   function initPreviewImagem() {
-    var input = qs('#foto-item');
-    var preview = qs('#preview-foto');
-    var placeholder = qs('#preview-placeholder');
-    if (!input || !preview) return;
+    var input = qs('input[type="file"][data-preview]');
+    if (!input) return;
+    var preview = document.getElementById(input.getAttribute('data-preview'));
+    if (!preview) return;
 
     input.addEventListener('change', function () {
       var file = input.files && input.files[0];
       if (!file) {
         preview.src = '';
         preview.classList.add('hidden');
-        if (placeholder) placeholder.classList.remove('hidden');
         return;
       }
       if (!file.type || file.type.indexOf('image/') !== 0) {
@@ -373,7 +375,6 @@
       var url = URL.createObjectURL(file);
       preview.src = url;
       preview.classList.remove('hidden');
-      if (placeholder) placeholder.classList.add('hidden');
       preview.onload = function () { URL.revokeObjectURL(url); };
     });
   }
@@ -382,16 +383,17 @@
   function initItemForm() {
     var form = qs('form[data-form="item"]');
     if (!form) return;
-    var nome = qs('#nome-item', form);
-    var categoria = qs('#categoria-item', form);
-    var data = qs('#data-encontrado', form);
-    var local = qs('#local-item', form);
-    var descricao = qs('#descricao-item', form);
-    var status = qs('#status-item', form);
-    var foto = qs('#foto-item', form);
+    var nome = qs('#nome', form);
+    var categoria = qs('#categoria_id', form);
+    var data = qs('#data_encontrado', form);
+    var local = qs('#local_encontrado', form);
+    var descricao = qs('#descricao', form);
+    var foto = qs('#foto', form);
+    var id = qs('input[name="id"]', form);
     var erroGeral = qs('#erro-geral', form) || qs('#erro-geral');
 
     function obrigatorio(campo, msg) {
+      if (!campo) return true;
       var v = (campo.value || '').trim();
       if (!v) { mostrarErroCampo(campo, msg); return false; }
       limparErroCampo(campo); return true;
@@ -401,28 +403,27 @@
       if (!campo) return;
       campo.addEventListener('input', function () { limparErroCampo(campo); ocultarErroGeral(erroGeral); });
     });
-    [categoria, data, status, foto].forEach(function (campo) {
+    [categoria, data, foto].forEach(function (campo) {
       if (!campo) return;
       campo.addEventListener('change', function () { limparErroCampo(campo); ocultarErroGeral(erroGeral); });
     });
 
     form.addEventListener('submit', function (e) {
       ocultarErroGeral(erroGeral);
-      var ok = true;
-      if (!obrigatorio(nome, 'Informe o nome do item.')) ok = false;
-      if (!obrigatorio(categoria, 'Selecione uma categoria.')) ok = false;
-      if (!obrigatorio(data, 'Informe a data em que o item foi encontrado.')) ok = false;
-      if (!obrigatorio(local, 'Informe o local onde o item foi encontrado.')) ok = false;
-      if (!obrigatorio(descricao, 'Descreva o item.')) ok = false;
-      if (!obrigatorio(status, 'Selecione o status.')) ok = false;
-      // Foto: obrigatória no cadastro real; no protótipo avisamos mas não bloqueamos se já houver fluxo de edição.
-      if (foto && !foto.value && form.getAttribute('data-modo') !== 'edicao') {
-        mostrarErroCampo(foto, 'Selecione uma foto do item.');
+      var ok = obrigatorio(nome, 'Informe o nome do item.')
+        & obrigatorio(categoria, 'Escolha uma categoria.')
+        & obrigatorio(data, 'Informe a data em que o item foi encontrado.')
+        & obrigatorio(local, 'Informe onde o item foi encontrado.')
+        & obrigatorio(descricao, 'Descreva o item.');
+
+      if (foto && !foto.value && id && id.value === '0') {
+        mostrarErroCampo(foto, 'Envie uma foto do item.');
         ok = false;
       }
+
       if (!ok) {
         e.preventDefault();
-        mostrarErroGeral(erroGeral, 'Revise os campos destacados antes de salvar.');
+        mostrarErroGeral(erroGeral, 'Revise os campos destacados antes de continuar.');
         focarPrimeiroInvalido(form);
       }
     });
