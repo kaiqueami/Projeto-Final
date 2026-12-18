@@ -6,11 +6,11 @@ declare(strict_types=1);
  * Deve ser incluído antes de qualquer saída HTML nas páginas protegidas.
  */
 
-require_once __DIR__ . '/funcoes.php';
+require_once __DIR__ . '/conexao.php';
 
 /** Páginas que podem ser guardadas como destino após o login. */
 const FINDIT_PAGINAS_PROTEGIDAS = [
-    'mural.php',
+    'index.php',
     'item.php',
     'admin/itens.php',
     'admin/item-form.php',
@@ -31,11 +31,30 @@ function usuarioAtual(): ?array
     }
 
     return [
-        'id'     => (int) $_SESSION['usuario_id'],
-        'nome'   => (string) ($_SESSION['usuario_nome'] ?? ''),
-        'email'  => (string) ($_SESSION['usuario_email'] ?? ''),
-        'perfil' => (string) ($_SESSION['usuario_perfil'] ?? 'comum'),
+        'id'         => (int) $_SESSION['usuario_id'],
+        'nome'       => (string) ($_SESSION['usuario_nome'] ?? ''),
+        'email'      => (string) ($_SESSION['usuario_email'] ?? ''),
+        'perfil'     => (string) ($_SESSION['usuario_perfil'] ?? 'comum'),
+        'prontuario' => isset($_SESSION['usuario_prontuario']) ? (string) $_SESSION['usuario_prontuario'] : null,
     ];
+}
+
+/** Consulta situação/perfil do usuário no banco, evitando sessão obsoleta. */
+function dadosAtuaisUsuario(int $id): ?array
+{
+    try {
+        $stmt = conexaoFindIt()->prepare('SELECT perfil, ativo FROM usuarios WHERE id = :id LIMIT 1');
+        $stmt->execute([':id' => $id]);
+        $usuario = $stmt->fetch();
+
+        return $usuario === false ? null : [
+            'perfil' => (string) $usuario['perfil'],
+            'ativo'  => (int) $usuario['ativo'] === 1,
+        ];
+    } catch (PDOException $e) {
+        error_log('FindIt: falha ao validar sessão do usuário.');
+        return null;
+    }
 }
 
 /** URL interna da página pedida, para retorno após o login. */
@@ -48,8 +67,12 @@ function urlInternaAtual(): string
         $caminho = substr($caminho, strlen('FindIt/'));
     }
 
+    if ($caminho === '' || $caminho === 'index.php') {
+        $caminho = 'index.php';
+    }
+
     if (!in_array($caminho, FINDIT_PAGINAS_PROTEGIDAS, true)) {
-        return 'mural.php';
+        return 'index.php';
     }
 
     $consulta = (string) ($partes['query'] ?? '');
@@ -64,7 +87,13 @@ function urlInternaAtual(): string
 function exigirLogin(): void
 {
     if (estaLogado()) {
-        return;
+        $dados = dadosAtuaisUsuario((int) $_SESSION['usuario_id']);
+
+        if ($dados !== null && $dados['ativo']) {
+            return;
+        }
+
+        $_SESSION = [];
     }
 
     $_SESSION['url_intencao'] = urlInternaAtual();
@@ -78,8 +107,10 @@ function exigirAdmin(): void
     exigirLogin();
 
     $usuario = usuarioAtual();
-    if ($usuario === null || $usuario['perfil'] !== 'admin') {
+    $dados = $usuario === null ? null : dadosAtuaisUsuario($usuario['id']);
+
+    if ($usuario === null || $dados === null || $dados['perfil'] !== 'admin') {
         definirFlash('erro', 'Acesso restrito à secretaria.');
-        redirecionar('mural.php');
+        redirecionar('index.php');
     }
 }
