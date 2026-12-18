@@ -13,7 +13,6 @@ const FINDIT_DESTINOS = [
     'login.php',
     'cadastro.php',
     'logout.php',
-    'mural.php',
     'item.php',
     'admin/itens.php',
     'admin/item-form.php',
@@ -36,7 +35,7 @@ function erroAmigavel(string $mensagem, int $codigo = 500): void
     header('Content-Type: text/html; charset=utf-8');
     echo '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">'
         . '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        . '<title>Erro — FindIt</title>'
+        . '<title>Erro - FindIt</title>'
         . '<link rel="stylesheet" href="assets/css/estilo.css"></head>'
         . '<body><main>'
         . '<h1>Não foi possível concluir</h1><p>' . e($mensagem) . '</p>'
@@ -166,4 +165,137 @@ function emailInstitucionalValido(string $email, string $dominio): bool
     $dominioEmail = substr($email, $posicao + 1);
 
     return $dominioEmail === $dominio || str_ends_with($dominioEmail, '.' . $dominio);
+}
+
+/** Normaliza e-mail para comparação/armazenamento. */
+function normalizarEmail(string $email): string
+{
+    return strtolower(trim($email));
+}
+
+/** Normaliza prontuário para comparação/armazenamento. */
+function normalizarProntuario(string $prontuario): string
+{
+    return strtoupper(trim($prontuario));
+}
+
+/** Prontuário no formato GU + 7 dígitos (ex.: GU3077578). */
+function prontuarioValido(string $prontuario): bool
+{
+    return preg_match('/^GU\d{7}$/', normalizarProntuario($prontuario)) === 1;
+}
+
+/** Caminho da foto do item, com imagem padrão como fallback. */
+function caminhoFoto(string $foto): string
+{
+    $foto = trim($foto);
+
+    if ($foto === '' || $foto === 'sem-foto.png') {
+        return 'assets/img/sem-foto.png';
+    }
+
+    if (str_starts_with($foto, 'uploads/') || str_starts_with($foto, 'assets/')) {
+        return $foto;
+    }
+
+    return 'uploads/' . $foto;
+}
+
+/** Data no formato brasileiro para exibição. */
+function formatarData(string $data): string
+{
+    $dataObj = DateTime::createFromFormat('!Y-m-d', $data);
+
+    return $dataObj === false ? $data : $dataObj->format('d/m/Y');
+}
+
+/** Rótulo amigável do status do item. */
+function rotuloStatus(string $status): string
+{
+    return $status === 'devolvido' ? 'Devolvido' : 'Disponível';
+}
+
+/**
+ * Valida e salva a foto do item. Retorna [sucesso, nomeArquivo|null, erro|null].
+ * ACEITA apenas JPG/PNG/WEBP de até 2 MB, com MIME real conferido por finfo.
+ */
+function salvarFotoItem(array $arquivo, bool $obrigatoria, ?string $fotoAtual): array
+{
+    $erroUpload = $arquivo['error'] ?? UPLOAD_ERR_NO_FILE;
+
+    if ($erroUpload === UPLOAD_ERR_NO_FILE) {
+        if ($obrigatoria) {
+            return [false, null, 'A foto é obrigatória.'];
+        }
+
+        return [true, $fotoAtual, null];
+    }
+
+    if (is_array($erroUpload) || $erroUpload !== UPLOAD_ERR_OK) {
+        return [false, null, 'Não foi possível enviar a foto. Verifique o arquivo e tente novamente.'];
+    }
+
+    $tamanho = (int) ($arquivo['size'] ?? 0);
+    if ($tamanho <= 0 || $tamanho > 2 * 1024 * 1024) {
+        return [false, null, 'A foto deve ter no máximo 2 MB.'];
+    }
+
+    $temporario = (string) ($arquivo['tmp_name'] ?? '');
+    if ($temporario === '' || !is_uploaded_file($temporario)) {
+        return [false, null, 'Envio de arquivo inválido.'];
+    }
+
+    $extensao = strtolower(pathinfo((string) ($arquivo['name'] ?? ''), PATHINFO_EXTENSION));
+    $tiposPermitidos = [
+        'jpg'  => 'image/jpeg',
+        'jpeg' => 'image/jpeg',
+        'png'  => 'image/png',
+        'webp' => 'image/webp',
+    ];
+
+    if (!isset($tiposPermitidos[$extensao])) {
+        return [false, null, 'Use uma imagem JPG, PNG ou WEBP.'];
+    }
+
+    $finfo = new finfo(FILEINFO_MIME_TYPE);
+    $mimeReal = (string) $finfo->file($temporario);
+
+    if ($mimeReal !== $tiposPermitidos[$extensao]) {
+        return [false, null, 'O tipo real do arquivo não corresponde à extensão informada.'];
+    }
+
+    $nomeAleatorio = bin2hex(random_bytes(16)) . '.' . $extensao;
+    $pastaUploads = dirname(__DIR__) . '/uploads';
+
+    if (!is_dir($pastaUploads) && !mkdir($pastaUploads, 0755, true)) {
+        return [false, null, 'Não foi possível preparar o armazenamento das fotos.'];
+    }
+
+    if (!move_uploaded_file($temporario, $pastaUploads . '/' . $nomeAleatorio)) {
+        return [false, null, 'Não foi possível salvar a foto. Tente novamente.'];
+    }
+
+    return [true, $nomeAleatorio, null];
+}
+
+/** Remove apenas fotos geradas pelo sistema quando são substituídas. */
+function removerFotoGerada(?string $foto): void
+{
+    if ($foto === null || $foto === '') {
+        return;
+    }
+
+    $nome = $foto;
+    if (str_starts_with($nome, 'uploads/')) {
+        $nome = substr($nome, strlen('uploads/'));
+    }
+
+    if (preg_match('/^[a-f0-9]{32}\.(jpg|jpeg|png|webp)$/', $nome) !== 1) {
+        return;
+    }
+
+    $caminho = dirname(__DIR__) . '/uploads/' . $nome;
+    if (is_file($caminho)) {
+        @unlink($caminho);
+    }
 }

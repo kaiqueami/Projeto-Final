@@ -1,0 +1,5 @@
+# Bloqueia execu??o de qualquer script na pasta de uploads.
+Options -Indexes
+<FilesMatch "\.(php|phtml|php3|php4|php5|php7|phar|cgi|pl|asp|aspx|jsp)$">
+  Require all denied
+</FilesMatch>

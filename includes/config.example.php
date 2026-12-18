@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Modelo de configuração — copiar para config.php e preencher com dados locais.
+ * Modelo de configuração - copiar para config.php e preencher com dados locais.
  * Este arquivo é versionado e NÃO contém credenciais reais.
  */
 
@@ -15,7 +15,12 @@ return [
         'charset' => 'utf8mb4',
     ],
 
+    // D1: domínio institucional aceito no cadastro (sufixo válido).
     'dominioInstitucional' => 'ifsp.edu.br',
-    'emailAdmin'           => 'admin@findit.com.br',
-    'contatoSecretaria'    => 'Secretaria — Bloco G, CAE, sala 38 · (11) 8888-8888 · secretaria@ifsp.edu.br · Seg à Sex, 7h–18h',
+
+    // D8: conta administrativa (seed local/demo).
+    'emailAdmin' => 'secretaria@ifsp.edu.br',
+
+    // D4: contato fixo exibido no detalhe do item.
+    'contatoSecretaria' => 'Secretaria — Bloco G, CAE, sala 38 · (11) 8888-8888 · secretaria@ifsp.edu.br · Seg à Sex, 7h–18h',
 ];
