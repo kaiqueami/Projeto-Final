@@ -15,12 +15,12 @@ return [
         'charset' => 'utf8mb4',
     ],
 
-    // D1: domínio institucional aceito no cadastro (sufixo válido).
-    'dominioInstitucional' => 'ifsp.edu.br',
+    // Domínio institucional aceito no cadastro (sem @). Ex.: 'ifsp.edu.br'
+    'dominio_institucional' => 'ifsp.edu.br',
 
-    // D8: conta administrativa (seed local/demo).
-    'emailAdmin' => 'secretaria@ifsp.edu.br',
+    // E-mail da secretaria (destino do contato sobre retirada).
+    'email_secretaria' => 'secretaria@ifsp.edu.br',
 
-    // D4: contato fixo exibido no detalhe do item.
-    'contatoSecretaria' => 'Secretaria — Bloco G, CAE, sala 38 · (11) 8888-8888 · secretaria@ifsp.edu.br · Seg à Sex, 7h–18h',
+    // Nome exibido no cabeçalho/rodapé.
+    'nome_sistema' => 'FindIt',
 ];
