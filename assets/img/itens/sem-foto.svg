@@ -1,0 +1,16 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Foto ilustrativa do item">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#bfdbfe"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <g fill="none" stroke="#2563eb" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M220 150h200l30 40v90a20 20 0 0 1-20 20H210a20 20 0 0 1-20-20v-90z"/>
+    <circle cx="320" cy="235" r="48" fill="#eff6ff"/>
+    <circle cx="320" cy="235" r="24"/>
+    <path d="M280 150l16-30h48l16 30"/>
+  </g>
+  <text x="320" y="355" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#1e40af">Foto ilustrativa do item</text>
+</svg>

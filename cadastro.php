@@ -166,11 +166,11 @@ require __DIR__ . '/includes/header.php';
         </div>
 
         <div class="rounded-xl bg-base-200/70 border border-base-300/60 p-4">
-          <label class="flex items-start gap-3 cursor-pointer" for="termos">
-            <input id="termos" name="termos" type="checkbox" value="1" class="checkbox checkbox-primary mt-0.5" required aria-invalid="<?= $erroCampo['termos'] !== '' ? 'true' : 'false' ?>" aria-describedby="erro-termos" <?= $termos === '1' ? 'checked' : '' ?>>
-            <span class="text-sm text-base-content/75 leading-relaxed">Confirmo que sou da comunidade acadêmica e usarei o mural para consultar itens achados no campus. <span class="text-error">*</span></span>
+          <label class="grid w-full grid-cols-[1.25rem_minmax(0,1fr)] items-start gap-3 cursor-pointer" for="termos">
+            <input id="termos" name="termos" type="checkbox" value="1" class="checkbox checkbox-primary mt-0.5" aria-invalid="<?= $erroCampo['termos'] !== '' ? 'true' : 'false' ?>" aria-describedby="erro-termos" <?= $termos === '1' ? 'checked' : '' ?>>
+            <span class="block min-w-0 text-sm text-base-content/75 leading-relaxed whitespace-normal break-words [overflow-wrap:anywhere]">Confirmo que sou da comunidade acadêmica e usarei o mural para consultar itens achados no campus. <span class="text-error">*</span></span>
           </label>
-          <p id="erro-termos" class="mt-2 text-sm text-error <?= $erroCampo['termos'] === '' ? 'hidden' : '' ?>" aria-live="polite"><?= e($erroCampo['termos']) ?></p>
+          <p id="erro-termos" class="mt-2 ml-8 text-sm text-error break-words <?= $erroCampo['termos'] === '' ? 'hidden' : '' ?>" aria-live="polite"><?= e($erroCampo['termos']) ?></p>
         </div>
 
         <button type="submit" class="btn btn-primary w-full font-semibold">Criar conta</button>

@@ -1,0 +1,11 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Guarda-chuva">
+  <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f1f5f9"/><stop offset="100%" stop-color="#cbd5e1"/></linearGradient></defs>
+  <rect width="640" height="400" fill="url(#g1)"/>
+  <g transform="translate(120 50)">
+    <path d="M200 30 C110 30 40 90 30 150 C70 130 120 130 160 150 C180 120 220 120 240 150 C260 120 300 120 320 150 C360 130 410 130 450 150 C440 90 370 30 280 30 Z" fill="#1f2937"/>
+    <path d="M240 30 L240 260 C240 290 200 300 185 275" fill="none" stroke="#475569" stroke-width="12" stroke-linecap="round"/>
+    <path d="M240 20 L240 40" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/>
+    <path d="M112 136 C126 90 160 56 200 40" fill="none" stroke="#475569" stroke-width="4"/>
+    <path d="M368 136 C354 90 320 56 280 40" fill="none" stroke="#475569" stroke-width="4"/>
+  </g>
+</svg>

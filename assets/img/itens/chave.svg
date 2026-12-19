@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Chave com chaveiro">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7f0e4"/>
+      <stop offset="1" stop-color="#e9dcc6"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e5b75c"/>
+      <stop offset=".5" stop-color="#c99534"/>
+      <stop offset="1" stop-color="#a97722"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="144" cy="120" r="118" fill="#ffffff" opacity=".3"/>
+  <circle cx="680" cy="486" r="88" fill="#ffffff" opacity=".22"/>
+  <ellipse cx="408" cy="486" rx="196" ry="20" fill="#6b4300" opacity=".12"/>
+
+  <g transform="rotate(-16 400 300)">
+    <circle cx="292" cy="300" r="86" fill="none" stroke="url(#metal)" stroke-width="34"/>
+    <circle cx="292" cy="300" r="38" fill="#e9dcc6"/>
+    <path d="M370 300h236c20 0 36 16 36 36v10" fill="none" stroke="url(#metal)" stroke-width="34" stroke-linecap="round"/>
+    <path d="M482 332v60h34v-60M548 332v44h34v-44M608 346v46h34v-46" fill="none" stroke="url(#metal)" stroke-width="30" stroke-linejoin="round"/>
+    <path d="M238 274c22-18 64-22 94-8" fill="none" stroke="#f4d38c" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+  </g>
+
+  <circle cx="232" cy="236" r="15" fill="#ffffff" opacity=".5"/>
+  <circle cx="646" cy="222" r="9" fill="#ffffff" opacity=".45"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Fone de ouvido preto">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef0f7"/>
+      <stop offset="1" stop-color="#d9dfec"/>
+    </linearGradient>
+    <linearGradient id="aro" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3c4452"/>
+      <stop offset="1" stop-color="#20252e"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="650" cy="134" r="132" fill="#ffffff" opacity=".3"/>
+  <circle cx="126" cy="482" r="96" fill="#ffffff" opacity=".22"/>
+  <ellipse cx="400" cy="504" rx="186" ry="19" fill="#20252e" opacity=".14"/>
+
+  <path d="M252 332V278c0-98 66-158 148-158s148 60 148 158v54" fill="none" stroke="url(#aro)" stroke-width="34" stroke-linecap="round"/>
+  <path d="M256 274c8-82 66-132 144-132" fill="none" stroke="#596273" stroke-width="8" stroke-linecap="round" opacity=".65"/>
+
+  <rect x="208" y="310" width="92" height="150" rx="42" fill="#242a34"/>
+  <rect x="500" y="310" width="92" height="150" rx="42" fill="#242a34"/>
+  <rect x="226" y="330" width="56" height="110" rx="28" fill="#3b4350"/>
+  <rect x="518" y="330" width="56" height="110" rx="28" fill="#3b4350"/>
+
+  <path d="M254 460c0 36 30 62 66 66" fill="none" stroke="#2b313c" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="322" cy="526" r="10" fill="#2b313c"/>
+</svg>
