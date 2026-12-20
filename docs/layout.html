@@ -1,0 +1,813 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Layout do projeto FindIt - Mural de objetos achados do campus.">
+  <title>Layout do Projeto - FindIt</title>
+  <link href="https://cdn.jsdelivr.net/npm/flyonui@2.4.1/flyonui.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    :root { --cor-foco: #0b63ce; }
+    html { scroll-behavior: smooth; }
+    :focus-visible { outline: 3px solid var(--cor-foco); outline-offset: 2px; }
+    .menu a, .navbar a.btn { min-height: 44px; }
+    .phone-frame {
+      width: 280px; max-width: 100%; border: 10px solid #1f2937; border-radius: 28px;
+      overflow: hidden; background: #fff; box-shadow: 0 20px 40px rgba(0,0,0,.12);
+    }
+    .phone-notch { height: 22px; background: #1f2937; display: flex; justify-content: center; align-items: flex-end; }
+    .phone-notch span { width: 72px; height: 6px; background: #374151; border-radius: 999px; margin-bottom: 4px; display:block; }
+    .screen-mock { min-height: 430px; background: #F8F7FB; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-base-200 text-base-content font-[system-ui,-apple-system,'Segoe_UI',Roboto,'Helvetica_Neue',Arial,sans-serif]">
+  <a class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] btn btn-primary shadow-lg" href="#conteudo-principal">Pular para o conteúdo</a>
+
+  <!-- HEADER -->
+  <header class="bg-base-100 border-b border-base-300/60 sticky top-0 z-50">
+    <nav class="navbar mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 min-h-[72px]" aria-label="Navegação principal">
+      <div class="navbar-start gap-3">
+        <a href="#inicio" class="flex items-center gap-2 text-2xl font-extrabold tracking-tight" aria-label="FindIt - início">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-content" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path><path d="M8 11h6"></path><path d="M11 8v6"></path></svg>
+          </span>
+          <span>Find<span class="text-primary">It</span></span>
+        </a>
+      </div>
+      <div class="navbar-center hidden lg:flex">
+        <ul class="menu menu-horizontal gap-1 px-1 text-[0.95rem] font-medium">
+          <li><a href="#visao-geral" class="rounded-lg">Visão geral</a></li>
+          <li><a href="#identidade" class="rounded-lg">Identidade</a></li>
+          <li><a href="#telas" class="rounded-lg">Telas</a></li>
+          <li><a href="#componentes" class="rounded-lg">Componentes</a></li>
+          <li><a href="#responsivo" class="rounded-lg">Responsivo</a></li>
+        </ul>
+      </div>
+      <div class="navbar-end gap-2">
+        <span class="badge badge-soft badge-primary font-semibold hidden sm:inline-flex">MVP F1–F5</span>
+        <a href="../index.php" class="btn btn-primary btn-sm sm:btn-md font-semibold">Abrir sistema</a>
+      </div>
+    </nav>
+    <div class="border-t border-base-300/50 lg:hidden">
+      <ul class="menu menu-horizontal flex-wrap justify-center gap-1 px-4 py-2 text-sm font-medium">
+        <li><a href="#visao-geral" class="rounded-lg">Visão geral</a></li>
+        <li><a href="#identidade" class="rounded-lg">Identidade</a></li>
+        <li><a href="#telas" class="rounded-lg">Telas</a></li>
+        <li><a href="#componentes" class="rounded-lg">Componentes</a></li>
+        <li><a href="#responsivo" class="rounded-lg">Responsivo</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="conteudo-principal" tabindex="-1">
+
+    <!-- HERO -->
+    <section id="inicio" class="bg-base-100 border-b border-base-300/60">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+        <div class="grid gap-10 lg:grid-cols-2 lg:items-center">
+          <div>
+            <p class="badge badge-soft badge-primary font-semibold mb-4">Layout do projeto</p>
+            <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-base-content leading-tight">
+              Find<span class="text-primary">It</span> — Mural de objetos achados
+            </h1>
+            <p class="mt-5 text-lg text-base-content/70 max-w-xl leading-relaxed">
+              Um mural digital simples e confiável para a comunidade do campus consultar objetos encontrados e saber como retirá-los na secretaria.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href="#telas" class="btn btn-primary font-semibold">Ver telas</a>
+              <a href="#identidade" class="btn btn-outline font-semibold">Ver identidade visual</a>
+            </div>
+            <div class="mt-8 flex flex-wrap gap-6 text-sm text-base-content/65">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V7l-8-4-8 4v5c0 6 8 10 8 10Z"/></svg>
+                </span>
+                <span>Acesso institucional</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+                </span>
+                <span>PHP + MySQL</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+                </span>
+                <span>Mobile-first</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mock do mural -->
+          <div class="rounded-2xl border border-base-300/70 bg-base-200/60 p-4 sm:p-6 shadow-sm">
+            <div class="rounded-xl bg-base-100 border border-base-300/60 overflow-hidden shadow-sm">
+              <div class="flex items-center justify-between gap-3 px-4 py-3 border-b border-base-300/50">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-primary-content">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+                  </span>
+                  <span class="font-extrabold">Find<span class="text-primary">It</span></span>
+                </div>
+                <div class="hidden sm:flex gap-4 text-xs text-base-content/60 font-medium"><span class="text-primary">Mural</span><span>Itens</span><span>Usuários</span></div>
+                <span class="text-xs text-base-content/50">Sair</span>
+              </div>
+              <div class="p-4 sm:p-5">
+                <p class="text-[10px] font-semibold text-primary uppercase tracking-wider">Mural do campus</p>
+                <p class="text-lg font-extrabold mt-1">Objetos achados</p>
+                <div class="mt-3 flex gap-2">
+                  <div class="h-8 flex-1 rounded-md bg-base-200 border border-base-300/60"></div>
+                  <div class="h-8 w-20 rounded-md bg-primary/90"></div>
+                </div>
+                <div class="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  <div class="rounded-lg border border-base-300/60 overflow-hidden bg-white">
+                    <div class="h-20 bg-base-200 flex items-center justify-center text-base-content/30">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                    </div>
+                    <div class="p-2.5">
+                      <div class="flex justify-between gap-1"><span class="badge badge-soft badge-neutral" style="font-size:9px;padding:2px 6px;">Mochila</span><span class="badge badge-soft badge-success" style="font-size:9px;padding:2px 6px;">Disponível</span></div>
+                      <p class="mt-2 text-xs font-semibold leading-snug">Mochila preta</p>
+                      <p class="text-[10px] text-base-content/55 mt-1">Biblioteca · 10/12/2026</p>
+                    </div>
+                  </div>
+                  <div class="rounded-lg border border-base-300/60 overflow-hidden bg-white">
+                    <div class="h-20 bg-base-200 flex items-center justify-center text-base-content/30">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                    </div>
+                    <div class="p-2.5">
+                      <div class="flex justify-between gap-1"><span class="badge badge-soft badge-neutral" style="font-size:9px;padding:2px 6px;">Chave</span><span class="badge badge-soft badge-warning" style="font-size:9px;padding:2px 6px;">Devolvido</span></div>
+                      <p class="mt-2 text-xs font-semibold leading-snug">Chaves com chaveiro</p>
+                      <p class="text-[10px] text-base-content/55 mt-1">Pátio · 09/12/2026</p>
+                    </div>
+                  </div>
+                  <div class="rounded-lg border border-base-300/60 overflow-hidden bg-white hidden sm:block">
+                    <div class="h-20 bg-base-200 flex items-center justify-center text-base-content/30">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                    </div>
+                    <div class="p-2.5">
+                      <div class="flex justify-between gap-1"><span class="badge badge-soft badge-neutral" style="font-size:9px;padding:2px 6px;">Eletrônico</span><span class="badge badge-soft badge-success" style="font-size:9px;padding:2px 6px;">Disponível</span></div>
+                      <p class="mt-2 text-xs font-semibold leading-snug">Fone de ouvido</p>
+                      <p class="text-[10px] text-base-content/55 mt-1">Lab. 3 · 08/12/2026</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="text-center text-xs text-base-content/50 mt-3">Prévia da estrutura visual do mural</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISÃO GERAL -->
+    <section id="visao-geral" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+      <div class="max-w-2xl">
+        <p class="text-sm font-semibold text-primary uppercase tracking-wider">Visão geral</p>
+        <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-base-content">O que o projeto entrega</h2>
+        <p class="mt-3 text-base-content/70">O FindIt resolve um problema real do campus: centralizar os objetos achados em um lugar acessível apenas para a comunidade institucional.</p>
+      </div>
+
+      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="card bg-base-100 border border-base-300/60 shadow-sm">
+          <div class="card-body">
+            <div class="h-11 w-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-1">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg>
+            </div>
+            <h3 class="card-title text-lg">F1. Autenticação</h3>
+            <p class="text-sm text-base-content/70">Cadastro com e-mail institucional, login, logout e proteção de páginas por sessão.</p>
+          </div>
+        </div>
+        <div class="card bg-base-100 border border-base-300/60 shadow-sm">
+          <div class="card-body">
+            <div class="h-11 w-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-1">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            </div>
+            <h3 class="card-title text-lg">F2. Mural</h3>
+            <p class="text-sm text-base-content/70">Lista paginada de objetos com foto, categoria, local, data e status.</p>
+          </div>
+        </div>
+        <div class="card bg-base-100 border border-base-300/60 shadow-sm">
+          <div class="card-body">
+            <div class="h-11 w-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-1">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+            </div>
+            <h3 class="card-title text-lg">F3. Filtro</h3>
+            <p class="text-sm text-base-content/70">Filtro por categoria combinado com paginação e preservado na URL.</p>
+          </div>
+        </div>
+        <div class="card bg-base-100 border border-base-300/60 shadow-sm">
+          <div class="card-body">
+            <div class="h-11 w-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-1">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </div>
+            <h3 class="card-title text-lg">F4/F5. Detalhe e Admin</h3>
+            <p class="text-sm text-base-content/70">Detalhe completo do item e área administrativa para cadastro, edição, status e usuários.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- IDENTIDADE VISUAL -->
+    <section id="identidade" class="bg-base-100 border-y border-base-300/60">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+        <div class="max-w-2xl">
+          <p class="text-sm font-semibold text-primary uppercase tracking-wider">Identidade visual</p>
+          <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-base-content">Simples, institucional e legível</h2>
+          <p class="mt-3 text-base-content/70">O layout usa FlyonUI + Tailwind com ajustes mínimos em <code class="text-sm bg-base-200 px-1.5 py-0.5 rounded">assets/css/estilo.css</code>. A prioridade é clareza, foco visível e boa leitura no celular.</p>
+        </div>
+
+        <div class="mt-8 grid gap-6 lg:grid-cols-2">
+          <div class="card bg-base-200/40 border border-base-300/60 shadow-sm">
+            <div class="card-body">
+              <h3 class="card-title">Cores principais</h3>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-2">
+                <div>
+                  <div class="h-16 rounded-xl" style="background:#794DFF;"></div>
+                  <p class="mt-2 text-sm font-medium">Primária</p>
+                  <p class="text-xs text-base-content/60">#794DFF</p>
+                </div>
+                <div>
+                  <div class="h-16 rounded-xl border border-base-300/60" style="background:#F8F7FB;"></div>
+                  <p class="mt-2 text-sm font-medium">Fundo</p>
+                  <p class="text-xs text-base-content/60">#F8F7FB</p>
+                </div>
+                <div>
+                  <div class="h-16 rounded-xl border border-base-300/60" style="background:#FFFFFF;"></div>
+                  <p class="mt-2 text-sm font-medium">Superfície</p>
+                  <p class="text-xs text-base-content/60">#FFFFFF</p>
+                </div>
+                <div>
+                  <div class="h-16 rounded-xl" style="background:#3F404D;"></div>
+                  <p class="mt-2 text-sm font-medium">Texto</p>
+                  <p class="text-xs text-base-content/60">#3F404D</p>
+                </div>
+                <div>
+                  <div class="h-16 rounded-xl" style="background:#0b63ce;"></div>
+                  <p class="mt-2 text-sm font-medium">Foco (teclado)</p>
+                  <p class="text-xs text-base-content/60">#0B63CE</p>
+                </div>
+                <div>
+                  <div class="h-16 rounded-xl border border-base-300/60 flex items-center justify-center gap-2 bg-white">
+                    <span class="badge badge-soft badge-success badge-sm">Disponível</span>
+                  </div>
+                  <p class="mt-2 text-sm font-medium">Status</p>
+                  <p class="text-xs text-base-content/60">badges suaves</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card bg-base-200/40 border border-base-300/60 shadow-sm">
+            <div class="card-body">
+              <h3 class="card-title">Tipografia e elementos</h3>
+              <div class="space-y-4 mt-2">
+                <div>
+                  <p class="text-4xl font-extrabold tracking-tight">Título principal</p>
+                  <p class="text-sm text-base-content/60 mt-1">System UI / 36–48px / extra bold</p>
+                </div>
+                <div>
+                  <p class="text-xl font-bold">Subtítulo de seção</p>
+                  <p class="text-sm text-base-content/60 mt-1">16–20px / bold</p>
+                </div>
+                <div>
+                  <p class="text-base text-base-content/75 leading-relaxed">Texto de apoio com boa legibilidade para leitura rápida no mural e nos detalhes do item.</p>
+                  <p class="text-sm text-base-content/60 mt-1">16px / regular</p>
+                </div>
+                <div class="flex flex-wrap gap-2 pt-2">
+                  <button class="btn btn-primary btn-sm font-semibold">Primário</button>
+                  <button class="btn btn-outline btn-sm font-semibold">Secundário</button>
+                  <button class="btn btn-ghost btn-sm font-semibold">Ghost</button>
+                  <span class="badge badge-soft badge-primary">Badge</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 grid gap-4 sm:grid-cols-3">
+          <div class="rounded-2xl bg-base-200/50 border border-base-300/60 p-5">
+            <p class="font-semibold">Logo</p>
+            <p class="mt-2 text-sm text-base-content/70">Ícone de lupa em bloco roxo + palavra <span class="font-bold">Find<span class="text-primary">It</span></span>.</p>
+          </div>
+          <div class="rounded-2xl bg-base-200/50 border border-base-300/60 p-5">
+            <p class="font-semibold">Formas</p>
+            <p class="mt-2 text-sm text-base-content/70">Cantos arredondados (botões 6px, cards 8px), bordas suaves e sombras leves.</p>
+          </div>
+          <div class="rounded-2xl bg-base-200/50 border border-base-300/60 p-5">
+            <p class="font-semibold">Acessibilidade</p>
+            <p class="mt-2 text-sm text-base-content/70">Link para pular conteúdo, foco visível, labels, alvos de toque de 44px e HTML semântico.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELAS -->
+    <section id="telas" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+      <div class="max-w-2xl">
+        <p class="text-sm font-semibold text-primary uppercase tracking-wider">Telas do sistema</p>
+        <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-base-content">Estrutura das páginas</h2>
+        <p class="mt-3 text-base-content/70">As telas seguem o mesmo cabeçalho, container e linguagem visual. Abaixo, uma visão de layout de cada parte principal do MVP.</p>
+      </div>
+
+      <div class="mt-10 space-y-10">
+
+        <!-- Login + Cadastro -->
+        <div class="grid gap-6 lg:grid-cols-2">
+          <div class="card bg-base-100 border border-base-300/60 shadow-sm overflow-hidden">
+            <div class="bg-base-200/60 px-5 py-3 border-b border-base-300/50 flex items-center justify-between">
+              <div>
+                <p class="font-semibold">Login</p>
+                <p class="text-xs text-base-content/60">login.php · visitante</p>
+              </div>
+              <span class="badge badge-neutral badge-soft badge-sm">F1</span>
+            </div>
+            <div class="p-5 sm:p-6">
+              <div class="max-w-sm mx-auto">
+                <div class="text-center mb-4">
+                  <span class="badge badge-soft badge-primary badge-sm font-semibold">Acesso ao mural</span>
+                  <p class="mt-3 text-2xl font-extrabold">Entrar</p>
+                  <p class="mt-1 text-sm text-base-content/60">Use seu e-mail institucional.</p>
+                </div>
+                <div class="rounded-xl border border-base-300/60 bg-base-100 p-4 space-y-3">
+                  <div>
+                    <p class="text-xs font-medium mb-1">E-mail institucional <span class="text-error">*</span></p>
+                    <div class="h-10 rounded-md border border-base-300 bg-white px-3 flex items-center text-sm text-base-content/35">nome@ifsp.edu.br</div>
+                  </div>
+                  <div>
+                    <p class="text-xs font-medium mb-1">Senha <span class="text-error">*</span></p>
+                    <div class="h-10 rounded-md border border-base-300 bg-white px-3 flex items-center text-sm text-base-content/35">Digite sua senha</div>
+                  </div>
+                  <div class="h-10 rounded-md bg-primary text-primary-content flex items-center justify-center text-sm font-semibold">Entrar</div>
+                  <p class="text-center text-xs text-base-content/60">Não tem conta? <span class="text-primary font-semibold">Criar conta</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card bg-base-100 border border-base-300/60 shadow-sm overflow-hidden">
+            <div class="bg-base-200/60 px-5 py-3 border-b border-base-300/50 flex items-center justify-between">
+              <div>
+                <p class="font-semibold">Cadastro</p>
+                <p class="text-xs text-base-content/60">cadastro.php · visitante</p>
+              </div>
+              <span class="badge badge-neutral badge-soft badge-sm">F1</span>
+            </div>
+            <div class="p-5 sm:p-6">
+              <div class="max-w-sm mx-auto">
+                <div class="text-center mb-4">
+                  <span class="badge badge-soft badge-primary badge-sm font-semibold">Primeiro acesso</span>
+                  <p class="mt-3 text-2xl font-extrabold">Criar conta</p>
+                  <p class="mt-1 text-sm text-base-content/60">Cadastro com e-mail institucional.</p>
+                </div>
+                <div class="rounded-xl border border-base-300/60 bg-base-100 p-4 space-y-3">
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <p class="text-xs font-medium mb-1">Nome *</p>
+                      <div class="h-9 rounded-md border border-base-300 bg-white"></div>
+                    </div>
+                    <div>
+                      <p class="text-xs font-medium mb-1">Prontuário *</p>
+                      <div class="h-9 rounded-md border border-base-300 bg-white px-2 flex items-center text-[11px] text-base-content/35">GU0000000</div>
+                    </div>
+                  </div>
+                  <div>
+                    <p class="text-xs font-medium mb-1">E-mail institucional *</p>
+                    <div class="h-9 rounded-md border border-base-300 bg-white"></div>
+                  </div>
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <p class="text-xs font-medium mb-1">Senha *</p>
+                      <div class="h-9 rounded-md border border-base-300 bg-white"></div>
+                    </div>
+                    <div>
+                      <p class="text-xs font-medium mb-1">Confirmar *</p>
+                      <div class="h-9 rounded-md border border-base-300 bg-white"></div>
+                    </div>
+                  </div>
+                  <div class="h-10 rounded-md bg-primary text-primary-content flex items-center justify-center text-sm font-semibold">Criar conta</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mural -->
+        <div class="card bg-base-100 border border-base-300/60 shadow-sm overflow-hidden">
+          <div class="bg-base-200/60 px-5 py-3 border-b border-base-300/50 flex items-center justify-between gap-4 flex-wrap">
+            <div>
+              <p class="font-semibold">Mural (página principal)</p>
+              <p class="text-xs text-base-content/60">index.php · logado · lista + filtro + paginação</p>
+            </div>
+            <div class="flex gap-2"><span class="badge badge-neutral badge-soft badge-sm">F2</span><span class="badge badge-neutral badge-soft badge-sm">F3</span></div>
+          </div>
+          <div class="p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+              <div>
+                <p class="text-[11px] font-semibold text-primary uppercase tracking-wider">Mural do campus</p>
+                <p class="text-2xl font-extrabold mt-1">Objetos achados</p>
+                <p class="text-sm text-base-content/65 mt-1">Consulte os itens entregues à secretaria.</p>
+              </div>
+              <div class="rounded-xl bg-base-200/60 border border-base-300/60 px-4 py-2 text-sm"><span class="text-base-content/60">Total:</span> <strong>24</strong> itens</div>
+            </div>
+            <div class="mt-5 rounded-xl border border-base-300/60 p-4 bg-base-100">
+              <div class="flex flex-col sm:flex-row gap-3 sm:items-end">
+                <div class="flex-1">
+                  <p class="text-xs font-medium mb-1.5">Filtrar por categoria</p>
+                  <div class="h-10 rounded-md border border-base-300 bg-white px-3 flex items-center text-sm text-base-content/45">Todas as categorias</div>
+                </div>
+                <div class="h-10 px-5 rounded-md bg-primary text-primary-content flex items-center justify-center text-sm font-semibold">Filtrar</div>
+              </div>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <span class="badge badge-primary badge-sm">Todas</span>
+                <span class="badge badge-soft badge-neutral badge-sm">Mochila</span>
+                <span class="badge badge-soft badge-neutral badge-sm">Eletrônico</span>
+                <span class="badge badge-soft badge-neutral badge-sm">Documento</span>
+                <span class="badge badge-soft badge-neutral badge-sm">Chave</span>
+                <span class="badge badge-soft badge-neutral badge-sm">Roupa</span>
+                <span class="badge badge-soft badge-neutral badge-sm">Outro</span>
+              </div>
+            </div>
+            <div class="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+              <!-- card 1 -->
+              <div class="rounded-xl border border-base-300/70 bg-white overflow-hidden shadow-sm">
+                <div class="h-36 bg-base-200 flex items-center justify-center text-base-content/25">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                </div>
+                <div class="p-4">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="badge badge-soft badge-neutral badge-sm">Mochila</span>
+                    <span class="badge badge-soft badge-success badge-sm">Disponível</span>
+                  </div>
+                  <p class="mt-3 font-semibold">Mochila preta</p>
+                  <p class="mt-2 text-xs text-base-content/65"><span class="font-medium text-base-content/75">Local:</span> Biblioteca</p>
+                  <p class="text-xs text-base-content/65"><span class="font-medium text-base-content/75">Data:</span> 10/12/2026</p>
+                  <div class="mt-3 h-8 rounded-md bg-primary text-primary-content flex items-center justify-center text-xs font-semibold">Ver detalhes</div>
+                </div>
+              </div>
+              <!-- card 2 -->
+              <div class="rounded-xl border border-base-300/70 bg-white overflow-hidden shadow-sm">
+                <div class="h-36 bg-base-200 flex items-center justify-center text-base-content/25">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                </div>
+                <div class="p-4">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="badge badge-soft badge-neutral badge-sm">Documento</span>
+                    <span class="badge badge-soft badge-success badge-sm">Disponível</span>
+                  </div>
+                  <p class="mt-3 font-semibold">Carteira estudantil</p>
+                  <p class="mt-2 text-xs text-base-content/65"><span class="font-medium text-base-content/75">Local:</span> Secretaria</p>
+                  <p class="text-xs text-base-content/65"><span class="font-medium text-base-content/75">Data:</span> 11/12/2026</p>
+                  <div class="mt-3 h-8 rounded-md bg-primary text-primary-content flex items-center justify-center text-xs font-semibold">Ver detalhes</div>
+                </div>
+              </div>
+              <!-- card 3 -->
+              <div class="rounded-xl border border-base-300/70 bg-white overflow-hidden shadow-sm">
+                <div class="h-36 bg-base-200 flex items-center justify-center text-base-content/25">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                </div>
+                <div class="p-4">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="badge badge-soft badge-neutral badge-sm">Chave</span>
+                    <span class="badge badge-soft badge-warning badge-sm">Devolvido</span>
+                  </div>
+                  <p class="mt-3 font-semibold">Chaves com chaveiro</p>
+                  <p class="mt-2 text-xs text-base-content/65"><span class="font-medium text-base-content/75">Local:</span> Pátio</p>
+                  <p class="text-xs text-base-content/65"><span class="font-medium text-base-content/75">Data:</span> 09/12/2026</p>
+                  <div class="mt-3 h-8 rounded-md bg-primary text-primary-content flex items-center justify-center text-xs font-semibold">Ver detalhes</div>
+                </div>
+              </div>
+              <!-- card 4 -->
+              <div class="rounded-xl border border-base-300/70 bg-white overflow-hidden shadow-sm">
+                <div class="h-36 bg-base-200 flex items-center justify-center text-base-content/25">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                </div>
+                <div class="p-4">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="badge badge-soft badge-neutral badge-sm">Eletrônico</span>
+                    <span class="badge badge-soft badge-success badge-sm">Disponível</span>
+                  </div>
+                  <p class="mt-3 font-semibold">Fone de ouvido</p>
+                  <p class="mt-2 text-xs text-base-content/65"><span class="font-medium text-base-content/75">Local:</span> Lab. 3</p>
+                  <p class="text-xs text-base-content/65"><span class="font-medium text-base-content/75">Data:</span> 08/12/2026</p>
+                  <div class="mt-3 h-8 rounded-md bg-primary text-primary-content flex items-center justify-center text-xs font-semibold">Ver detalhes</div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-5 flex justify-center gap-2">
+              <span class="btn btn-sm btn-primary">1</span>
+              <span class="btn btn-sm btn-ghost">2</span>
+              <span class="btn btn-sm btn-outline">Próxima</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detalhe + Admin -->
+        <div class="grid gap-6 lg:grid-cols-2">
+          <div class="card bg-base-100 border border-base-300/60 shadow-sm overflow-hidden">
+            <div class="bg-base-200/60 px-5 py-3 border-b border-base-300/50 flex items-center justify-between">
+              <div>
+                <p class="font-semibold">Detalhe do item</p>
+                <p class="text-xs text-base-content/60">item.php?id=... · logado</p>
+              </div>
+              <span class="badge badge-neutral badge-soft badge-sm">F4</span>
+            </div>
+            <div class="p-5 sm:p-6 space-y-4">
+              <p class="text-xs text-base-content/55">Mural / <span class="text-base-content font-medium">Mochila preta</span></p>
+              <div class="h-44 rounded-xl bg-base-200 border border-base-300/50 flex items-center justify-center text-base-content/25">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-14 w-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              </div>
+              <div>
+                <div class="flex gap-2 flex-wrap">
+                  <span class="badge badge-soft badge-neutral badge-sm">Mochila</span>
+                  <span class="badge badge-soft badge-success badge-sm">Disponível</span>
+                </div>
+                <p class="mt-3 text-2xl font-extrabold">Mochila preta</p>
+                <p class="mt-2 text-sm text-base-content/70 leading-relaxed">Mochila preta com caderno e estojo. Encontrada próxima à entrada da biblioteca.</p>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="rounded-xl bg-base-200/60 p-3"><p class="text-[11px] text-base-content/55">Local</p><p class="text-sm font-semibold mt-1">Biblioteca</p></div>
+                <div class="rounded-xl bg-base-200/60 p-3"><p class="text-[11px] text-base-content/55">Data</p><p class="text-sm font-semibold mt-1">10/12/2026</p></div>
+              </div>
+              <div class="rounded-xl border border-primary/20 bg-primary/5 p-4">
+                <p class="text-sm font-semibold text-primary">Como retirar</p>
+                <p class="text-xs text-base-content/70 mt-1 leading-relaxed">Secretaria — Bloco G, CAE, sala 38 · (11) 8888-8888 · secretaria@ifsp.edu.br · Seg–Sex, 7h–18h</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card bg-base-100 border border-base-300/60 shadow-sm overflow-hidden">
+            <div class="bg-base-200/60 px-5 py-3 border-b border-base-300/50 flex items-center justify-between">
+              <div>
+                <p class="font-semibold">Administração de itens</p>
+                <p class="text-xs text-base-content/60">admin/itens.php · secretaria</p>
+              </div>
+              <span class="badge badge-neutral badge-soft badge-sm">F5</span>
+            </div>
+            <div class="p-5 sm:p-6">
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div>
+                  <p class="text-lg font-bold">Itens</p>
+                  <p class="text-xs text-base-content/60">Cadastro e gestão do mural</p>
+                </div>
+                <span class="btn btn-primary btn-sm font-semibold">Novo item</span>
+              </div>
+              <div class="overflow-x-auto rounded-xl border border-base-300/60">
+                <table class="table table-sm w-full">
+                  <thead>
+                    <tr class="text-xs">
+                      <th>Item</th>
+                      <th>Categoria</th>
+                      <th>Status</th>
+                      <th class="text-right">Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody class="text-sm">
+                    <tr>
+                      <td>
+                        <p class="font-medium">Mochila preta</p>
+                        <p class="text-[11px] text-base-content/55">Biblioteca · 10/12/2026</p>
+                      </td>
+                      <td><span class="badge badge-soft badge-neutral badge-sm">Mochila</span></td>
+                      <td><span class="badge badge-soft badge-success badge-sm">Disponível</span></td>
+                      <td class="text-right"><span class="text-xs text-primary font-medium">Editar</span></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <p class="font-medium">Chaves com chaveiro</p>
+                        <p class="text-[11px] text-base-content/55">Pátio · 09/12/2026</p>
+                      </td>
+                      <td><span class="badge badge-soft badge-neutral badge-sm">Chave</span></td>
+                      <td><span class="badge badge-soft badge-warning badge-sm">Devolvido</span></td>
+                      <td class="text-right"><span class="text-xs text-primary font-medium">Editar</span></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <p class="font-medium">Carteira estudantil</p>
+                        <p class="text-[11px] text-base-content/55">Secretaria · 11/12/2026</p>
+                      </td>
+                      <td><span class="badge badge-soft badge-neutral badge-sm">Documento</span></td>
+                      <td><span class="badge badge-soft badge-success badge-sm">Disponível</span></td>
+                      <td class="text-right"><span class="text-xs text-primary font-medium">Editar</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="mt-4 text-xs text-base-content/55">A área administrativa também inclui formulário de item e gestão de usuários (redefinição de senha).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- COMPONENTES -->
+    <section id="componentes" class="bg-base-100 border-y border-base-300/60">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+        <div class="max-w-2xl">
+          <p class="text-sm font-semibold text-primary uppercase tracking-wider">Componentes</p>
+          <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-base-content">Peças reutilizáveis da interface</h2>
+          <p class="mt-3 text-base-content/70">O projeto usa poucos componentes, repetidos com consistência. Isso facilita a manutenção e deixa o sistema previsível para o usuário.</p>
+        </div>
+
+        <div class="mt-8 grid gap-6 lg:grid-cols-2">
+          <div class="rounded-2xl border border-base-300/60 bg-base-200/30 p-6">
+            <h3 class="font-bold text-lg mb-4">Botões</h3>
+            <div class="flex flex-wrap gap-3 items-center">
+              <button class="btn btn-primary font-semibold">Ação principal</button>
+              <button class="btn btn-outline font-semibold">Secundário</button>
+              <button class="btn btn-ghost font-semibold">Cancelar</button>
+              <button class="btn btn-primary btn-sm font-semibold">Pequeno</button>
+            </div>
+            <p class="mt-4 text-sm text-base-content/65">Primário para a ação principal da tela; outline/ghost para ações de apoio.</p>
+          </div>
+
+          <div class="rounded-2xl border border-base-300/60 bg-base-200/30 p-6">
+            <h3 class="font-bold text-lg mb-4">Feedback e status</h3>
+            <div class="space-y-3">
+              <div class="alert alert-soft alert-success py-2 text-sm" role="status">Item cadastrado com sucesso.</div>
+              <div class="alert alert-soft alert-error py-2 text-sm" role="alert">Revise os campos destacados e tente novamente.</div>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span class="badge badge-soft badge-success font-semibold">Disponível</span>
+                <span class="badge badge-soft badge-warning font-semibold">Devolvido</span>
+                <span class="badge badge-soft badge-neutral">Categoria</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-base-300/60 bg-base-200/30 p-6">
+            <h3 class="font-bold text-lg mb-4">Campos de formulário</h3>
+            <div class="space-y-4 max-w-md">
+              <div>
+                <label class="label-text font-medium mb-1.5 block" for="demo-email">E-mail institucional <span class="text-error">*</span></label>
+                <input id="demo-email" type="email" class="input input-bordered w-full" placeholder="nome@ifsp.edu.br">
+                <p class="mt-2 text-sm text-base-content/60">Use @ifsp.edu.br ou subdomínio válido.</p>
+              </div>
+              <div>
+                <label class="label-text font-medium mb-1.5 block" for="demo-cat">Categoria</label>
+                <select id="demo-cat" class="select select-bordered w-full">
+                  <option>Todas as categorias</option>
+                  <option>Mochila</option>
+                  <option>Eletrônico</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-base-300/60 bg-base-200/30 p-6">
+            <h3 class="font-bold text-lg mb-4">Estado vazio</h3>
+            <div class="card bg-base-100 border border-base-300/60 shadow-sm">
+              <div class="card-body items-center text-center py-10">
+                <div class="h-12 w-12 rounded-2xl bg-base-200 flex items-center justify-center text-base-content/40 mb-1">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                </div>
+                <p class="font-semibold">Nenhum item encontrado</p>
+                <p class="text-sm text-base-content/65 max-w-xs">Não há itens nesta categoria no momento. Tente outra categoria ou volte mais tarde.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESPONSIVO -->
+    <section id="responsivo" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+      <div class="grid gap-10 lg:grid-cols-2 lg:items-center">
+        <div>
+          <p class="text-sm font-semibold text-primary uppercase tracking-wider">Responsividade</p>
+          <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-base-content">Pensado primeiro para o celular</h2>
+          <p class="mt-4 text-base-content/70 leading-relaxed">O layout foi definido para funcionar bem a partir de 375 px. No celular, o menu quebra para uma segunda linha, os cards ocupam uma coluna e os formulários ficam confortáveis para toque.</p>
+          <ul class="mt-6 space-y-3">
+            <li class="flex gap-3">
+              <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold">1</span>
+              <span class="text-sm text-base-content/75"><strong class="text-base-content">Mobile (375px+):</strong> 1 coluna, menu em linha secundária, botões e campos com área de toque adequada.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold">2</span>
+              <span class="text-sm text-base-content/75"><strong class="text-base-content">Tablet (640px+):</strong> grid do mural em 2 colunas, formulários com campos lado a lado.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold">3</span>
+              <span class="text-sm text-base-content/75"><strong class="text-base-content">Desktop (1024px+):</strong> menu central no navbar, mural em até 4 colunas, detalhe com foto e informações lado a lado.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="flex justify-center lg:justify-end">
+          <div class="phone-frame" aria-label="Exemplo de visualização no celular">
+            <div class="phone-notch"><span></span></div>
+            <div class="screen-mock">
+              <div class="bg-white border-b border-base-300/60 px-3 py-2 flex items-center justify-between">
+                <div class="flex items-center gap-1.5">
+                  <span class="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary text-primary-content">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+                  </span>
+                  <span class="text-sm font-extrabold">Find<span class="text-primary">It</span></span>
+                </div>
+                <span class="text-[10px] text-base-content/50">Sair</span>
+              </div>
+              <div class="border-b border-base-300/40 px-2 py-1.5 flex justify-center gap-3 text-[10px] font-medium text-base-content/65">
+                <span class="text-primary font-semibold">Mural</span><span>Itens</span><span>Usuários</span>
+              </div>
+              <div class="p-3">
+                <p class="text-[9px] font-semibold text-primary uppercase tracking-wider">Mural do campus</p>
+                <p class="text-base font-extrabold mt-0.5">Objetos achados</p>
+                <div class="mt-2 h-8 rounded-md border border-base-300 bg-white px-2 flex items-center text-[10px] text-base-content/40">Todas as categorias</div>
+                <div class="mt-3 space-y-3">
+                  <div class="rounded-lg border border-base-300/70 bg-white overflow-hidden">
+                    <div class="h-28 bg-base-200 flex items-center justify-center text-base-content/25">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                    </div>
+                    <div class="p-2.5">
+                      <div class="flex justify-between"><span class="badge badge-soft badge-neutral" style="font-size:9px;padding:2px 6px;">Mochila</span><span class="badge badge-soft badge-success" style="font-size:9px;padding:2px 6px;">Disponível</span></div>
+                      <p class="mt-1.5 text-xs font-semibold">Mochila preta</p>
+                      <p class="text-[10px] text-base-content/55 mt-0.5">Biblioteca · 10/12/2026</p>
+                      <div class="mt-2 h-7 rounded bg-primary text-primary-content flex items-center justify-center text-[10px] font-semibold">Ver detalhes</div>
+                    </div>
+                  </div>
+                  <div class="rounded-lg border border-base-300/70 bg-white overflow-hidden">
+                    <div class="h-24 bg-base-200 flex items-center justify-center text-base-content/25">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                    </div>
+                    <div class="p-2.5">
+                      <div class="flex justify-between"><span class="badge badge-soft badge-neutral" style="font-size:9px;padding:2px 6px;">Chave</span><span class="badge badge-soft badge-warning" style="font-size:9px;padding:2px 6px;">Devolvido</span></div>
+                      <p class="mt-1.5 text-xs font-semibold">Chaves com chaveiro</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NAVEGAÇÃO / FLUXO -->
+    <section class="bg-base-100 border-t border-base-300/60">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+        <div class="max-w-2xl">
+          <p class="text-sm font-semibold text-primary uppercase tracking-wider">Navegação</p>
+          <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-base-content">Fluxo simples e sem becos sem saída</h2>
+          <p class="mt-3 text-base-content/70">O usuário sempre sabe onde está e como voltar. As ações administrativas ficam separadas do fluxo de consulta.</p>
+        </div>
+
+        <div class="mt-8 grid gap-4 md:grid-cols-3">
+          <div class="rounded-2xl border border-base-300/60 bg-base-200/30 p-5">
+            <p class="text-xs font-semibold text-primary uppercase tracking-wider">Visitante</p>
+            <div class="mt-4 flex flex-wrap items-center gap-2 text-sm">
+              <span class="badge badge-neutral badge-soft">Login</span>
+              <span class="text-base-content/40">→</span>
+              <span class="badge badge-neutral badge-soft">Cadastro</span>
+              <span class="text-base-content/40">→</span>
+              <span class="badge badge-primary badge-soft">Mural</span>
+            </div>
+            <p class="mt-4 text-sm text-base-content/65">Entra, cria conta com e-mail institucional e acessa o mural.</p>
+          </div>
+          <div class="rounded-2xl border border-base-300/60 bg-base-200/30 p-5">
+            <p class="text-xs font-semibold text-primary uppercase tracking-wider">Usuário comum</p>
+            <div class="mt-4 flex flex-wrap items-center gap-2 text-sm">
+              <span class="badge badge-primary badge-soft">Mural</span>
+              <span class="text-base-content/40">→</span>
+              <span class="badge badge-neutral badge-soft">Filtro</span>
+              <span class="text-base-content/40">→</span>
+              <span class="badge badge-neutral badge-soft">Detalhe</span>
+            </div>
+            <p class="mt-4 text-sm text-base-content/65">Consulta itens, filtra por categoria e vê como retirar na secretaria.</p>
+          </div>
+          <div class="rounded-2xl border border-base-300/60 bg-base-200/30 p-5">
+            <p class="text-xs font-semibold text-primary uppercase tracking-wider">Secretaria (admin)</p>
+            <div class="mt-4 flex flex-wrap items-center gap-2 text-sm">
+              <span class="badge badge-primary badge-soft">Itens</span>
+              <span class="text-base-content/40">→</span>
+              <span class="badge badge-neutral badge-soft">Formulário</span>
+              <span class="text-base-content/40">→</span>
+              <span class="badge badge-neutral badge-soft">Usuários</span>
+            </div>
+            <p class="mt-4 text-sm text-base-content/65">Cadastra e gerencia itens, marca devolvidos e redefine senha de usuários.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-base-300/60 bg-base-100">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-content" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path><path d="M8 11h6"></path><path d="M11 8v6"></path></svg>
+        </span>
+        <div>
+          <p class="font-extrabold leading-tight">Find<span class="text-primary">It</span></p>
+          <p class="text-xs text-base-content/60">Mural de objetos achados do campus</p>
+        </div>
+      </div>
+      <div class="text-sm text-base-content/65">
+        <p>Layout do projeto · MVP F1–F5</p>
+        <p class="mt-1">PHP 8.2 + MySQL + HTML/CSS/JS</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
