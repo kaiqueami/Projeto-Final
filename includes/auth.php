@@ -3,12 +3,12 @@ declare(strict_types=1);
 
 /**
  * Controle de acesso do FindIt.
- * Deve ser incluÃ­do antes de qualquer saÃ­da HTML nas pÃ¡ginas protegidas.
+ * Deve ser incluído antes de qualquer saída HTML nas páginas protegidas.
  */
 
 require_once __DIR__ . '/conexao.php';
 
-/** PÃ¡ginas que podem ser guardadas como destino apÃ³s o login. */
+/** Páginas que podem ser guardadas como destino após o login. */
 const FINDIT_PAGINAS_PROTEGIDAS = [
     'index.php',
     'item.php',
@@ -24,13 +24,13 @@ const FINDIT_PAGINAS_PROTEGIDAS = [
     'admin/categoria-detalhe.php',
 ];
 
-/** UsuÃ¡rio autenticado na sessÃ£o atual. */
+/** Usuário autenticado na sessão atual. */
 function estaLogado(): bool
 {
     return isset($_SESSION['usuario_id']) && (int) $_SESSION['usuario_id'] > 0;
 }
 
-/** Dados do usuÃ¡rio da sessÃ£o, ou null quando nÃ£o hÃ¡ login. */
+/** Dados do usuário da sessão, ou null quando não há login. */
 function usuarioAtual(): ?array
 {
     if (!estaLogado()) {
@@ -46,7 +46,7 @@ function usuarioAtual(): ?array
     ];
 }
 
-/** Consulta situaÃ§Ã£o/perfil do usuÃ¡rio no banco, evitando sessÃ£o obsoleta. */
+/** Consulta situação/perfil do usuário no banco, evitando sessão obsoleta. */
 function dadosAtuaisUsuario(int $id): ?array
 {
     try {
@@ -64,12 +64,12 @@ function dadosAtuaisUsuario(int $id): ?array
             'excluido' => $usuario['excluido_em'] !== null,
         ];
     } catch (PDOException $e) {
-        error_log('FindIt: falha ao validar sessÃ£o do usuÃ¡rio.');
+        error_log('FindIt: falha ao validar sessão do usuário.');
         return null;
     }
 }
 
-/** URL interna da pÃ¡gina pedida, para retorno apÃ³s o login. */
+/** URL interna da página pedida, para retorno após o login. */
 function urlInternaAtual(): string
 {
     $partes = parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''));
@@ -95,7 +95,7 @@ function urlInternaAtual(): string
     return $caminho;
 }
 
-/** Exige sessÃ£o ativa; guarda a URL pedida e volta ao login se nÃ£o houver. */
+/** Exige sessão ativa; guarda a URL pedida e volta ao login se não houver. */
 function exigirLogin(): void
 {
     if (estaLogado()) {
@@ -109,7 +109,7 @@ function exigirLogin(): void
     }
 
     $_SESSION['url_intencao'] = urlInternaAtual();
-    definirFlash('aviso', 'FaÃ§a login para continuar.');
+    definirFlash('aviso', 'Faça login para continuar.');
     redirecionar('login.php');
 }
 
@@ -122,7 +122,7 @@ function exigirAdmin(): void
     $dados = $usuario === null ? null : dadosAtuaisUsuario($usuario['id']);
 
     if ($usuario === null || $dados === null || $dados['perfil'] !== 'admin' || !$dados['ativo'] || $dados['excluido']) {
-        definirFlash('erro', 'Acesso restrito Ã  secretaria.');
+        definirFlash('erro', 'Acesso restrito à secretaria.');
         redirecionar('index.php');
     }
 }
