@@ -13,7 +13,7 @@ $editando = $id > 0;
 
 $item = null;
 try {
-    $categorias = conexaoFindIt()->query('SELECT id, nome FROM categorias ORDER BY nome ASC')->fetchAll();
+    $categorias = conexaoFindIt()->query('SELECT id, nome FROM categorias WHERE excluido_em IS NULL ORDER BY nome ASC')->fetchAll();
 
     if ($editando) {
         $stmt = conexaoFindIt()->prepare(
@@ -42,15 +42,15 @@ $fotoAtual = $item !== null ? (string) $item['foto'] : '';
 
 $tokenCsrf = gerarCsrf();
 $tituloPagina = ($editando ? 'Editar item' : 'Novo item') . ' - FindIt';
-$descricaoPagina = 'Formulário da secretaria para cadastrar ou editar objetos achados.';
-$paginaAtiva = 'admin';
+$descricaoPagina = 'Formulário para cadastrar ou editar objetos achados.';
+$paginaAtiva = 'admin-itens';
 $prefixo = '../';
 require __DIR__ . '/../includes/header.php';
 ?>
 
 <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
   <div>
-    <p class="text-sm font-semibold text-primary uppercase tracking-wider">Secretaria</p>
+    <p class="text-sm font-semibold text-primary uppercase tracking-wider">Administração</p>
     <h1 class="mt-2 text-3xl font-extrabold tracking-tight text-base-content"><?= $editando ? 'Editar item' : 'Novo item' ?></h1>
     <p class="mt-3 text-base-content/70">Preencha os dados do objeto encontrado. A foto é obrigatória no cadastro.</p>
   </div>

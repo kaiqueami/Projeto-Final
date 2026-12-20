@@ -47,9 +47,9 @@ $usuarioCabecalho = usuarioAtual();
         <ul class="menu menu-horizontal gap-1 px-1 text-[0.95rem] font-medium">
           <?php if ($usuarioCabecalho !== null): ?>
             <li><a href="<?= e($prefixo . 'index.php') ?>" class="rounded-lg <?= $paginaAtiva === 'mural' ? 'bg-primary/10 text-primary font-semibold' : '' ?>" <?= $paginaAtiva === 'mural' ? 'aria-current="page"' : '' ?>>Mural</a></li>
-            <?php if ($usuarioCabecalho['perfil'] === 'admin'): ?>
-              <li><a href="<?= e($prefixo . 'admin/itens.php') ?>" class="rounded-lg <?= $paginaAtiva === 'admin' ? 'bg-primary/10 text-primary font-semibold' : '' ?>" <?= $paginaAtiva === 'admin' ? 'aria-current="page"' : '' ?>>Administração</a></li>
-            <?php endif; ?>
+            <li><a href="<?= e($prefixo . 'admin/itens.php') ?>" class="rounded-lg <?= $paginaAtiva === 'admin-itens' ? 'bg-primary/10 text-primary font-semibold' : '' ?>" <?= $paginaAtiva === 'admin-itens' ? 'aria-current="page"' : '' ?>>Itens</a></li>
+            <li><a href="<?= e($prefixo . 'admin/categorias.php') ?>" class="rounded-lg <?= $paginaAtiva === 'admin-categorias' ? 'bg-primary/10 text-primary font-semibold' : '' ?>" <?= $paginaAtiva === 'admin-categorias' ? 'aria-current="page"' : '' ?>>Categorias</a></li>
+            <li><a href="<?= e($prefixo . 'admin/usuarios.php') ?>" class="rounded-lg <?= $paginaAtiva === 'admin-usuarios' ? 'bg-primary/10 text-primary font-semibold' : '' ?>" <?= $paginaAtiva === 'admin-usuarios' ? 'aria-current="page"' : '' ?>>Usuários</a></li>
           <?php else: ?>
             <li><a href="<?= e($prefixo . 'login.php') ?>" class="rounded-lg">Entrar</a></li>
             <li><a href="<?= e($prefixo . 'cadastro.php') ?>" class="rounded-lg">Criar conta</a></li>
@@ -77,9 +77,9 @@ $usuarioCabecalho = usuarioAtual();
       <div class="border-t border-base-300/50 md:hidden">
         <ul class="menu menu-horizontal flex-wrap justify-center gap-1 px-4 py-2 text-sm font-medium">
           <li><a href="<?= e($prefixo . 'index.php') ?>" class="rounded-lg <?= $paginaAtiva === 'mural' ? 'bg-primary/10 text-primary font-semibold' : '' ?>">Mural</a></li>
-          <?php if ($usuarioCabecalho['perfil'] === 'admin'): ?>
-            <li><a href="<?= e($prefixo . 'admin/itens.php') ?>" class="rounded-lg <?= $paginaAtiva === 'admin' ? 'bg-primary/10 text-primary font-semibold' : '' ?>">Administração</a></li>
-          <?php endif; ?>
+          <li><a href="<?= e($prefixo . 'admin/itens.php') ?>" class="rounded-lg <?= $paginaAtiva === 'admin-itens' ? 'bg-primary/10 text-primary font-semibold' : '' ?>">Itens</a></li>
+          <li><a href="<?= e($prefixo . 'admin/categorias.php') ?>" class="rounded-lg <?= $paginaAtiva === 'admin-categorias' ? 'bg-primary/10 text-primary font-semibold' : '' ?>">Categorias</a></li>
+          <li><a href="<?= e($prefixo . 'admin/usuarios.php') ?>" class="rounded-lg <?= $paginaAtiva === 'admin-usuarios' ? 'bg-primary/10 text-primary font-semibold' : '' ?>">Usuários</a></li>
         </ul>
       </div>
     <?php endif; ?>

@@ -1,4 +1,4 @@
-﻿/* assets/js/app.js - Interações do protótipo FindIt (progressive enhancement) */
+/* assets/js/app.js - Interações do FindIt (progressive enhancement) */
 (function () {
   'use strict';
 
@@ -32,12 +32,6 @@
       if (dominioEmail === d || dominioEmail.slice(-(d.length + 1)) === '.' + d) return true;
     }
     return false;
-  }
-
-  function exemploEmailDominio(dominio) {
-    var dominios = dominiosPermitidos(dominio);
-    var d = dominios[0] || DOMINIO_PADRAO;
-    return 'nome@' + d;
   }
 
   function mostrarErroGeral(box, mensagem) {
@@ -121,7 +115,6 @@
     email.addEventListener('blur', function () { if (email.value) validarEmail(); });
     email.addEventListener('input', function () { limparErroCampo(email); ocultarErroGeral(erroGeral); });
     senha.addEventListener('input', function () { limparErroCampo(senha); ocultarErroGeral(erroGeral); });
-    senha.addEventListener('blur', function () { if (senha.value === '') { /* não reclama no blur vazio inicial */ } });
 
     form.addEventListener('submit', function (e) {
       ocultarErroGeral(erroGeral);
@@ -202,7 +195,6 @@
     form.addEventListener('submit', function (e) {
       ocultarErroGeral(erroGeral);
       var ok = validarNome() & validarEmail() & validarSenha() & validarConfirmar() & validarTermos();
-      // bitwise to evaluate all
       if (!ok) {
         e.preventDefault();
         mostrarErroGeral(erroGeral, 'Revise os campos destacados antes de continuar.');
@@ -234,9 +226,6 @@
     function limpar() { if (erro) { erro.textContent = ''; erro.classList.add('hidden'); } }
     busca.addEventListener('input', limpar);
     categoria.addEventListener('change', limpar);
-    busca.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { busca.value = ''; limpar(); busca.focus(); }
-    });
   }
 
   /* ---------- Mural: filtro em tempo real ---------- */
@@ -267,41 +256,21 @@
         card.style.display = mostrar ? '' : 'none';
         if (mostrar) visiveis++;
       });
-      if (contador) {
-        contador.textContent = String(visiveis);
-      }
-      if (vazio) {
-        vazio.classList.toggle('hidden', visiveis !== 0);
-      }
+      if (contador) { contador.textContent = String(visiveis); }
+      if (vazio) { vazio.classList.toggle('hidden', visiveis !== 0); }
     }
 
     var timer = null;
-    function debounceAplicar() {
-      clearTimeout(timer);
-      timer = setTimeout(aplicarFiltro, 200);
-    }
+    function debounceAplicar() { clearTimeout(timer); timer = setTimeout(aplicarFiltro, 200); }
 
     if (busca) {
       busca.addEventListener('input', debounceAplicar);
       busca.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') {
-          busca.value = '';
-          aplicarFiltro();
-          busca.focus();
-        }
+        if (e.key === 'Escape') { busca.value = ''; aplicarFiltro(); busca.focus(); }
       });
     }
-    if (categoria) {
-      categoria.addEventListener('change', aplicarFiltro);
-    }
-
-    form.addEventListener('submit', function (e) {
-      // No protótipo sem backend, filtra localmente; se quiser manter GET, remova preventDefault.
-      e.preventDefault();
-      aplicarFiltro();
-    });
-
-    // Atualiza contador inicial
+    if (categoria) { categoria.addEventListener('change', aplicarFiltro); }
+    form.addEventListener('submit', function (e) { e.preventDefault(); aplicarFiltro(); });
     aplicarFiltro();
   }
 
@@ -316,32 +285,42 @@
       var link = card.querySelector('a[href*="item.php"]');
       if (link) window.location.href = link.href;
     });
-    // cursor visual
-    qsa('[data-item-card]', lista).forEach(function (card) {
-      card.classList.add('cursor-pointer');
-    });
+    qsa('[data-item-card]', lista).forEach(function (card) { card.classList.add('cursor-pointer'); });
   }
 
-  /* ---------- Admin: confirmação ---------- */
-  function initAdminAcoes() {
-    var tabela = qs('[data-admin-itens]');
-    if (!tabela) return;
-    tabela.addEventListener('click', function (e) {
+  /* ---------- Confirmações genéricas (CRUD) ---------- */
+  function initConfirmacoes() {
+    document.addEventListener('submit', function (e) {
+      var form = e.target;
+      if (!form || !form.getAttribute) return;
+      var msg = form.getAttribute('data-confirmar');
+      if (msg) {
+        if (!window.confirm(msg)) e.preventDefault();
+        return;
+      }
+      // compatibilidade com forms antigos
+      if (form.matches && form.matches('[data-form="excluir-item"]')) {
+        var nome = (form.querySelector('[data-nome]') || {}).getAttribute ? form.querySelector('[data-nome]').getAttribute('data-nome') : '';
+        var ok = window.confirm('Remover "' + (nome || 'este item') + '" do mural? Esta ação é uma exclusão lógica.');
+        if (!ok) e.preventDefault();
+      }
+    });
+
+    // botões com data-acao (status antigo)
+    document.addEventListener('click', function (e) {
       var btn = e.target.closest('button[data-acao]');
       if (!btn) return;
       var acao = btn.getAttribute('data-acao');
       var nome = btn.getAttribute('data-nome') || 'este item';
       if (acao === 'excluir') {
-        var ok = window.confirm('Remover "' + nome + '" do mural? O registro e a foto serão preservados.');
+        var ok = window.confirm('Remover "' + nome + '" do mural? O registro será preservado (exclusão lógica).');
         if (!ok) e.preventDefault();
       }
       if (acao === 'devolver') {
-        var ok2 = window.confirm('Marcar "' + nome + '" como devolvido?');
-        if (!ok2) e.preventDefault();
+        if (!window.confirm('Marcar "' + nome + '" como devolvido?')) e.preventDefault();
       }
       if (acao === 'disponibilizar') {
-        var ok3 = window.confirm('Marcar "' + nome + '" como disponível novamente?');
-        if (!ok3) e.preventDefault();
+        if (!window.confirm('Marcar "' + nome + '" como disponível novamente?')) e.preventDefault();
       }
     });
   }
@@ -355,11 +334,7 @@
 
     input.addEventListener('change', function () {
       var file = input.files && input.files[0];
-      if (!file) {
-        preview.src = '';
-        preview.classList.add('hidden');
-        return;
-      }
+      if (!file) { preview.src = ''; preview.classList.add('hidden'); return; }
       if (!file.type || file.type.indexOf('image/') !== 0) {
         mostrarErroCampo(input, 'Selecione um arquivo de imagem válido (JPG, PNG ou WEBP).');
         input.value = '';
@@ -429,7 +404,6 @@
     });
   }
 
-  /* ---------- Acessibilidade: foco em âncoras ---------- */
   function initAnchorFocus() {
     document.addEventListener('click', function (e) {
       var a = e.target.closest('a[href^="#"]');
@@ -438,7 +412,6 @@
       if (!id || id === '#') return;
       var alvo = qs(id);
       if (!alvo) return;
-      // deixa o navegador rolar, depois foca
       setTimeout(function () {
         if (!alvo.hasAttribute('tabindex')) alvo.setAttribute('tabindex', '-1');
         try { alvo.focus({ preventScroll: true }); } catch (err) { alvo.focus(); }
@@ -452,7 +425,7 @@
     initConsultaRapida();
     initMuralFiltros();
     initCardsClicaveis();
-    initAdminAcoes();
+    initConfirmacoes();
     initPreviewImagem();
     initItemForm();
     initAnchorFocus();

@@ -4,7 +4,10 @@ declare(strict_types=1);
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/conexao.php';
 
-exigirAdmin();
+exigirLogin();
+
+$usuarioLogado = usuarioAtual();
+$ehAdmin = $usuarioLogado !== null && $usuarioLogado['perfil'] === 'admin';
 
 try {
     $itens = conexaoFindIt()->query(
@@ -17,64 +20,64 @@ try {
     )->fetchAll();
 } catch (PDOException $e) {
     error_log('FindIt: falha ao listar itens no admin.');
-    erroAmigavel('Não foi possível carregar a administração agora. Tente novamente em instantes.');
+    erroAmigavel('Não foi possível carregar os itens agora. Tente novamente em instantes.');
 }
 
 $tokenCsrf = gerarCsrf();
-$tituloPagina = 'Administrar itens - FindIt';
-$descricaoPagina = 'Administração dos objetos achados.';
-$paginaAtiva = 'admin';
+$tituloPagina = 'Itens - FindIt';
+$descricaoPagina = 'Cadastro de itens encontrados.';
+$paginaAtiva = 'admin-itens';
 $prefixo = '../';
 require __DIR__ . '/../includes/header.php';
 ?>
 
 <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
   <div>
-    <p class="text-sm font-semibold text-primary uppercase tracking-wider">Secretaria</p>
-    <h1 class="mt-2 text-3xl font-extrabold tracking-tight text-base-content">Administrar itens</h1>
-    <p class="mt-3 text-base-content/70 max-w-2xl">Cadastre, edite, altere o status e remova itens do mural.</p>
+    <p class="text-sm font-semibold text-primary uppercase tracking-wider">Administração</p>
+    <h1 class="mt-2 text-3xl font-extrabold tracking-tight text-base-content">Itens</h1>
+    <p class="mt-3 text-base-content/70 max-w-2xl">Lista de itens cadastrados no mural.</p>
   </div>
-  <div class="flex flex-wrap gap-2">
-    <a href="usuarios.php" class="btn btn-outline btn-sm font-semibold">Usuários</a>
-    <a href="item-form.php" class="btn btn-primary btn-sm font-semibold">Novo item</a>
-  </div>
+  <?php if ($ehAdmin): ?>
+    <div>
+      <a href="item-form.php" class="btn btn-primary btn-sm font-semibold">Novo item</a>
+    </div>
+  <?php endif; ?>
 </div>
 
 <section class="mt-8 card bg-base-100 border border-base-300/60 shadow-sm" aria-labelledby="titulo-tabela-itens">
   <div class="card-body p-0 sm:p-2 overflow-x-auto">
-    <table class="table table-zebra w-full" id="titulo-tabela-itens" data-admin-itens>
+    <table class="table table-zebra w-full" id="titulo-tabela-itens">
       <thead>
         <tr>
           <th>Item</th>
           <th>Categoria</th>
           <th>Local</th>
-          <th>Data encontrada</th>
+          <th>Data</th>
           <th>Status</th>
           <th class="text-right">Ações</th>
         </tr>
       </thead>
       <tbody>
         <?php if ($itens === []): ?>
-          <tr><td colspan="6" class="text-center text-base-content/65 py-8">Nenhum item ativo cadastrado.</td></tr>
+          <tr><td colspan="6" class="text-center text-base-content/65 py-8">Nenhum item cadastrado.</td></tr>
         <?php else: ?>
           <?php foreach ($itens as $item): ?>
             <?php
               $itemId = (int) $item['id'];
+              $nome = (string) $item['nome'];
               $itemStatus = (string) $item['status'];
-              $proximoStatus = $itemStatus === 'devolvido' ? 'disponivel' : 'devolvido';
-              $rotuloProximo = $proximoStatus === 'devolvido' ? 'Marcar devolvido' : 'Marcar disponível';
             ?>
-            <tr>
+            <tr class="hover">
               <td>
-                <div class="flex items-center gap-3">
+                <a href="item-detalhe.php?id=<?= $itemId ?>" class="flex items-center gap-3 group">
                   <div class="h-12 w-12 shrink-0 rounded-lg bg-base-200/70 overflow-hidden">
                     <img src="<?= e('../' . caminhoFoto((string) $item['foto'])) ?>" alt="" class="h-full w-full object-cover" loading="lazy">
                   </div>
                   <div>
-                    <p class="font-semibold"><?= e((string) $item['nome']) ?></p>
+                    <p class="font-semibold link link-hover text-base-content group-hover:text-primary"><?= e($nome) ?></p>
                     <p class="text-xs text-base-content/55">#<?= $itemId ?></p>
                   </div>
-                </div>
+                </a>
               </td>
               <td><?= e((string) $item['categoria_nome']) ?></td>
               <td class="max-w-[180px] truncate"><?= e((string) $item['local_encontrado']) ?></td>
@@ -83,21 +86,21 @@ require __DIR__ . '/../includes/header.php';
                 <span class="badge badge-<?= $itemStatus === 'devolvido' ? 'warning' : 'success' ?> badge-soft badge-sm font-semibold"><?= e(rotuloStatus($itemStatus)) ?></span>
               </td>
               <td>
-                <div class="flex flex-wrap justify-end gap-2">
-                  <a href="item-form.php?id=<?= $itemId ?>" class="btn btn-ghost btn-xs">Editar</a>
-
-                  <form action="item-status.php" method="post" class="inline">
-                    <input type="hidden" name="csrf_token" value="<?= e($tokenCsrf) ?>">
-                    <input type="hidden" name="id" value="<?= $itemId ?>">
-                    <input type="hidden" name="status" value="<?= e($proximoStatus) ?>">
-                    <button type="submit" class="btn btn-ghost btn-xs" data-acao="<?= $proximoStatus === 'devolvido' ? 'devolver' : 'disponibilizar' ?>" data-nome="<?= e((string) $item['nome']) ?>"><?= e($rotuloProximo) ?></button>
-                  </form>
-
-                  <form action="item-excluir.php" method="post" class="inline" data-form="excluir-item">
-                    <input type="hidden" name="csrf_token" value="<?= e($tokenCsrf) ?>">
-                    <input type="hidden" name="id" value="<?= $itemId ?>">
-                    <button type="submit" class="btn btn-error btn-outline btn-xs" data-acao="excluir" data-nome="<?= e((string) $item['nome']) ?>">Remover</button>
-                  </form>
+                <div class="flex justify-end gap-1">
+                  <?php if ($ehAdmin): ?>
+                    <a href="item-form.php?id=<?= $itemId ?>" class="btn btn-ghost btn-sm btn-square" aria-label="Editar item <?= e($nome) ?>" title="Editar">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                    </a>
+                    <form action="item-excluir.php" method="post" class="inline" data-confirmar="Excluir o item &quot;<?= e($nome) ?>&quot;? Esta ação é uma exclusão lógica.">
+                      <input type="hidden" name="csrf_token" value="<?= e($tokenCsrf) ?>">
+                      <input type="hidden" name="id" value="<?= $itemId ?>">
+                      <button type="submit" class="btn btn-ghost btn-sm btn-square text-error" aria-label="Excluir item <?= e($nome) ?>" title="Excluir">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
+                      </button>
+                    </form>
+                  <?php else: ?>
+                    <span class="text-base-content/35 text-sm px-2">—</span>
+                  <?php endif; ?>
                 </div>
               </td>
             </tr>

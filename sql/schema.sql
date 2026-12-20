@@ -1,5 +1,5 @@
-﻿-- FindIt: estrutura do banco (executável do zero no XAMPP).
--- T1.1: cria as tabelas usuarios, categorias e itens.
+﻿-- FindIt: estrutura do banco (executavel do zero no XAMPP).
+-- Cria as tabelas usuarios, categorias e itens.
 
 CREATE DATABASE IF NOT EXISTS `FindIt`
   CHARACTER SET utf8mb4
@@ -7,7 +7,7 @@ CREATE DATABASE IF NOT EXISTS `FindIt`
 
 USE `FindIt`;
 
--- Remove na ordem de dependência para permitir reexecução do zero.
+-- Remove na ordem de dependencia para permitir reexecucao do zero.
 DROP TABLE IF EXISTS itens;
 DROP TABLE IF EXISTS usuarios;
 DROP TABLE IF EXISTS categorias;
@@ -20,6 +20,7 @@ CREATE TABLE usuarios (
   senha_hash VARCHAR(255) NOT NULL,
   perfil ENUM('comum', 'admin') NOT NULL DEFAULT 'comum',
   ativo TINYINT(1) NOT NULL DEFAULT 1,
+  excluido_em DATETIME DEFAULT NULL,
   criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   atualizado_em DATETIME DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
@@ -31,6 +32,7 @@ CREATE TABLE categorias (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   nome VARCHAR(50) NOT NULL,
   slug VARCHAR(50) NOT NULL,
+  excluido_em DATETIME DEFAULT NULL,
   criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
   UNIQUE KEY uq_categorias_slug (slug)

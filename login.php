@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             try {
                 $stmt = conexaoFindIt()->prepare(
-                    'SELECT id, nome, email, senha_hash, perfil, prontuario, ativo
+                    'SELECT id, nome, email, senha_hash, perfil, prontuario, ativo, excluido_em
                      FROM usuarios
                      WHERE email = :email
                      LIMIT 1'
@@ -33,6 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 $credenciaisValidas = $usuario !== false
                     && (int) $usuario['ativo'] === 1
+                    && ($usuario['excluido_em'] ?? null) === null
                     && password_verify($senhaDigitada, (string) $usuario['senha_hash']);
 
                 if ($credenciaisValidas) {

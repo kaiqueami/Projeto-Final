@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-/** Funções compartilhadas: sessão, escape, flash, CSRF e redirecionamento. */
+/** FunÃ§Ãµes compartilhadas: sessÃ£o, escape, flash, CSRF e redirecionamento. */
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -14,21 +14,32 @@ const FINDIT_DESTINOS = [
     'cadastro.php',
     'logout.php',
     'item.php',
+    'mural.php',
     'admin/itens.php',
     'admin/item-form.php',
     'admin/item-salvar.php',
     'admin/item-excluir.php',
     'admin/item-status.php',
+    'admin/item-detalhe.php',
     'admin/usuarios.php',
+    'admin/usuario-form.php',
+    'admin/usuario-salvar.php',
+    'admin/usuario-excluir.php',
+    'admin/usuario-detalhe.php',
+    'admin/categorias.php',
+    'admin/categoria-form.php',
+    'admin/categoria-salvar.php',
+    'admin/categoria-excluir.php',
+    'admin/categoria-detalhe.php',
 ];
 
-/** Escape de toda saída dinâmica em HTML. */
+/** Escape de toda saÃ­da dinÃ¢mica em HTML. */
 function e(mixed $valor): string
 {
     return htmlspecialchars((string) $valor, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-/** Página de erro sem detalhes técnicos para o usuário. */
+/** PÃ¡gina de erro sem detalhes tÃ©cnicos para o usuÃ¡rio. */
 function erroAmigavel(string $mensagem, int $codigo = 500): void
 {
     http_response_code($codigo);
@@ -38,12 +49,12 @@ function erroAmigavel(string $mensagem, int $codigo = 500): void
         . '<title>Erro - FindIt</title>'
         . '<link rel="stylesheet" href="assets/css/estilo.css"></head>'
         . '<body><main>'
-        . '<h1>Não foi possível concluir</h1><p>' . e($mensagem) . '</p>'
+        . '<h1>NÃ£o foi possÃ­vel concluir</h1><p>' . e($mensagem) . '</p>'
         . '<p><a href="login.php">Voltar ao login</a></p></main></body></html>';
     exit;
 }
 
-/** Caminho da aplicação dentro do documento raiz (ex.: /FindIt). */
+/** Caminho da aplicaÃ§Ã£o dentro do documento raiz (ex.: /FindIt). */
 function baseUrl(): string
 {
     $raiz = realpath(dirname(__DIR__));
@@ -63,7 +74,7 @@ function baseUrl(): string
     return rtrim(substr($raiz, strlen($documentoRaiz)), '/');
 }
 
-/** Redireciona somente para uma página interna conhecida. */
+/** Redireciona somente para uma pÃ¡gina interna conhecida. */
 function redirecionar(string $destino): void
 {
     $partes = parse_url($destino);
@@ -83,7 +94,7 @@ function redirecionar(string $destino): void
     exit;
 }
 
-/** Guarda uma mensagem para a próxima página. */
+/** Guarda uma mensagem para a prÃ³xima pÃ¡gina. */
 function definirFlash(string $tipo, string $mensagem): void
 {
     $_SESSION['flash'] = [
@@ -92,7 +103,7 @@ function definirFlash(string $tipo, string $mensagem): void
     ];
 }
 
-/** Lê e remove a mensagem da sessão. */
+/** LÃª e remove a mensagem da sessÃ£o. */
 function obterFlash(): ?array
 {
     if (empty($_SESSION['flash']) || !is_array($_SESSION['flash'])) {
@@ -128,7 +139,7 @@ function exibirFlash(): string
         . e($flash['mensagem'] ?? '') . '</div>';
 }
 
-/** Token CSRF da sessão atual. */
+/** Token CSRF da sessÃ£o atual. */
 function gerarCsrf(): string
 {
     if (empty($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token'])) {
@@ -147,7 +158,7 @@ function validarCsrf(?string $token): bool
         && hash_equals($_SESSION['csrf_token'], $token);
 }
 
-/** Domínio institucional D1: exato ou subdomínio de ifsp.edu.br. */
+/** DomÃ­nio institucional: exato ou subdomÃ­nio de ifsp.edu.br. */
 function emailInstitucionalValido(string $email, string $dominio): bool
 {
     $email = strtolower(trim($email));
@@ -167,25 +178,44 @@ function emailInstitucionalValido(string $email, string $dominio): bool
     return $dominioEmail === $dominio || str_ends_with($dominioEmail, '.' . $dominio);
 }
 
-/** Normaliza e-mail para comparação/armazenamento. */
+/** Normaliza e-mail para comparaÃ§Ã£o/armazenamento. */
 function normalizarEmail(string $email): string
 {
     return strtolower(trim($email));
 }
 
-/** Normaliza prontuário para comparação/armazenamento. */
+/** Normaliza prontuÃ¡rio para comparaÃ§Ã£o/armazenamento. */
 function normalizarProntuario(string $prontuario): string
 {
     return strtoupper(trim($prontuario));
 }
 
-/** Prontuário no formato GU + 7 dígitos (ex.: GU3077578). */
+/** ProntuÃ¡rio no formato GU + 7 dÃ­gitos (ex.: GU3077578). */
 function prontuarioValido(string $prontuario): bool
 {
     return preg_match('/^GU\d{7}$/', normalizarProntuario($prontuario)) === 1;
 }
 
-/** Caminho da foto do item, com imagem padrão como fallback. */
+/** Gera slug simples a partir do nome. */
+function gerarSlug(string $texto): string
+{
+    $texto = mb_strtolower(trim($texto), 'UTF-8');
+    $mapa = [
+        'Ã¡'=>'a','Ã '=>'a','Ã£'=>'a','Ã¢'=>'a','Ã¤'=>'a',
+        'Ã©'=>'e','Ã¨'=>'e','Ãª'=>'e','Ã«'=>'e',
+        'Ã­'=>'i','Ã¬'=>'i','Ã®'=>'i','Ã¯'=>'i',
+        'Ã³'=>'o','Ã²'=>'o','Ãµ'=>'o','Ã´'=>'o','Ã¶'=>'o',
+        'Ãº'=>'u','Ã¹'=>'u','Ã»'=>'u','Ã¼'=>'u',
+        'Ã§'=>'c','Ã±'=>'n',
+    ];
+    $texto = strtr($texto, $mapa);
+    $texto = preg_replace('/[^a-z0-9]+/', '-', $texto) ?? '';
+    $texto = trim($texto, '-');
+
+    return $texto !== '' ? $texto : 'categoria';
+}
+
+/** Caminho da foto do item, com imagem padrÃ£o como fallback. */
 function caminhoFoto(string $foto): string
 {
     $foto = trim($foto);
@@ -201,7 +231,7 @@ function caminhoFoto(string $foto): string
     return 'uploads/' . $foto;
 }
 
-/** Data no formato brasileiro para exibição. */
+/** Data no formato brasileiro para exibiÃ§Ã£o. */
 function formatarData(string $data): string
 {
     $dataObj = DateTime::createFromFormat('!Y-m-d', $data);
@@ -209,15 +239,30 @@ function formatarData(string $data): string
     return $dataObj === false ? $data : $dataObj->format('d/m/Y');
 }
 
-/** Rótulo amigável do status do item. */
+/** Data/hora no formato brasileiro. */
+function formatarDataHora(?string $dataHora): string
+{
+    if ($dataHora === null || $dataHora === '') {
+        return 'â€”';
+    }
+
+    $obj = DateTime::createFromFormat('Y-m-d H:i:s', $dataHora);
+    if ($obj === false) {
+        $obj = DateTime::createFromFormat('Y-m-d H:i', $dataHora);
+    }
+
+    return $obj === false ? $dataHora : $obj->format('d/m/Y H:i');
+}
+
+/** RÃ³tulo amigÃ¡vel do status do item. */
 function rotuloStatus(string $status): string
 {
-    return $status === 'devolvido' ? 'Devolvido' : 'Disponível';
+    return $status === 'devolvido' ? 'Devolvido' : 'DisponÃ­vel';
 }
 
 /**
  * Valida e salva a foto do item. Retorna [sucesso, nomeArquivo|null, erro|null].
- * ACEITA apenas JPG/PNG/WEBP de até 2 MB, com MIME real conferido por finfo.
+ * Aceita apenas JPG/PNG/WEBP de atÃ© 2 MB, com MIME real conferido por finfo.
  */
 function salvarFotoItem(array $arquivo, bool $obrigatoria, ?string $fotoAtual): array
 {
@@ -225,24 +270,24 @@ function salvarFotoItem(array $arquivo, bool $obrigatoria, ?string $fotoAtual): 
 
     if ($erroUpload === UPLOAD_ERR_NO_FILE) {
         if ($obrigatoria) {
-            return [false, null, 'A foto é obrigatória.'];
+            return [false, null, 'A foto Ã© obrigatÃ³ria.'];
         }
 
         return [true, $fotoAtual, null];
     }
 
     if (is_array($erroUpload) || $erroUpload !== UPLOAD_ERR_OK) {
-        return [false, null, 'Não foi possível enviar a foto. Verifique o arquivo e tente novamente.'];
+        return [false, null, 'NÃ£o foi possÃ­vel enviar a foto. Verifique o arquivo e tente novamente.'];
     }
 
     $tamanho = (int) ($arquivo['size'] ?? 0);
     if ($tamanho <= 0 || $tamanho > 2 * 1024 * 1024) {
-        return [false, null, 'A foto deve ter no máximo 2 MB.'];
+        return [false, null, 'A foto deve ter no mÃ¡ximo 2 MB.'];
     }
 
     $temporario = (string) ($arquivo['tmp_name'] ?? '');
     if ($temporario === '' || !is_uploaded_file($temporario)) {
-        return [false, null, 'Envio de arquivo inválido.'];
+        return [false, null, 'Envio de arquivo invÃ¡lido.'];
     }
 
     $extensao = strtolower(pathinfo((string) ($arquivo['name'] ?? ''), PATHINFO_EXTENSION));
@@ -261,24 +306,24 @@ function salvarFotoItem(array $arquivo, bool $obrigatoria, ?string $fotoAtual): 
     $mimeReal = (string) $finfo->file($temporario);
 
     if ($mimeReal !== $tiposPermitidos[$extensao]) {
-        return [false, null, 'O tipo real do arquivo não corresponde à extensão informada.'];
+        return [false, null, 'O tipo real do arquivo nÃ£o corresponde Ã  extensÃ£o informada.'];
     }
 
     $nomeAleatorio = bin2hex(random_bytes(16)) . '.' . $extensao;
     $pastaUploads = dirname(__DIR__) . '/uploads';
 
     if (!is_dir($pastaUploads) && !mkdir($pastaUploads, 0755, true)) {
-        return [false, null, 'Não foi possível preparar o armazenamento das fotos.'];
+        return [false, null, 'NÃ£o foi possÃ­vel preparar o armazenamento das fotos.'];
     }
 
     if (!move_uploaded_file($temporario, $pastaUploads . '/' . $nomeAleatorio)) {
-        return [false, null, 'Não foi possível salvar a foto. Tente novamente.'];
+        return [false, null, 'NÃ£o foi possÃ­vel salvar a foto. Tente novamente.'];
     }
 
     return [true, $nomeAleatorio, null];
 }
 
-/** Remove apenas fotos geradas pelo sistema quando são substituídas. */
+/** Remove apenas fotos geradas pelo sistema quando sÃ£o substituÃ­das. */
 function removerFotoGerada(?string $foto): void
 {
     if ($foto === null || $foto === '') {

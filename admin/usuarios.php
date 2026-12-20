@@ -4,92 +4,17 @@ declare(strict_types=1);
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/conexao.php';
 
-exigirAdmin();
+exigirLogin();
 
-$admin = usuarioAtual();
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (!validarCsrf($_POST['csrf_token'] ?? null)) {
-        definirFlash('erro', 'Sessão expirada. Tente novamente.');
-        redirecionar('admin/usuarios.php');
-    }
-
-    $acao = (string) ($_POST['acao'] ?? '');
-    $idAlvo = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
-
-    if ($idAlvo === false || (int) $idAlvo < 1) {
-        definirFlash('erro', 'Usuário inválido.');
-        redirecionar('admin/usuarios.php');
-    }
-
-    try {
-        $buscar = conexaoFindIt()->prepare('SELECT id, nome, email, perfil, ativo FROM usuarios WHERE id = :id LIMIT 1');
-        $buscar->execute([':id' => (int) $idAlvo]);
-        $alvo = $buscar->fetch();
-
-        if ($alvo === false) {
-            definirFlash('erro', 'Usuário não encontrado.');
-            redirecionar('admin/usuarios.php');
-        }
-
-        $perfilAlvo = (string) $alvo['perfil'];
-        $ehProprio = (int) $alvo['id'] === (int) ($admin['id'] ?? 0);
-
-        if ($perfilAlvo === 'admin' && !$ehProprio) {
-            definirFlash('erro', 'Não é permitido alterar outro administrador por esta tela.');
-            redirecionar('admin/usuarios.php');
-        }
-
-        if ($acao === 'redefinir') {
-            $senha = (string) ($_POST['senha'] ?? '');
-            $confirmar = (string) ($_POST['confirmar_senha'] ?? '');
-
-            if (strlen($senha) < 8 || $senha !== $confirmar) {
-                definirFlash('erro', 'A senha temporária deve ter no mínimo 8 caracteres e a confirmação deve coincidir.');
-                redirecionar('admin/usuarios.php');
-            }
-
-            $atualizar = conexaoFindIt()->prepare('UPDATE usuarios SET senha_hash = :senha_hash WHERE id = :id LIMIT 1');
-            $atualizar->execute([
-                ':senha_hash' => password_hash($senha, PASSWORD_DEFAULT),
-                ':id' => (int) $alvo['id'],
-            ]);
-
-            definirFlash('sucesso', 'Senha temporária definida. Comunique-a presencialmente ao usuário.');
-        } elseif ($acao === 'bloquear') {
-            if ($ehProprio || $perfilAlvo !== 'comum') {
-                definirFlash('erro', 'Somente usuários comuns podem ser bloqueados, e nunca a própria secretaria.');
-                redirecionar('admin/usuarios.php');
-            }
-
-            $atualizar = conexaoFindIt()->prepare("UPDATE usuarios SET ativo = 0 WHERE id = :id AND perfil = 'comum' LIMIT 1");
-            $atualizar->execute([':id' => (int) $alvo['id']]);
-            definirFlash('sucesso', 'Usuário bloqueado. Ele não poderá fazer login.');
-        } elseif ($acao === 'desbloquear') {
-            if ($perfilAlvo !== 'comum') {
-                definirFlash('erro', 'Somente usuários comuns podem ser desbloqueados.');
-                redirecionar('admin/usuarios.php');
-            }
-
-            $atualizar = conexaoFindIt()->prepare("UPDATE usuarios SET ativo = 1 WHERE id = :id AND perfil = 'comum' LIMIT 1");
-            $atualizar->execute([':id' => (int) $alvo['id']]);
-            definirFlash('sucesso', 'Usuário desbloqueado.');
-        } else {
-            definirFlash('erro', 'Ação desconhecida.');
-        }
-    } catch (PDOException $e) {
-        error_log('FindIt: falha ao gerenciar usuário.');
-        definirFlash('erro', 'Não foi possível concluir a ação agora.');
-    }
-
-    redirecionar('admin/usuarios.php');
-}
+$usuarioLogado = usuarioAtual();
+$ehAdmin = $usuarioLogado !== null && $usuarioLogado['perfil'] === 'admin';
 
 try {
     $usuarios = conexaoFindIt()->query(
         'SELECT id, nome, prontuario, email, perfil, ativo, criado_em
          FROM usuarios
-         ORDER BY perfil ASC, ativo DESC, nome ASC'
+         WHERE excluido_em IS NULL
+         ORDER BY nome ASC, id ASC'
     )->fetchAll();
 } catch (PDOException $e) {
     error_log('FindIt: falha ao listar usuários.');
@@ -98,71 +23,91 @@ try {
 
 $tokenCsrf = gerarCsrf();
 $tituloPagina = 'Usuários - FindIt';
-$descricaoPagina = 'Administração de usuários da secretaria.';
-$paginaAtiva = 'admin';
+$descricaoPagina = 'Cadastro de usuários.';
+$paginaAtiva = 'admin-usuarios';
 $prefixo = '../';
 require __DIR__ . '/../includes/header.php';
 ?>
 
-<div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+<div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
   <div>
-    <p class="text-sm font-semibold text-primary uppercase tracking-wider">Secretaria</p>
+    <p class="text-sm font-semibold text-primary uppercase tracking-wider">Administração</p>
     <h1 class="mt-2 text-3xl font-extrabold tracking-tight text-base-content">Usuários</h1>
-    <p class="mt-3 text-base-content/70 max-w-2xl">Redefina senhas e bloqueie usuários comuns. A própria secretaria também pode redefinir sua senha aqui.</p>
+    <p class="mt-3 text-base-content/70 max-w-2xl">Lista de usuários cadastrados no sistema.</p>
   </div>
-  <a href="itens.php" class="btn btn-ghost btn-sm font-semibold">Voltar aos itens</a>
+  <?php if ($ehAdmin): ?>
+    <div>
+      <a href="usuario-form.php" class="btn btn-primary btn-sm font-semibold">Novo usuário</a>
+    </div>
+  <?php endif; ?>
 </div>
 
-<section class="mt-8 space-y-4" aria-label="Lista de usuários">
-  <?php foreach ($usuarios as $usuario): ?>
-    <?php
-      $id = (int) $usuario['id'];
-      $ehAdmin = (string) $usuario['perfil'] === 'admin';
-      $ativo = (int) $usuario['ativo'] === 1;
-      $ehProprio = $id === (int) ($admin['id'] ?? 0);
-    ?>
-    <article class="card bg-base-100 border border-base-300/60 shadow-sm">
-      <div class="card-body p-5 sm:p-6">
-        <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-          <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <h2 class="text-lg font-bold"><?= e((string) $usuario['nome']) ?></h2>
-              <span class="badge badge-<?= $ehAdmin ? 'primary' : 'neutral' ?> badge-soft badge-sm font-semibold"><?= $ehAdmin ? 'Secretaria' : 'Comum' ?></span>
-              <span class="badge badge-<?= $ativo ? 'success' : 'error' ?> badge-soft badge-sm font-semibold"><?= $ativo ? 'Ativo' : 'Bloqueado' ?></span>
-              <?php if ($ehProprio): ?><span class="badge badge-outline badge-sm">Você</span><?php endif; ?>
-            </div>
-            <p class="mt-2 text-sm text-base-content/70">Prontuário: <strong><?= e((string) ($usuario['prontuario'] ?? '—')) ?></strong></p>
-            <p class="text-sm text-base-content/70">E-mail: <strong><?= e((string) $usuario['email']) ?></strong></p>
-          </div>
-
-          <div class="flex flex-col gap-3 lg:w-[420px]">
-            <form action="usuarios.php" method="post" class="rounded-xl bg-base-200/60 p-4" novalidate>
-              <input type="hidden" name="csrf_token" value="<?= e($tokenCsrf) ?>">
-              <input type="hidden" name="id" value="<?= $id ?>">
-              <input type="hidden" name="acao" value="redefinir">
-              <p class="text-sm font-semibold mb-2">Redefinir senha temporária</p>
-              <div class="grid gap-2 sm:grid-cols-2">
-                <input name="senha" type="password" class="input input-bordered input-sm w-full" placeholder="Nova senha" minlength="8" required aria-label="Nova senha temporária">
-                <input name="confirmar_senha" type="password" class="input input-bordered input-sm w-full" placeholder="Confirmar senha" minlength="8" required aria-label="Confirmar senha temporária">
-              </div>
-              <button type="submit" class="btn btn-primary btn-sm mt-3 w-full font-semibold">Definir senha</button>
-            </form>
-
-            <?php if (!$ehAdmin): ?>
-              <form action="usuarios.php" method="post" class="flex gap-2">
-                <input type="hidden" name="csrf_token" value="<?= e($tokenCsrf) ?>">
-                <input type="hidden" name="id" value="<?= $id ?>">
-                <input type="hidden" name="acao" value="<?= $ativo ? 'bloquear' : 'desbloquear' ?>">
-                <button type="submit" class="btn btn-<?= $ativo ? 'error' : 'success' ?> btn-outline btn-sm w-full font-semibold">
-                  <?= $ativo ? 'Bloquear usuário' : 'Desbloquear usuário' ?>
-                </button>
-              </form>
-            <?php endif; ?>
-          </div>
-        </div>
-      </div>
-    </article>
-  <?php endforeach; ?>
+<section class="mt-8 card bg-base-100 border border-base-300/60 shadow-sm" aria-labelledby="titulo-tabela-usuarios">
+  <div class="card-body p-0 sm:p-2 overflow-x-auto">
+    <table class="table table-zebra w-full" id="titulo-tabela-usuarios">
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Prontuário</th>
+          <th>E-mail</th>
+          <th>Perfil</th>
+          <th>Status</th>
+          <th class="text-right">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <?php if ($usuarios === []): ?>
+          <tr><td colspan="6" class="text-center text-base-content/65 py-8">Nenhum usuário cadastrado.</td></tr>
+        <?php else: ?>
+          <?php foreach ($usuarios as $usuario): ?>
+            <?php
+              $id = (int) $usuario['id'];
+              $nome = (string) $usuario['nome'];
+              $ehAdminLinha = (string) $usuario['perfil'] === 'admin';
+              $ativo = (int) $usuario['ativo'] === 1;
+            ?>
+            <tr class="hover">
+              <td>
+                <a href="usuario-detalhe.php?id=<?= $id ?>" class="font-semibold link link-hover text-base-content">
+                  <?= e($nome) ?>
+                </a>
+              </td>
+              <td><?= e((string) ($usuario['prontuario'] ?? '—')) ?></td>
+              <td class="max-w-[220px] truncate"><?= e((string) $usuario['email']) ?></td>
+              <td>
+                <span class="badge badge-<?= $ehAdminLinha ? 'primary' : 'neutral' ?> badge-soft badge-sm font-semibold">
+                  <?= $ehAdminLinha ? 'Admin' : 'Comum' ?>
+                </span>
+              </td>
+              <td>
+                <span class="badge badge-<?= $ativo ? 'success' : 'error' ?> badge-soft badge-sm font-semibold">
+                  <?= $ativo ? 'Ativo' : 'Inativo' ?>
+                </span>
+              </td>
+              <td>
+                <div class="flex justify-end gap-1">
+                  <?php if ($ehAdmin): ?>
+                    <a href="usuario-form.php?id=<?= $id ?>" class="btn btn-ghost btn-sm btn-square" aria-label="Editar usuário <?= e($nome) ?>" title="Editar">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                    </a>
+                    <form action="usuario-excluir.php" method="post" class="inline" data-confirmar="Excluir o usuário &quot;<?= e($nome) ?>&quot;? Esta ação é uma exclusão lógica.">
+                      <input type="hidden" name="csrf_token" value="<?= e($tokenCsrf) ?>">
+                      <input type="hidden" name="id" value="<?= $id ?>">
+                      <button type="submit" class="btn btn-ghost btn-sm btn-square text-error" aria-label="Excluir usuário <?= e($nome) ?>" title="Excluir">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
+                      </button>
+                    </form>
+                  <?php else: ?>
+                    <span class="text-base-content/35 text-sm px-2">—</span>
+                  <?php endif; ?>
+                </div>
+              </td>
+            </tr>
+          <?php endforeach; ?>
+        <?php endif; ?>
+      </tbody>
+    </table>
+  </div>
 </section>
 
 <?php require __DIR__ . '/../includes/footer.php';

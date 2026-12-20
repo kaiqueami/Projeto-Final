@@ -17,7 +17,7 @@ if (!validarCsrf($_POST['csrf_token'] ?? null)) {
 }
 
 $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
-if ($id === false || (int) $id < 1) {
+if ($id === false || $id === null || (int) $id < 1) {
     definirFlash('erro', 'Item inválido.');
     redirecionar('admin/itens.php');
 }
@@ -28,9 +28,9 @@ try {
     );
     $stmt->execute([':id' => (int) $id]);
 
-    definirFlash($stmt->rowCount() > 0 ? 'sucesso' : 'aviso', 'Item removido do mural. O registro e a foto foram preservados.');
+    definirFlash($stmt->rowCount() > 0 ? 'sucesso' : 'aviso', 'Item removido (exclusão lógica).');
 } catch (PDOException $e) {
-    error_log('FindIt: falha ao excluir item logicamente.');
+    error_log('FindIt: falha ao excluir item.');
     definirFlash('erro', 'Não foi possível remover o item agora.');
 }
 

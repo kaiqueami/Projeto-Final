@@ -69,7 +69,7 @@ if ($categoriaId === 0) {
     $erros[] = 'Escolha uma categoria válida.';
 } else {
     try {
-        $verificarCategoria = conexaoFindIt()->prepare('SELECT id FROM categorias WHERE id = :id LIMIT 1');
+        $verificarCategoria = conexaoFindIt()->prepare('SELECT id FROM categorias WHERE id = :id AND excluido_em IS NULL LIMIT 1');
         $verificarCategoria->execute([':id' => $categoriaId]);
         if ($verificarCategoria->fetch() === false) {
             $erros[] = 'A categoria escolhida não existe.';
@@ -129,7 +129,7 @@ try {
             ':foto' => (string) $nomeFoto,
         ]);
 
-        definirFlash('sucesso', 'Item cadastrado com sucesso e já visível no mural.');
+        definirFlash('sucesso', 'Item cadastrado com sucesso.');
     }
 } catch (PDOException $e) {
     error_log('FindIt: falha ao salvar item.');
