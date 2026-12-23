@@ -176,11 +176,11 @@ final class CategoriaRepositorio
     private function montarCategoria(array $linha): Categoria
     {
         return new Categoria(
-            id:         (int) $linha['id'],
-            nome:       (string) $linha['nome'],
-            slug:       (string) $linha['slug'],
-            excluidoEm: $linha['excluido_em'] !== null ? (string) $linha['excluido_em'] : null,
-            criadoEm:   $linha['criado_em'] !== null ? (string) $linha['criado_em'] : null,
+            id:         (int) ($linha['id'] ?? 0),
+            nome:       (string) ($linha['nome'] ?? ''),
+            slug:       (string) ($linha['slug'] ?? ''),
+            excluidoEm: ($linha['excluido_em'] ?? null) !== null ? (string) $linha['excluido_em'] : null,
+            criadoEm:   ($linha['criado_em'] ?? null) !== null ? (string) $linha['criado_em'] : null,
         );
     }
 }

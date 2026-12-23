@@ -49,7 +49,7 @@ final class ItemRepositorio
         $offset = ($pagina - 1) * $porPagina;
 
         $listar = $this->conexao->pdo()->prepare(
-            'SELECT i.id, i.nome, i.descricao, i.local_encontrado, i.data_encontrado,
+            'SELECT i.id, i.categoria_id, i.nome, i.descricao, i.local_encontrado, i.data_encontrado,
                     i.status, i.foto, i.criado_em, i.atualizado_em, i.excluido_em,
                     c.nome AS categoria_nome, c.slug AS categoria_slug
              FROM itens i
@@ -77,7 +77,7 @@ final class ItemRepositorio
     public function buscarPorId(int $id): ?Item
     {
         $stmt = $this->conexao->pdo()->prepare(
-            'SELECT i.id, i.nome, i.descricao, i.local_encontrado, i.data_encontrado,
+            'SELECT i.id, i.categoria_id, i.nome, i.descricao, i.local_encontrado, i.data_encontrado,
                     i.status, i.foto, i.criado_em, i.atualizado_em, i.excluido_em,
                     c.nome AS categoria_nome, c.slug AS categoria_slug
              FROM itens i
@@ -98,7 +98,7 @@ final class ItemRepositorio
     public function buscarPorIdAdmin(int $id): ?Item
     {
         $stmt = $this->conexao->pdo()->prepare(
-            'SELECT i.id, i.nome, i.descricao, i.local_encontrado, i.data_encontrado,
+            'SELECT i.id, i.categoria_id, i.nome, i.descricao, i.local_encontrado, i.data_encontrado,
                     i.status, i.foto, i.criado_em, i.atualizado_em, i.excluido_em,
                     c.nome AS categoria_nome
              FROM itens i
@@ -227,31 +227,31 @@ final class ItemRepositorio
     private function montarItem(array $linha): Item
     {
         return new Item(
-            id:             (int) $linha['id'],
-            categoriaId:    (int) $linha['categoria_id'],
-            nome:           (string) $linha['nome'],
-            descricao:      (string) $linha['descricao'],
-            localEncontrado: (string) $linha['local_encontrado'],
-            dataEncontrado: (string) $linha['data_encontrado'],
-            status:         (string) $linha['status'],
-            foto:           (string) $linha['foto'],
-            excluidoEm:     $linha['excluido_em'] !== null ? (string) $linha['excluido_em'] : null,
+            id:             (int) ($linha['id'] ?? 0),
+            categoriaId:    (int) ($linha['categoria_id'] ?? 0),
+            nome:           (string) ($linha['nome'] ?? ''),
+            descricao:      (string) ($linha['descricao'] ?? ''),
+            localEncontrado: (string) ($linha['local_encontrado'] ?? ''),
+            dataEncontrado: (string) ($linha['data_encontrado'] ?? ''),
+            status:         (string) ($linha['status'] ?? 'disponivel'),
+            foto:           (string) ($linha['foto'] ?? ''),
+            excluidoEm:     ($linha['excluido_em'] ?? null) !== null ? (string) $linha['excluido_em'] : null,
             categoriaNome:  (string) ($linha['categoria_nome'] ?? ''),
             categoriaSlug:  (string) ($linha['categoria_slug'] ?? ''),
-            criadoEm:       $linha['criado_em'] !== null ? (string) $linha['criado_em'] : null,
-            atualizadoEm:   $linha['atualizado_em'] !== null ? (string) $linha['atualizado_em'] : null,
+            criadoEm:       ($linha['criado_em'] ?? null) !== null ? (string) $linha['criado_em'] : null,
+            atualizadoEm:   ($linha['atualizado_em'] ?? null) !== null ? (string) $linha['atualizado_em'] : null,
         );
     }
 
     private function montarItemSimplificado(array $linha): Item
     {
         return new Item(
-            id:             (int) $linha['id'],
-            nome:           (string) $linha['nome'],
-            status:         (string) $linha['status'],
-            localEncontrado: (string) $linha['local_encontrado'],
-            dataEncontrado: (string) $linha['data_encontrado'],
-            criadoEm:       (string) $linha['criado_em'],
+            id:             (int) ($linha['id'] ?? 0),
+            nome:           (string) ($linha['nome'] ?? ''),
+            status:         (string) ($linha['status'] ?? 'disponivel'),
+            localEncontrado: (string) ($linha['local_encontrado'] ?? ''),
+            dataEncontrado: (string) ($linha['data_encontrado'] ?? ''),
+            criadoEm:       (string) ($linha['criado_em'] ?? ''),
             foto:           (string) ($linha['foto'] ?? ''),
             categoriaNome:  (string) ($linha['categoria_nome'] ?? ''),
         );

@@ -191,16 +191,16 @@ final class UsuarioRepositorio
     private function montarUsuario(array $linha): Usuario
     {
         return new Usuario(
-            id:           (int) $linha['id'],
-            nome:         (string) $linha['nome'],
-            prontuario:   $linha['prontuario'] !== null ? (string) $linha['prontuario'] : null,
-            email:        (string) $linha['email'],
+            id:           (int) ($linha['id'] ?? 0),
+            nome:         (string) ($linha['nome'] ?? ''),
+            prontuario:   ($linha['prontuario'] ?? null) !== null ? (string) $linha['prontuario'] : null,
+            email:        (string) ($linha['email'] ?? ''),
             senhaHash:    (string) ($linha['senha_hash'] ?? ''),
-            perfil:       (string) $linha['perfil'],
-            ativo:        (int) $linha['ativo'] === 1,
-            excluidoEm:   $linha['excluido_em'] !== null ? (string) $linha['excluido_em'] : null,
-            criadoEm:     $linha['criado_em'] !== null ? (string) $linha['criado_em'] : null,
-            atualizadoEm: $linha['atualizado_em'] !== null ? (string) $linha['atualizado_em'] : null,
+            perfil:       (string) ($linha['perfil'] ?? 'comum'),
+            ativo:        (int) ($linha['ativo'] ?? 1) === 1,
+            excluidoEm:   ($linha['excluido_em'] ?? null) !== null ? (string) $linha['excluido_em'] : null,
+            criadoEm:     ($linha['criado_em'] ?? null) !== null ? (string) $linha['criado_em'] : null,
+            atualizadoEm: ($linha['atualizado_em'] ?? null) !== null ? (string) $linha['atualizado_em'] : null,
         );
     }
 }
