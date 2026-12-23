@@ -9,7 +9,7 @@ $configFindIt = require __DIR__ . '/../includes/config.php';
 $authService  = new AuthService(new UsuarioRepositorio(Conexao::instancia((array) $configFindIt['db'])));
 $usuarioRepo  = new UsuarioRepositorio(Conexao::instancia((array) $configFindIt['db']));
 
-exigirLogin();
+exigirAdmin();
 
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 if ($id === false || $id === null || (int) $id < 1) {
