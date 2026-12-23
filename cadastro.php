@@ -19,6 +19,7 @@ $dominio    = (string) ($configFindIt['dominioInstitucional'] ?? '');
 $nomeDigitado       = '';
 $prontuarioDigitado = '';
 $emailDigitado      = '';
+$termos             = '';
 $erroGeral          = '';
 $erroCampo          = [
     'nome'       => '',
