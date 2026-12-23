@@ -3,6 +3,11 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/conexao.php';
+require_once __DIR__ . '/../includes/funcoes.php';
+
+$configFindIt = require __DIR__ . '/../includes/config.php';
+$authService  = new AuthService(new UsuarioRepositorio(Conexao::instancia((array) $configFindIt['db'])));
+$usuarioRepo  = new UsuarioRepositorio(Conexao::instancia((array) $configFindIt['db']));
 
 exigirAdmin();
 
@@ -22,20 +27,16 @@ if ($id === false || $id === null || (int) $id < 1) {
     redirecionar('admin/usuarios.php');
 }
 
-$usuarioLogado = usuarioAtual();
+$usuarioLogado = $authService->usuarioAtual();
 if ($usuarioLogado !== null && (int) $usuarioLogado['id'] === (int) $id) {
     definirFlash('erro', 'Você não pode excluir o próprio usuário logado.');
     redirecionar('admin/usuarios.php');
 }
 
 try {
-    $stmt = conexaoFindIt()->prepare(
-        'UPDATE usuarios SET excluido_em = NOW(), ativo = 0 WHERE id = :id AND excluido_em IS NULL LIMIT 1'
-    );
-    $stmt->execute([':id' => (int) $id]);
-
-    definirFlash($stmt->rowCount() > 0 ? 'sucesso' : 'aviso', 'Usuário removido (exclusão lógica).');
-} catch (PDOException $e) {
+    $removeu = $usuarioRepo->excluirLogico((int) $id);
+    definirFlash($removeu ? 'sucesso' : 'aviso', 'Usuário removido (exclusão lógica).');
+} catch (\PDOException $e) {
     error_log('FindIt: falha ao excluir usuário.');
     definirFlash('erro', 'Não foi possível remover o usuário agora.');
 }

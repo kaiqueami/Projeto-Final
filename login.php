@@ -3,8 +3,12 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/conexao.php';
+require_once __DIR__ . '/includes/funcoes.php';
 
-if (estaLogado()) {
+$configFindIt = require __DIR__ . '/includes/config.php';
+$authService  = new AuthService(new UsuarioRepositorio(Conexao::instancia((array) $configFindIt['db'])));
+
+if ($authService->estaLogado()) {
     redirecionar('index.php');
 }
 
@@ -21,39 +25,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($emailDigitado === '' || $senhaDigitada === '') {
             $erroLogin = 'Informe e-mail e senha.';
         } else {
-            try {
-                $stmt = conexaoFindIt()->prepare(
-                    'SELECT id, nome, email, senha_hash, perfil, prontuario, ativo, excluido_em
-                     FROM usuarios
-                     WHERE email = :email
-                     LIMIT 1'
-                );
-                $stmt->execute([':email' => $emailDigitado]);
-                $usuario = $stmt->fetch();
+            $resultado = $authService->login($emailDigitado, $senhaDigitada);
 
-                $credenciaisValidas = $usuario !== false
-                    && (int) $usuario['ativo'] === 1
-                    && ($usuario['excluido_em'] ?? null) === null
-                    && password_verify($senhaDigitada, (string) $usuario['senha_hash']);
-
-                if ($credenciaisValidas) {
-                    session_regenerate_id(true);
-                    $_SESSION['usuario_id'] = (int) $usuario['id'];
-                    $_SESSION['usuario_nome'] = (string) $usuario['nome'];
-                    $_SESSION['usuario_email'] = (string) $usuario['email'];
-                    $_SESSION['usuario_perfil'] = (string) $usuario['perfil'];
-                    $_SESSION['usuario_prontuario'] = $usuario['prontuario'] !== null ? (string) $usuario['prontuario'] : null;
-
-                    $destino = (string) ($_SESSION['url_intencao'] ?? 'index.php');
-                    unset($_SESSION['url_intencao']);
-                    redirecionar($destino);
-                }
-
-                $erroLogin = 'E-mail ou senha inválidos.';
-            } catch (PDOException $e) {
-                error_log('FindIt: falha ao autenticar usuário.');
-                $erroLogin = 'Não foi possível entrar agora. Tente novamente em instantes.';
+            if ($resultado['ok']) {
+                $destino = $authService->destinoPosLogin();
+                $authService->limparIntencao();
+                redirecionar($destino);
             }
+
+            $erroLogin = $resultado['mensagem'] ?? 'E-mail ou senha inválidos.';
         }
     }
 }

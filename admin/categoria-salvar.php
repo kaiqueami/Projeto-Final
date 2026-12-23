@@ -3,6 +3,11 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/conexao.php';
+require_once __DIR__ . '/../includes/funcoes.php';
+
+$configFindIt   = require __DIR__ . '/../includes/config.php';
+$authService    = new AuthService(new UsuarioRepositorio(Conexao::instancia((array) $configFindIt['db'])));
+$categoriaRepo  = new CategoriaRepositorio(Conexao::instancia((array) $configFindIt['db']));
 
 exigirAdmin();
 
@@ -43,32 +48,27 @@ if ($erros !== []) {
 }
 
 try {
-    $pdo = conexaoFindIt();
-
-    // Verifica unicidade incluindo registros excluídos logicamente (UNIQUE no banco).
-    $verificar = $pdo->prepare(
-        'SELECT id, excluido_em FROM categorias WHERE slug = :slug AND id <> :id LIMIT 1'
-    );
-    $verificar->execute([':slug' => $slug, ':id' => $id]);
-    $conflito = $verificar->fetch();
-    if ($conflito !== false) {
-        $msg = $conflito['excluido_em'] !== null
-            ? 'Já existe uma categoria (excluída logicamente) com esse slug. Escolha outro nome/slug.'
-            : 'Já existe uma categoria com esse slug.';
-        definirFlash('erro', $msg);
+    // Verifica unicidade do slug (exclui o próprio registro ao editar).
+    if ($categoriaRepo->slugExiste($slug, $editando ? $id : null)) {
+        definirFlash('erro', 'Já existe uma categoria com esse slug.');
         redirecionar('admin/categoria-form.php' . ($editando ? '?id=' . $id : ''));
     }
 
     if ($editando) {
-        $stmt = $pdo->prepare('UPDATE categorias SET nome = :nome, slug = :slug WHERE id = :id AND excluido_em IS NULL LIMIT 1');
-        $stmt->execute([':nome' => $nome, ':slug' => $slug, ':id' => $id]);
+        $categoriaRepo->atualizar(new Categoria(
+            id:   $id,
+            nome: $nome,
+            slug: $slug,
+        ));
         definirFlash('sucesso', 'Categoria atualizada com sucesso.');
     } else {
-        $stmt = $pdo->prepare('INSERT INTO categorias (nome, slug) VALUES (:nome, :slug)');
-        $stmt->execute([':nome' => $nome, ':slug' => $slug]);
+        $categoriaRepo->inserir(new Categoria(
+            nome: $nome,
+            slug: $slug,
+        ));
         definirFlash('sucesso', 'Categoria cadastrada com sucesso.');
     }
-} catch (PDOException $e) {
+} catch (\PDOException $e) {
     error_log('FindIt: falha ao salvar categoria.');
     definirFlash('erro', 'Não foi possível salvar a categoria agora. Tente novamente.');
 }

@@ -3,6 +3,11 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/conexao.php';
+require_once __DIR__ . '/../includes/funcoes.php';
+
+$configFindIt = require __DIR__ . '/../includes/config.php';
+$authService  = new AuthService(new UsuarioRepositorio(Conexao::instancia((array) $configFindIt['db'])));
+$itemRepo     = new ItemRepositorio(Conexao::instancia((array) $configFindIt['db']));
 
 exigirAdmin();
 
@@ -25,16 +30,9 @@ if ($id === false || (int) $id < 1 || !in_array($status, ['disponivel', 'devolvi
 }
 
 try {
-    $stmt = conexaoFindIt()->prepare(
-        'UPDATE itens SET status = :status WHERE id = :id AND excluido_em IS NULL LIMIT 1'
-    );
-    $stmt->execute([
-        ':status' => $status,
-        ':id' => (int) $id,
-    ]);
-
-    definirFlash($stmt->rowCount() > 0 ? 'sucesso' : 'aviso', 'Status atualizado.');
-} catch (PDOException $e) {
+    $atualizou = $itemRepo->atualizarStatus((int) $id, $status);
+    definirFlash($atualizou ? 'sucesso' : 'aviso', 'Status atualizado.');
+} catch (\PDOException $e) {
     error_log('FindIt: falha ao alterar status do item.');
     definirFlash('erro', 'Não foi possível alterar o status agora.');
 }

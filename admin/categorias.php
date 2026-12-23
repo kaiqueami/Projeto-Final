@@ -3,23 +3,20 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/conexao.php';
+require_once __DIR__ . '/../includes/funcoes.php';
+
+$configFindIt = require __DIR__ . '/../includes/config.php';
+$authService   = new AuthService(new UsuarioRepositorio(Conexao::instancia((array) $configFindIt['db'])));
+$categoriaRepo = new CategoriaRepositorio(Conexao::instancia((array) $configFindIt['db']));
 
 exigirLogin();
 
-$usuarioLogado = usuarioAtual();
-$ehAdmin = $usuarioLogado !== null && $usuarioLogado['perfil'] === 'admin';
+$usuarioLogado = $authService->usuarioAtual();
+$ehAdmin       = $usuarioLogado !== null && $usuarioLogado['perfil'] === 'admin';
 
 try {
-    $categorias = conexaoFindIt()->query(
-        'SELECT c.id, c.nome, c.slug, c.criado_em,
-                COUNT(i.id) AS total_itens
-         FROM categorias c
-         LEFT JOIN itens i ON i.categoria_id = c.id AND i.excluido_em IS NULL
-         WHERE c.excluido_em IS NULL
-         GROUP BY c.id, c.nome, c.slug, c.criado_em
-         ORDER BY c.nome ASC'
-    )->fetchAll();
-} catch (PDOException $e) {
+    $categorias = $categoriaRepo->listarComContagem();
+} catch (\PDOException $e) {
     error_log('FindIt: falha ao listar categorias.');
     erroAmigavel('Não foi possível carregar as categorias agora. Tente novamente em instantes.');
 }
@@ -62,16 +59,16 @@ require __DIR__ . '/../includes/header.php';
           <tr><td colspan="5" class="text-center text-base-content/65 py-8">Nenhuma categoria cadastrada.</td></tr>
         <?php else: ?>
           <?php foreach ($categorias as $categoria): ?>
-            <?php $categoriaId = (int) $categoria['id']; $nomeCategoria = (string) $categoria['nome']; ?>
+            <?php $categoriaId = (int) $categoria->id; $nomeCategoria = (string) $categoria->nome; ?>
             <tr class="hover">
               <td>
                 <a href="categoria-detalhe.php?id=<?= $categoriaId ?>" class="font-semibold link link-hover text-base-content">
                   <?= e($nomeCategoria) ?>
                 </a>
               </td>
-              <td class="text-base-content/70"><?= e((string) $categoria['slug']) ?></td>
-              <td><?= (int) $categoria['total_itens'] ?></td>
-              <td><?= e(formatarDataHora(isset($categoria['criado_em']) ? (string) $categoria['criado_em'] : null)) ?></td>
+              <td class="text-base-content/70"><?= e($categoria->slug) ?></td>
+              <td><?= (int) $categoria->totalItens ?></td>
+              <td><?= e(formatarDataHora($categoria->criadoEm ?? null)) ?></td>
               <td>
                 <div class="flex justify-end gap-1">
                   <?php if ($ehAdmin): ?>
@@ -82,7 +79,7 @@ require __DIR__ . '/../includes/header.php';
                       <input type="hidden" name="csrf_token" value="<?= e($tokenCsrf) ?>">
                       <input type="hidden" name="id" value="<?= $categoriaId ?>">
                       <button type="submit" class="btn btn-ghost btn-sm btn-square text-error" aria-label="Excluir categoria <?= e($nomeCategoria) ?>" title="Excluir">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0-2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
                       </button>
                     </form>
                   <?php else: ?>

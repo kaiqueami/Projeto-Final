@@ -3,77 +3,39 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/conexao.php';
+require_once __DIR__ . '/includes/funcoes.php';
+
+$configFindIt = require __DIR__ . '/includes/config.php';
+$authService  = new AuthService(new UsuarioRepositorio(Conexao::instancia((array) $configFindIt['db'])));
+$itemRepo     = new ItemRepositorio(Conexao::instancia((array) $configFindIt['db']));
+$categoriaRepo = new CategoriaRepositorio(Conexao::instancia((array) $configFindIt['db']));
 
 exigirLogin();
 
 $porPagina = 12;
-$pagina = filter_input(INPUT_GET, 'pagina', FILTER_VALIDATE_INT);
-$pagina = ($pagina === false || $pagina === null || $pagina < 1) ? 1 : (int) $pagina;
+$paginaSolicitada = filter_input(INPUT_GET, 'pagina', FILTER_VALIDATE_INT);
+$paginaSolicitada = ($paginaSolicitada === false || $paginaSolicitada === null || $paginaSolicitada < 1) ? 1 : (int) $paginaSolicitada;
 
 $slugInformado = trim((string) ($_GET['categoria'] ?? ''));
 $slug = preg_match('/^[a-z0-9-]{1,50}$/', $slugInformado) === 1 ? $slugInformado : '';
 $avisoFiltro = ($slugInformado !== '' && $slug === '') ? 'Filtro inválido; mostrando todas as categorias.' : '';
 
 try {
-    $categorias = conexaoFindIt()->query('SELECT nome, slug FROM categorias ORDER BY nome ASC')->fetchAll();
+    $categorias = $categoriaRepo->listarAtivas();
 
     if ($slug !== '') {
-        $slugExiste = false;
-        foreach ($categorias as $categoria) {
-            if ((string) $categoria['slug'] === $slug) {
-                $slugExiste = true;
-                break;
-            }
-        }
-        if (!$slugExiste) {
+        if ($categoriaRepo->buscarPorSlug($slug) === null) {
             $slug = '';
             $avisoFiltro = 'Categoria inexistente; mostrando todas as categorias.';
         }
     }
 
-    $condicoes = ['i.excluido_em IS NULL'];
-    $parametros = [];
-
-    if ($slug !== '') {
-        $condicoes[] = 'c.slug = :slug';
-        $parametros[':slug'] = $slug;
-    }
-
-    $onde = implode(' AND ', $condicoes);
-
-    $contar = conexaoFindIt()->prepare(
-        'SELECT COUNT(*) AS total
-         FROM itens i
-         INNER JOIN categorias c ON c.id = i.categoria_id
-         WHERE ' . $onde
-    );
-    $contar->execute($parametros);
-    $totalItens = (int) $contar->fetchColumn();
-
-    $totalPaginas = max(1, (int) ceil($totalItens / $porPagina));
-    if ($pagina > $totalPaginas) {
-        $pagina = $totalPaginas;
-    }
-    $offset = ($pagina - 1) * $porPagina;
-
-    $listar = conexaoFindIt()->prepare(
-        'SELECT i.id, i.nome, i.descricao, i.local_encontrado, i.data_encontrado,
-                i.status, i.foto, i.criado_em, c.nome AS categoria_nome, c.slug AS categoria_slug
-         FROM itens i
-         INNER JOIN categorias c ON c.id = i.categoria_id
-         WHERE ' . $onde . '
-         ORDER BY i.criado_em DESC, i.id DESC
-         LIMIT :limite OFFSET :offset'
-    );
-
-    foreach ($parametros as $chave => $valor) {
-        $listar->bindValue($chave, $valor, PDO::PARAM_STR);
-    }
-    $listar->bindValue(':limite', $porPagina, PDO::PARAM_INT);
-    $listar->bindValue(':offset', $offset, PDO::PARAM_INT);
-    $listar->execute();
-    $itens = $listar->fetchAll();
-} catch (PDOException $e) {
+    $resultado = $itemRepo->listarPaginado($paginaSolicitada, $porPagina, $slug);
+    $itens     = $resultado['itens'];
+    $totalItens = $resultado['total'];
+    $pagina     = $resultado['pagina'];
+    $totalPaginas = $resultado['totalPaginas'];
+} catch (\PDOException $e) {
     error_log('FindIt: falha ao listar itens do mural.');
     erroAmigavel('Não foi possível carregar o mural agora. Tente novamente em instantes.');
 }
@@ -131,8 +93,8 @@ require __DIR__ . '/includes/header.php';
         <select id="categoria" name="categoria" class="select select-bordered w-full">
           <option value="" <?= $slug === '' ? 'selected' : '' ?>>Todas as categorias</option>
           <?php foreach ($categorias as $categoria): ?>
-            <option value="<?= e((string) $categoria['slug']) ?>" <?= $slug === (string) $categoria['slug'] ? 'selected' : '' ?>>
-              <?= e((string) $categoria['nome']) ?>
+            <option value="<?= e($categoria->slug) ?>" <?= $slug === $categoria->slug ? 'selected' : '' ?>>
+              <?= e($categoria->nome) ?>
             </option>
           <?php endforeach; ?>
         </select>
@@ -143,9 +105,8 @@ require __DIR__ . '/includes/header.php';
     <div class="mt-4 flex flex-wrap gap-2" aria-label="Atalhos de categoria">
       <a href="<?= e(urlMural(1, '')) ?>" class="badge badge-<?= $slug === '' ? 'primary' : 'soft badge-neutral' ?> badge-lg font-medium px-4 py-3">Todas</a>
       <?php foreach ($categorias as $categoria): ?>
-        <?php $categoriaSlug = (string) $categoria['slug']; ?>
-        <a href="<?= e(urlMural(1, $categoriaSlug)) ?>" class="badge badge-<?= $slug === $categoriaSlug ? 'primary' : 'soft badge-neutral' ?> badge-lg font-medium px-4 py-3">
-          <?= e((string) $categoria['nome']) ?>
+        <a href="<?= e(urlMural(1, $categoria->slug)) ?>" class="badge badge-<?= $slug === $categoria->slug ? 'primary' : 'soft badge-neutral' ?> badge-lg font-medium px-4 py-3">
+          <?= e($categoria->nome) ?>
         </a>
       <?php endforeach; ?>
     </div>
@@ -166,26 +127,25 @@ require __DIR__ . '/includes/header.php';
     <div class="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
       <?php foreach ($itens as $item): ?>
         <?php
-          $itemId = (int) $item['id'];
-          $itemStatus = (string) $item['status'];
-          $itemSlug = (string) $item['categoria_slug'];
+          $itemId   = (int) $item->id;
+          $itemSlug = (string) $item->categoriaSlug;
           $linkItem = 'item.php?id=' . $itemId
             . '&pagina=' . $pagina
             . ($slug !== '' ? '&categoria=' . rawurlencode($slug) : '');
         ?>
         <article class="card bg-base-100 border border-base-300/70 shadow-sm hover:shadow-md transition-shadow">
           <figure class="h-48 bg-base-200/60 flex items-center justify-center overflow-hidden">
-            <img src="<?= e(caminhoFoto((string) $item['foto'])) ?>" alt="Foto de <?= e((string) $item['nome']) ?>" class="h-full w-full object-cover" loading="lazy">
+            <img src="<?= e(caminhoFoto($item->foto)) ?>" alt="Foto de <?= e($item->nome) ?>" class="h-full w-full object-cover" loading="lazy">
           </figure>
           <div class="card-body gap-3">
             <div class="flex items-center justify-between gap-2">
-              <span class="badge badge-soft badge-neutral badge-sm"><?= e((string) $item['categoria_nome']) ?></span>
-              <span class="badge badge-<?= $itemStatus === 'devolvido' ? 'warning' : 'success' ?> badge-soft badge-sm font-semibold"><?= e(rotuloStatus($itemStatus)) ?></span>
+              <span class="badge badge-soft badge-neutral badge-sm"><?= e($item->categoriaNome) ?></span>
+              <span class="badge badge-<?= $item->classeBadgeStatus() ?> badge-soft badge-sm font-semibold"><?= e($item->rotuloStatus()) ?></span>
             </div>
-            <h3 class="card-title text-lg leading-snug"><?= e((string) $item['nome']) ?></h3>
+            <h3 class="card-title text-lg leading-snug"><?= e($item->nome) ?></h3>
             <dl class="space-y-1.5 text-sm text-base-content/70">
-              <div class="flex gap-2"><dt class="font-medium text-base-content/80 min-w-[52px]">Local:</dt><dd class="min-w-0 truncate"><?= e((string) $item['local_encontrado']) ?></dd></div>
-              <div class="flex gap-2"><dt class="font-medium text-base-content/80 min-w-[52px]">Data:</dt><dd><time datetime="<?= e((string) $item['data_encontrado']) ?>"><?= e(formatarData((string) $item['data_encontrado'])) ?></time></dd></div>
+              <div class="flex gap-2"><dt class="font-medium text-base-content/80 min-w-[52px]">Local:</dt><dd class="min-w-0 truncate"><?= e($item->localEncontrado) ?></dd></div>
+              <div class="flex gap-2"><dt class="font-medium text-base-content/80 min-w-[52px]">Data:</dt><dd><time datetime="<?= e($item->dataEncontrado) ?>"><?= e(formatarData($item->dataEncontrado)) ?></time></dd></div>
             </dl>
             <div class="card-actions mt-2">
               <a href="<?= e($linkItem) ?>" class="btn btn-primary btn-sm w-full font-semibold">Ver detalhes</a>

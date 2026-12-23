@@ -3,18 +3,24 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/conexao.php';
+require_once __DIR__ . '/includes/funcoes.php';
 
-if (estaLogado()) {
+$configFindIt = require __DIR__ . '/includes/config.php';
+$authService  = new AuthService(new UsuarioRepositorio(Conexao::instancia((array) $configFindIt['db'])));
+$usuarioRepo  = new UsuarioRepositorio(Conexao::instancia((array) $configFindIt['db']));
+
+if ($authService->estaLogado()) {
     redirecionar('index.php');
 }
 
-$configCadastro = require __DIR__ . '/includes/config.php';
+$emailAdmin = normalizarEmail((string) ($configFindIt['emailAdmin'] ?? ''));
+$dominio    = (string) ($configFindIt['dominioInstitucional'] ?? '');
 
-$nomeDigitado = '';
+$nomeDigitado       = '';
 $prontuarioDigitado = '';
-$emailDigitado = '';
-$erroGeral = '';
-$erroCampo = [
+$emailDigitado      = '';
+$erroGeral          = '';
+$erroCampo          = [
     'nome'       => '',
     'prontuario' => '',
     'email'      => '',
@@ -27,12 +33,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!validarCsrf($_POST['csrf_token'] ?? null)) {
         $erroGeral = 'Sessão expirada. Recarregue a página e tente novamente.';
     } else {
-        $nomeDigitado = trim((string) ($_POST['nome'] ?? ''));
+        $nomeDigitado      = trim((string) ($_POST['nome'] ?? ''));
         $prontuarioDigitado = normalizarProntuario((string) ($_POST['prontuario'] ?? ''));
-        $emailDigitado = normalizarEmail((string) ($_POST['email'] ?? ''));
-        $senha = (string) ($_POST['senha'] ?? '');
-        $confirmarSenha = (string) ($_POST['confirmar_senha'] ?? '');
-        $termos = (string) ($_POST['termos'] ?? '');
+        $emailDigitado     = normalizarEmail((string) ($_POST['email'] ?? ''));
+        $senha             = (string) ($_POST['senha'] ?? '');
+        $confirmarSenha    = (string) ($_POST['confirmar_senha'] ?? '');
+        $termos            = (string) ($_POST['termos'] ?? '');
 
         if ($nomeDigitado === '') {
             $erroCampo['nome'] = 'Informe seu nome.';
@@ -45,9 +51,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } elseif (!prontuarioValido($prontuarioDigitado)) {
             $erroCampo['prontuario'] = 'Use o formato GU + 7 números (ex.: GU3077578).';
         }
-
-        $emailAdmin = normalizarEmail((string) ($configCadastro['emailAdmin'] ?? ''));
-        $dominio = (string) ($configCadastro['dominioInstitucional'] ?? '');
 
         if ($emailDigitado === $emailAdmin) {
             $erroCampo['email'] = 'Este e-mail é reservado à secretaria. Use sua conta institucional.';
@@ -72,39 +75,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($erroGeral === '') {
             try {
-                $verificar = conexaoFindIt()->prepare(
-                    'SELECT email, prontuario FROM usuarios WHERE email = :email OR prontuario = :prontuario LIMIT 1'
-                );
-                $verificar->execute([
-                    ':email' => $emailDigitado,
-                    ':prontuario' => $prontuarioDigitado,
-                ]);
-                $existente = $verificar->fetch();
-
-                if ($existente !== false) {
-                    if (normalizarEmail((string) ($existente['email'] ?? '')) === $emailDigitado) {
-                        $erroGeral = 'Este e-mail já está cadastrado. Tente entrar.';
-                    } else {
-                        $erroGeral = 'Este prontuário já está cadastrado. Tente entrar.';
-                    }
+                if ($usuarioRepo->existeEmail($emailDigitado)) {
+                    $erroGeral = 'Este e-mail já está cadastrado. Tente entrar.';
+                } elseif ($usuarioRepo->existeProntuario($prontuarioDigitado)) {
+                    $erroGeral = 'Este prontuário já está cadastrado. Tente entrar.';
                 } else {
-                    $inserir = conexaoFindIt()->prepare(
-                        'INSERT INTO usuarios (nome, prontuario, email, senha_hash, perfil, ativo)
-                         VALUES (:nome, :prontuario, :email, :senha_hash, :perfil, :ativo)'
+                    $usuarioRepo->inserir(
+                        new Usuario(
+                            nome:       $nomeDigitado,
+                            prontuario: $prontuarioDigitado,
+                            email:    $emailDigitado,
+                            perfil:   'comum',
+                            ativo:    true,
+                        ),
+                        password_hash($senha, PASSWORD_DEFAULT)
                     );
-                    $inserir->execute([
-                        ':nome' => $nomeDigitado,
-                        ':prontuario' => $prontuarioDigitado,
-                        ':email' => $emailDigitado,
-                        ':senha_hash' => password_hash($senha, PASSWORD_DEFAULT),
-                        ':perfil' => 'comum',
-                        ':ativo' => 1,
-                    ]);
 
                     definirFlash('sucesso', 'Conta criada com sucesso. Faça login para continuar.');
                     redirecionar('login.php');
                 }
-            } catch (PDOException $e) {
+            } catch (\PDOException $e) {
                 error_log('FindIt: falha ao cadastrar usuário.');
                 $erroGeral = 'Não foi possível concluir o cadastro agora. Tente novamente em instantes.';
             }

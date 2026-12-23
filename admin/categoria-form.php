@@ -3,6 +3,11 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/conexao.php';
+require_once __DIR__ . '/../includes/funcoes.php';
+
+$configFindIt   = require __DIR__ . '/../includes/config.php';
+$authService    = new AuthService(new UsuarioRepositorio(Conexao::instancia((array) $configFindIt['db'])));
+$categoriaRepo  = new CategoriaRepositorio(Conexao::instancia((array) $configFindIt['db']));
 
 exigirAdmin();
 
@@ -14,22 +19,19 @@ $editando = $id > 0;
 $categoria = null;
 if ($editando) {
     try {
-        $stmt = conexaoFindIt()->prepare('SELECT id, nome, slug FROM categorias WHERE id = :id AND excluido_em IS NULL LIMIT 1');
-        $stmt->execute([':id' => $id]);
-        $categoria = $stmt->fetch() ?: null;
-
+        $categoria = $categoriaRepo->buscarPorId($id);
         if ($categoria === null) {
             definirFlash('erro', 'Categoria não encontrada.');
             redirecionar('admin/categorias.php');
         }
-    } catch (PDOException $e) {
+    } catch (\PDOException $e) {
         error_log('FindIt: falha ao carregar formulário de categoria.');
         erroAmigavel('Não foi possível carregar o formulário agora. Tente novamente em instantes.');
     }
 }
 
-$valorNome = (string) ($categoria['nome'] ?? '');
-$valorSlug = (string) ($categoria['slug'] ?? '');
+$valorNome = (string) ($categoria->nome ?? '');
+$valorSlug = (string) ($categoria->slug ?? '');
 
 $tokenCsrf = gerarCsrf();
 $tituloPagina = ($editando ? 'Editar categoria' : 'Nova categoria') . ' - FindIt';

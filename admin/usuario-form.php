@@ -3,6 +3,11 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/conexao.php';
+require_once __DIR__ . '/../includes/funcoes.php';
+
+$configFindIt = require __DIR__ . '/../includes/config.php';
+$authService  = new AuthService(new UsuarioRepositorio(Conexao::instancia((array) $configFindIt['db'])));
+$usuarioRepo  = new UsuarioRepositorio(Conexao::instancia((array) $configFindIt['db']));
 
 exigirAdmin();
 
@@ -14,30 +19,22 @@ $editando = $id > 0;
 $usuario = null;
 if ($editando) {
     try {
-        $stmt = conexaoFindIt()->prepare(
-            'SELECT id, nome, prontuario, email, perfil, ativo
-             FROM usuarios
-             WHERE id = :id AND excluido_em IS NULL
-             LIMIT 1'
-        );
-        $stmt->execute([':id' => $id]);
-        $usuario = $stmt->fetch() ?: null;
-
+        $usuario = $usuarioRepo->buscarPorId($id);
         if ($usuario === null) {
             definirFlash('erro', 'Usuário não encontrado.');
             redirecionar('admin/usuarios.php');
         }
-    } catch (PDOException $e) {
+    } catch (\PDOException $e) {
         error_log('FindIt: falha ao carregar formulário de usuário.');
         erroAmigavel('Não foi possível carregar o formulário agora. Tente novamente em instantes.');
     }
 }
 
-$valorNome = (string) ($usuario['nome'] ?? '');
-$valorProntuario = (string) ($usuario['prontuario'] ?? '');
-$valorEmail = (string) ($usuario['email'] ?? '');
-$valorPerfil = (string) ($usuario['perfil'] ?? 'comum');
-$valorAtivo = $usuario === null ? 1 : (int) ($usuario['ativo'] ?? 1);
+$valorNome     = (string) ($usuario->nome ?? '');
+$valorProntuario = (string) ($usuario->prontuario ?? '');
+$valorEmail    = (string) ($usuario->email ?? '');
+$valorPerfil   = (string) ($usuario->perfil ?? 'comum');
+$valorAtivo    = $usuario === null ? 1 : (int) ($usuario->ativo ? 1 : 0);
 
 $tokenCsrf = gerarCsrf();
 $tituloPagina = ($editando ? 'Editar usuário' : 'Novo usuário') . ' - FindIt';

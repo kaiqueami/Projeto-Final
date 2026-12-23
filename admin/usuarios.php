@@ -3,20 +3,20 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/conexao.php';
+require_once __DIR__ . '/../includes/funcoes.php';
+
+$configFindIt = require __DIR__ . '/../includes/config.php';
+$authService  = new AuthService(new UsuarioRepositorio(Conexao::instancia((array) $configFindIt['db'])));
+$usuarioRepo  = new UsuarioRepositorio(Conexao::instancia((array) $configFindIt['db']));
 
 exigirLogin();
 
-$usuarioLogado = usuarioAtual();
-$ehAdmin = $usuarioLogado !== null && $usuarioLogado['perfil'] === 'admin';
+$usuarioLogado = $authService->usuarioAtual();
+$ehAdmin       = $usuarioLogado !== null && $usuarioLogado['perfil'] === 'admin';
 
 try {
-    $usuarios = conexaoFindIt()->query(
-        'SELECT id, nome, prontuario, email, perfil, ativo, criado_em
-         FROM usuarios
-         WHERE excluido_em IS NULL
-         ORDER BY nome ASC, id ASC'
-    )->fetchAll();
-} catch (PDOException $e) {
+    $usuarios = $usuarioRepo->listarComuns();
+} catch (\PDOException $e) {
     error_log('FindIt: falha ao listar usuários.');
     erroAmigavel('Não foi possível carregar os usuários agora. Tente novamente em instantes.');
 }
@@ -61,10 +61,10 @@ require __DIR__ . '/../includes/header.php';
         <?php else: ?>
           <?php foreach ($usuarios as $usuario): ?>
             <?php
-              $id = (int) $usuario['id'];
-              $nome = (string) $usuario['nome'];
-              $ehAdminLinha = (string) $usuario['perfil'] === 'admin';
-              $ativo = (int) $usuario['ativo'] === 1;
+              $id        = (int) $usuario->id;
+              $nome      = (string) $usuario->nome;
+              $ehAdminLinha = $usuario->ehAdmin();
+              $ativo     = $usuario->estaAtivo();
             ?>
             <tr class="hover">
               <td>
@@ -72,8 +72,8 @@ require __DIR__ . '/../includes/header.php';
                   <?= e($nome) ?>
                 </a>
               </td>
-              <td><?= e((string) ($usuario['prontuario'] ?? '—')) ?></td>
-              <td class="max-w-[220px] truncate"><?= e((string) $usuario['email']) ?></td>
+              <td><?= e($usuario->prontuario ?? '—') ?></td>
+              <td class="max-w-[220px] truncate"><?= e($usuario->email) ?></td>
               <td>
                 <span class="badge badge-<?= $ehAdminLinha ? 'primary' : 'neutral' ?> badge-soft badge-sm font-semibold">
                   <?= $ehAdminLinha ? 'Admin' : 'Comum' ?>

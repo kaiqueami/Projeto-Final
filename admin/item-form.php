@@ -3,6 +3,12 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/conexao.php';
+require_once __DIR__ . '/../includes/funcoes.php';
+
+$configFindIt = require __DIR__ . '/../includes/config.php';
+$authService  = new AuthService(new UsuarioRepositorio(Conexao::instancia((array) $configFindIt['db'])));
+$itemRepo     = new ItemRepositorio(Conexao::instancia((array) $configFindIt['db']));
+$categoriaRepo = new CategoriaRepositorio(Conexao::instancia((array) $configFindIt['db']));
 
 exigirAdmin();
 
@@ -12,33 +18,28 @@ $id = ($id === false || (int) $id < 0) ? 0 : (int) $id;
 $editando = $id > 0;
 
 $item = null;
+$categorias = [];
 try {
-    $categorias = conexaoFindIt()->query('SELECT id, nome FROM categorias WHERE excluido_em IS NULL ORDER BY nome ASC')->fetchAll();
+    $categorias = $categoriaRepo->listarAtivas();
 
     if ($editando) {
-        $stmt = conexaoFindIt()->prepare(
-            'SELECT id, categoria_id, nome, descricao, local_encontrado, data_encontrado, foto
-             FROM itens WHERE id = :id AND excluido_em IS NULL LIMIT 1'
-        );
-        $stmt->execute([':id' => $id]);
-        $item = $stmt->fetch() ?: null;
-
+        $item = $itemRepo->buscarPorIdAdmin($id);
         if ($item === null) {
             definirFlash('erro', 'Item não encontrado.');
             redirecionar('admin/itens.php');
         }
     }
-} catch (PDOException $e) {
+} catch (\PDOException $e) {
     error_log('FindIt: falha ao carregar formulário de item.');
     erroAmigavel('Não foi possível carregar o formulário agora. Tente novamente em instantes.');
 }
 
-$valorNome = (string) ($item['nome'] ?? '');
-$valorCategoria = (int) ($item['categoria_id'] ?? 0);
-$valorDescricao = (string) ($item['descricao'] ?? '');
-$valorLocal = (string) ($item['local_encontrado'] ?? '');
-$valorData = (string) ($item['data_encontrado'] ?? '');
-$fotoAtual = $item !== null ? (string) $item['foto'] : '';
+$valorNome      = (string) ($item->nome ?? '');
+$valorCategoria = (int) ($item->categoriaId ?? 0);
+$valorDescricao = (string) ($item->descricao ?? '');
+$valorLocal     = (string) ($item->localEncontrado ?? '');
+$valorData      = (string) ($item->dataEncontrado ?? '');
+$fotoAtual      = $item !== null ? (string) $item->foto : '';
 
 $tokenCsrf = gerarCsrf();
 $tituloPagina = ($editando ? 'Editar item' : 'Novo item') . ' - FindIt';
@@ -74,7 +75,7 @@ require __DIR__ . '/../includes/header.php';
           <select id="categoria_id" name="categoria_id" class="select select-bordered w-full" required>
             <option value="">Selecione</option>
             <?php foreach ($categorias as $categoria): ?>
-              <option value="<?= (int) $categoria['id'] ?>" <?= $valorCategoria === (int) $categoria['id'] ? 'selected' : '' ?>><?= e((string) $categoria['nome']) ?></option>
+              <option value="<?= (int) $categoria->id ?>" <?= $valorCategoria === (int) $categoria->id ? 'selected' : '' ?>><?= e($categoria->nome) ?></option>
             <?php endforeach; ?>
           </select>
         </div>

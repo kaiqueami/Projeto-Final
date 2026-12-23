@@ -1,11 +1,16 @@
 <?php
 declare(strict_types=1);
 
-/** Funções compartilhadas: sessão, escape, flash, CSRF e redirecionamento. */
+/**
+ * Funções compartilhadas: sessão, escape, flash, CSRF, upload e utilitários.
+ * As regras de negócio são delegadas aos serviços POO de classes/.
+ */
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+require_once __DIR__ . '/bootstrap.php';
+
+$flashService = new FlashService();
+$csrfService  = new CsrfService();
+$fotoService  = new FotoService();
 
 /** Destinos internos permitidos em redirecionamentos. */
 const FINDIT_DESTINOS = [
@@ -97,65 +102,36 @@ function redirecionar(string $destino): void
 /** Guarda uma mensagem para a próxima página. */
 function definirFlash(string $tipo, string $mensagem): void
 {
-    $_SESSION['flash'] = [
-        'tipo'     => $tipo,
-        'mensagem' => $mensagem,
-    ];
+    global $flashService;
+    $flashService->definir($tipo, $mensagem);
 }
 
 /** Lê e remove a mensagem da sessão. */
 function obterFlash(): ?array
 {
-    if (empty($_SESSION['flash']) || !is_array($_SESSION['flash'])) {
-        return null;
-    }
-
-    $flash = $_SESSION['flash'];
-    unset($_SESSION['flash']);
-
-    return $flash;
+    global $flashService;
+    return $flashService->obter();
 }
 
 /** HTML do flash, pronto para ser inserido no topo do main. */
 function exibirFlash(): string
 {
-    $flash = obterFlash();
-    if ($flash === null) {
-        return '';
-    }
-
-    $classes = [
-        'sucesso' => 'alert-success',
-        'erro'    => 'alert-error',
-        'aviso'   => 'alert-warning',
-        'info'    => 'alert-info',
-    ];
-
-    $tipo = (string) ($flash['tipo'] ?? 'info');
-    $classe = $classes[$tipo] ?? 'alert-info';
-    $papel = $tipo === 'erro' ? 'alert' : 'status';
-
-    return '<div class="alert alert-soft ' . $classe . ' mb-4" role="' . $papel . '">'
-        . e($flash['mensagem'] ?? '') . '</div>';
+    global $flashService;
+    return $flashService->html();
 }
 
 /** Token CSRF da sessão atual. */
 function gerarCsrf(): string
 {
-    if (empty($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token'])) {
-        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
-    }
-
-    return $_SESSION['csrf_token'];
+    global $csrfService;
+    return $csrfService->gerar();
 }
 
 /** Valida o token enviado por POST. */
 function validarCsrf(?string $token): bool
 {
-    return is_string($token)
-        && isset($_SESSION['csrf_token'])
-        && is_string($_SESSION['csrf_token'])
-        && hash_equals($_SESSION['csrf_token'], $token);
+    global $csrfService;
+    return $csrfService->validar($token);
 }
 
 /** Domínio institucional: exato ou subdomínio de ifsp.edu.br. */
@@ -243,7 +219,7 @@ function formatarData(string $data): string
 function formatarDataHora(?string $dataHora): string
 {
     if ($dataHora === null || $dataHora === '') {
-        return 'â€”';
+        return '—';
     }
 
     $obj = DateTime::createFromFormat('Y-m-d H:i:s', $dataHora);
@@ -261,86 +237,18 @@ function rotuloStatus(string $status): string
 }
 
 /**
- * Valida e salva a foto do item. Retorna [sucesso, nomeArquivo|null, erro|null].
- * Aceita apenas JPG/PNG/WEBP de até 2 MB, com MIME real conferido por finfo.
+ * Valida e salva a foto do item. Delegado a FotoService.
+ * Retorna [sucesso, nomeArquivo|null, erro|null].
  */
 function salvarFotoItem(array $arquivo, bool $obrigatoria, ?string $fotoAtual): array
 {
-    $erroUpload = $arquivo['error'] ?? UPLOAD_ERR_NO_FILE;
-
-    if ($erroUpload === UPLOAD_ERR_NO_FILE) {
-        if ($obrigatoria) {
-            return [false, null, 'A foto é obrigatória.'];
-        }
-
-        return [true, $fotoAtual, null];
-    }
-
-    if (is_array($erroUpload) || $erroUpload !== UPLOAD_ERR_OK) {
-        return [false, null, 'Não foi possível enviar a foto. Verifique o arquivo e tente novamente.'];
-    }
-
-    $tamanho = (int) ($arquivo['size'] ?? 0);
-    if ($tamanho <= 0 || $tamanho > 2 * 1024 * 1024) {
-        return [false, null, 'A foto deve ter no máximo 2 MB.'];
-    }
-
-    $temporario = (string) ($arquivo['tmp_name'] ?? '');
-    if ($temporario === '' || !is_uploaded_file($temporario)) {
-        return [false, null, 'Envio de arquivo inválido.'];
-    }
-
-    $extensao = strtolower(pathinfo((string) ($arquivo['name'] ?? ''), PATHINFO_EXTENSION));
-    $tiposPermitidos = [
-        'jpg'  => 'image/jpeg',
-        'jpeg' => 'image/jpeg',
-        'png'  => 'image/png',
-        'webp' => 'image/webp',
-    ];
-
-    if (!isset($tiposPermitidos[$extensao])) {
-        return [false, null, 'Use uma imagem JPG, PNG ou WEBP.'];
-    }
-
-    $finfo = new finfo(FILEINFO_MIME_TYPE);
-    $mimeReal = (string) $finfo->file($temporario);
-
-    if ($mimeReal !== $tiposPermitidos[$extensao]) {
-        return [false, null, 'O tipo real do arquivo não corresponde à extensão informada.'];
-    }
-
-    $nomeAleatorio = bin2hex(random_bytes(16)) . '.' . $extensao;
-    $pastaUploads = dirname(__DIR__) . '/uploads';
-
-    if (!is_dir($pastaUploads) && !mkdir($pastaUploads, 0755, true)) {
-        return [false, null, 'Não foi possível preparar o armazenamento das fotos.'];
-    }
-
-    if (!move_uploaded_file($temporario, $pastaUploads . '/' . $nomeAleatorio)) {
-        return [false, null, 'Não foi possível salvar a foto. Tente novamente.'];
-    }
-
-    return [true, $nomeAleatorio, null];
+    global $fotoService;
+    return $fotoService->salvar($arquivo, $obrigatoria, $fotoAtual);
 }
 
 /** Remove apenas fotos geradas pelo sistema quando são substituídas. */
 function removerFotoGerada(?string $foto): void
 {
-    if ($foto === null || $foto === '') {
-        return;
-    }
-
-    $nome = $foto;
-    if (str_starts_with($nome, 'uploads/')) {
-        $nome = substr($nome, strlen('uploads/'));
-    }
-
-    if (preg_match('/^[a-f0-9]{32}\.(jpg|jpeg|png|webp)$/', $nome) !== 1) {
-        return;
-    }
-
-    $caminho = dirname(__DIR__) . '/uploads/' . $nome;
-    if (is_file($caminho)) {
-        @unlink($caminho);
-    }
+    global $fotoService;
+    $fotoService->removerGerada($foto);
 }

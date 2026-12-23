@@ -3,22 +3,20 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/conexao.php';
+require_once __DIR__ . '/../includes/funcoes.php';
+
+$configFindIt = require __DIR__ . '/../includes/config.php';
+$authService = new AuthService(new UsuarioRepositorio(Conexao::instancia((array) $configFindIt['db'])));
+$itemRepo    = new ItemRepositorio(Conexao::instancia((array) $configFindIt['db']));
 
 exigirLogin();
 
-$usuarioLogado = usuarioAtual();
-$ehAdmin = $usuarioLogado !== null && $usuarioLogado['perfil'] === 'admin';
+$usuarioLogado = $authService->usuarioAtual();
+$ehAdmin       = $usuarioLogado !== null && $usuarioLogado['perfil'] === 'admin';
 
 try {
-    $itens = conexaoFindIt()->query(
-        'SELECT i.id, i.nome, i.status, i.local_encontrado, i.data_encontrado,
-                i.criado_em, c.nome AS categoria_nome, i.foto
-         FROM itens i
-         INNER JOIN categorias c ON c.id = i.categoria_id
-         WHERE i.excluido_em IS NULL
-         ORDER BY i.criado_em DESC, i.id DESC'
-    )->fetchAll();
-} catch (PDOException $e) {
+    $itens = $itemRepo->listarAdmin();
+} catch (\PDOException $e) {
     error_log('FindIt: falha ao listar itens no admin.');
     erroAmigavel('Não foi possível carregar os itens agora. Tente novamente em instantes.');
 }
@@ -63,15 +61,15 @@ require __DIR__ . '/../includes/header.php';
         <?php else: ?>
           <?php foreach ($itens as $item): ?>
             <?php
-              $itemId = (int) $item['id'];
-              $nome = (string) $item['nome'];
-              $itemStatus = (string) $item['status'];
+              $itemId   = (int) $item->id;
+              $nome     = (string) $item->nome;
+              $itemStatus = (string) $item->status;
             ?>
             <tr class="hover">
               <td>
                 <a href="item-detalhe.php?id=<?= $itemId ?>" class="flex items-center gap-3 group">
                   <div class="h-12 w-12 shrink-0 rounded-lg bg-base-200/70 overflow-hidden">
-                    <img src="<?= e('../' . caminhoFoto((string) $item['foto'])) ?>" alt="" class="h-full w-full object-cover" loading="lazy">
+                    <img src="<?= e('../' . caminhoFoto($item->foto)) ?>" alt="" class="h-full w-full object-cover" loading="lazy">
                   </div>
                   <div>
                     <p class="font-semibold link link-hover text-base-content group-hover:text-primary"><?= e($nome) ?></p>
@@ -79,9 +77,9 @@ require __DIR__ . '/../includes/header.php';
                   </div>
                 </a>
               </td>
-              <td><?= e((string) $item['categoria_nome']) ?></td>
-              <td class="max-w-[180px] truncate"><?= e((string) $item['local_encontrado']) ?></td>
-              <td><?= e(formatarData((string) $item['data_encontrado'])) ?></td>
+              <td><?= e($item->categoriaNome) ?></td>
+              <td class="max-w-[180px] truncate"><?= e($item->localEncontrado) ?></td>
+              <td><?= e(formatarData($item->dataEncontrado)) ?></td>
               <td>
                 <span class="badge badge-<?= $itemStatus === 'devolvido' ? 'warning' : 'success' ?> badge-soft badge-sm font-semibold"><?= e(rotuloStatus($itemStatus)) ?></span>
               </td>
